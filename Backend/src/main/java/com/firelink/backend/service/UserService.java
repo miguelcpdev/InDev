@@ -1,0 +1,5 @@
+package com.firelink.backend.service;
+
+public class UserService {
+    
+}
