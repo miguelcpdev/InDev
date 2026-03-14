@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "title": "Hades",
+    "genre": "Roguelike"
+  },
+  {
+    "id": 2,
+    "title": "Celeste",
+    "genre": "Plataformas"
+  }
+]

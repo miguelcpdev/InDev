@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "author": "Ana",
+    "rating": 5,
+    "comment": "Excelente gameplay.",
+    "createdAt": "2026-03-14"
+  },
+  {
+    "id": 2,
+    "author": "Luis",
+    "rating": 4,
+    "comment": "Muy recomendado.",
+    "createdAt": "2026-03-10"
+  }
+]
