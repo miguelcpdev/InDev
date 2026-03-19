@@ -1,8 +1,10 @@
 :root {
-  --color-bg: #0f172a;
-  --color-surface: #111827;
-  --color-text: #e5e7eb;
-  --color-primary: #22c55e;
+  --color-primary: #f1bf50;
+  --color-secondary: #d34a24;
+  --color-tertiary: #ab1a06;
+  --color-accent: #4c7d8b;
+  --color-background: #1b1a1a;
+  --color-text: rgba(230, 223, 218, 0.87);
 }
 
 * {
@@ -12,6 +14,11 @@
 body {
   margin: 0;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(120deg, #020617, #111827);
+  background: var(--color-background);
   color: var(--color-text);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
 }

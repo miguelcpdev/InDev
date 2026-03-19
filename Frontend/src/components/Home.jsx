@@ -2,7 +2,7 @@
 
 export default function Home() {
     return (
-        <div>
+        <div class="">
             <header>
                 <h1>Bienvenido a FireLink</h1>
                 <p>Tu solución confiable de conectividad</p>
