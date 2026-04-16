@@ -1,78 +1,101 @@
 /* ─────────────────────────────────────────
-   TOKENS
+   DESIGN TOKENS
 ───────────────────────────────────────── */
 :root {
-  --color-primary:    #f1bf50;
-  --color-secondary:  #d34a24;
-  --color-tertiary:   #ab1a06;
-  --color-accent:     #4c7d8b;
-  --color-bg:         #1e1c1b;
-  --color-bg-2:       #252220;
-  --color-surface:    rgba(40, 37, 35, 0.85);
-  --color-border:     rgba(255, 255, 255, 0.08);
-  --color-text:       #e9dfc4;
-  --color-muted:      rgba(233, 223, 196, 0.45);
+  --gold:       #f1bf50;
+  --gold-light: #f7dfa0;
+  --ember:      #d34a24;
+  --ash:        #ab1a06;
+  --teal:       #4c7d8b;
 
-  --radius-sm:  8px;
-  --radius-md:  14px;
-  --radius-lg:  22px;
-  --radius-xl:  32px;
-  --radius-pill: 999px;
+  --bg:         #161412;
+  --bg-2:       #1e1b18;
+  --bg-3:       #252119;
+  --surface:    rgba(30, 27, 24, 0.9);
+  --border:     rgba(255, 255, 255, 0.07);
+  --text:       #e8ddc8;
+  --muted:      rgba(232, 221, 200, 0.42);
+  --dim:        rgba(232, 221, 200, 0.22);
 
-  --shadow-sm: 0 2px 8px rgba(0,0,0,.35);
-  --shadow-md: 0 8px 28px rgba(0,0,0,.5);
-  --shadow-lg: 0 20px 60px rgba(0,0,0,.65);
+  --r-sm:   6px;
+  --r-md:   12px;
+  --r-lg:   20px;
+  --r-pill: 999px;
 
-  --transition: 0.22s ease;
+  --ease: cubic-bezier(.4,0,.2,1);
+  --t:    0.22s var(--ease);
+
+  --shadow: 0 8px 32px rgba(0,0,0,.6);
 }
 
 /* ─────────────────────────────────────────
    RESET
 ───────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
+html { scroll-behavior: smooth; font-size: 16px; }
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: var(--color-bg);
-  color: var(--color-text);
-  min-height: 100vh;
+  font-family: "Georgia", "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100svh;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-
-a { text-decoration: none; color: inherit; }
+a   { text-decoration: none; color: inherit; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ul  { list-style: none; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
 
 /* ─────────────────────────────────────────
-   UTILITY BUTTONS
+   TYPOGRAPHY SCALE
 ───────────────────────────────────────── */
-.btn {
+h1, h2, h3 {
+  font-family: "Georgia", serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text);
+}
+
+/* ─────────────────────────────────────────
+   UTILITY CLASSES
+───────────────────────────────────────── */
+.btn-ghost {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.75rem 1.6rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  transition: filter var(--transition), transform var(--transition);
+  padding: 0.8rem 1.8rem;
+  border: 1.5px solid rgba(255,255,255,0.22);
+  border-radius: var(--r-pill);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  transition: border-color var(--t), color var(--t), background var(--t);
 }
-.btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
-.btn:active { transform: translateY(0); }
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(241,191,80,0.06);
+}
 
-.btn--primary {
-  background: var(--color-primary);
-  color: #1a1713;
+.section-heading {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.5rem;
 }
-.btn--ghost {
-  background: transparent;
-  color: var(--color-text);
-  border: 1.5px solid var(--color-border);
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t), opacity var(--t);
 }
-.btn--ghost:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  filter: none;
-}
+.text-link:hover { border-color: var(--gold); opacity: 0.8; }
