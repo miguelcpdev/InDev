@@ -1,24 +1,78 @@
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
 :root {
-  --color-primary: #f1bf50;
-  --color-secondary: #d34a24;
-  --color-tertiary: #ab1a06;
-  --color-accent: #4c7d8b;
-  --color-background: #1b1a1a;
-  --color-text: rgba(230, 223, 218, 0.87);
+  --color-primary:    #f1bf50;
+  --color-secondary:  #d34a24;
+  --color-tertiary:   #ab1a06;
+  --color-accent:     #4c7d8b;
+  --color-bg:         #1e1c1b;
+  --color-bg-2:       #252220;
+  --color-surface:    rgba(40, 37, 35, 0.85);
+  --color-border:     rgba(255, 255, 255, 0.08);
+  --color-text:       #e9dfc4;
+  --color-muted:      rgba(233, 223, 196, 0.45);
+
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  22px;
+  --radius-xl:  32px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.35);
+  --shadow-md: 0 8px 28px rgba(0,0,0,.5);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.65);
+
+  --transition: 0.22s ease;
 }
 
-* {
-  box-sizing: border-box;
-}
+/* ─────────────────────────────────────────
+   RESET
+───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
 
 body {
-  margin: 0;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: var(--color-background);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
   color: var(--color-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* ─────────────────────────────────────────
+   UTILITY BUTTONS
+───────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: filter var(--transition), transform var(--transition);
+}
+.btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #1a1713;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+}
+.btn--ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  filter: none;
 }
