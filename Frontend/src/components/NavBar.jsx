@@ -10,11 +10,6 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ── Announcement bar ── */}
-      <div className="announce-bar">
-        <span>Nuevo · <em>Elden Ring: Shadow of the Erdtree</em> ya está disponible para reseñar</span>
-      </div>
-
       {/* ── Main navbar ── */}
       <header className="navbar">
         <nav className="navbar-inner" aria-label="Navegación principal">

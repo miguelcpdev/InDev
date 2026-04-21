@@ -28,10 +28,14 @@ export default function Home() {
     <main className="home">
 
       {/* ════════════════════════════════
-          1. HERO — título apilado enorme
+          1. HERO — caja a pantalla completa
           ════════════════════════════════ */}
       <section className="hero">
-        <div className="hero-text">
+        <div className="hero-bg">
+          <img src="/homeBackground.webp" alt="" className="hero-img" />
+          <div className="hero-overlay" />
+        </div>
+        <div className="hero-content">
           <h1 className="hero-h1">
             <span className="hero-line">Fire</span>
             <span className="hero-line">Link</span>
@@ -43,12 +47,6 @@ export default function Home() {
           <Link to="/search" className="hero-cta">
             Explorar <span aria-hidden="true">↓</span>
           </Link>
-        </div>
-
-        {/* Imagen hero a sangre */}
-        <div className="hero-img-wrap">
-          <img src="/homeBackground.webp" alt="FireLink" className="hero-img" />
-          <div className="hero-img-vignette" />
         </div>
       </section>
 
