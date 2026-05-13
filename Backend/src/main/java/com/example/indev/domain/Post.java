@@ -2,9 +2,7 @@ package com.example.indev.domain;
 
 import com.example.indev.domain.userAuth.PostType;
 import com.example.indev.domain.userAuth.User;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,9 +16,12 @@ import java.util.List;
 @NoArgsConstructor
 @Table(name = "posts")
 public class Post {
-    @OneToMany
+    @Id
+    @GeneratedValue
+    private Long id;
+    @ManyToOne
     private User user;
-    @OneToMany
+    @ManyToOne
     private Project project;
     private String subject;
     private  String description;

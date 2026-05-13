@@ -15,7 +15,10 @@ import java.util.List;
 @NoArgsConstructor
 @Table(name = "projects")
 public class Project {
-    @OneToMany
+    @Id
+    @GeneratedValue
+    private Long id;
+    @ManyToOne
     private User owner;
     private String projectName;
     private ProjectStatus projectStatus;

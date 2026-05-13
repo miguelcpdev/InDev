@@ -25,7 +25,7 @@ import org.springframework.stereotype.Service;
 @PropertySource("classpath:application.yml")
 public class AuthServiceImplements implements  AuthService{
     @Value("${spring.auth.default_avatar_url}")
-    private  final String DEFAULT_AVATAR_URL;
+    private String DEFAULT_AVATAR_URL;
     @Autowired
     AuthenticationManager authenticationManager;
     @Autowired
