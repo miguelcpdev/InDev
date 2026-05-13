@@ -14,6 +14,9 @@ import java.util.List;
 @NoArgsConstructor
 @Table(name = "profiles")
 public class Profile {
+    @Id
+    @GeneratedValue
+    private Long id;
     @OneToOne
     private User user;
     @ElementCollection(fetch = FetchType.EAGER)
