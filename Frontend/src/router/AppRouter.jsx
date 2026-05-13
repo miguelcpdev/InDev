@@ -16,13 +16,13 @@ export default function AppRouter() {
           <Route path="/" element={<Home />} />
           <Route path="/game/:id" element={<GameDetail />} />
           <Route path="/search" element={<Search />} />
-          <Route 
-            path="/profile" 
+          <Route
+            path="/profile"
             element={
               <PrivateRoute>
                 <Profile />
               </PrivateRoute>
-            } 
+            }
           />
         </Route>
         <Route path="/login" element={<Login />} />

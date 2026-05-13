@@ -5,7 +5,10 @@ import { useAuth } from "../hooks/useAuth";
 export default function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [form, setForm] = useState({ 
+    email: import.meta.env.VITE_TEST_USER_EMAIL || "", 
+    password: import.meta.env.VITE_TEST_USER_PASSWORD || "" 
+  });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -27,7 +30,6 @@ export default function Login() {
 
   return (
     <div className="auth-page">
-
       {/* Panel izquierdo — imagen de fondo + branding */}
       <div className="auth-brand">
         <div className="auth-brand-bg">
@@ -46,7 +48,8 @@ export default function Login() {
             <span className="auth-brand-line auth-brand-gold">tu hoguera.</span>
           </h2>
           <p className="auth-brand-sub">
-            Accede a tu cuenta. Comparte tus reseñas.<br />
+            Accede a tu cuenta. Comparte tus reseñas.
+            <br />
             Descubre nuevos mundos.
           </p>
         </div>
@@ -57,13 +60,13 @@ export default function Login() {
         <div className="auth-form-wrap">
           <p className="auth-eyebrow">Iniciar sesión</p>
           <h1 className="auth-title">Bienvenido de vuelta</h1>
-          <p className="auth-subtitle">
-            Inicia sesión para continuar con tu viaje.
-          </p>
+          <p className="auth-subtitle">Inicia sesión para continuar con tu viaje.</p>
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <div className="auth-field">
-              <label htmlFor="email" className="auth-label">Correo electrónico</label>
+              <label htmlFor="email" className="auth-label">
+                Correo electrónico
+              </label>
               <input
                 id="email"
                 name="email"
@@ -78,7 +81,9 @@ export default function Login() {
             </div>
 
             <div className="auth-field">
-              <label htmlFor="password" className="auth-label">Contraseña</label>
+              <label htmlFor="password" className="auth-label">
+                Contraseña
+              </label>
               <input
                 id="password"
                 name="password"
@@ -101,11 +106,12 @@ export default function Login() {
 
           <p className="auth-switch">
             ¿No tienes cuenta?{" "}
-            <Link to="/register" className="text-link">Regístrate →</Link>
+            <Link to="/register" className="text-link">
+              Regístrate →
+            </Link>
           </p>
         </div>
       </div>
-
     </div>
   );
 }

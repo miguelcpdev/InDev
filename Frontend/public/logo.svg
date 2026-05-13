@@ -1,50 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" fill="none">
-  <defs>
-    <radialGradient id="glowFire" cx="50%" cy="80%" r="50%">
-      <stop offset="0%" stop-color="#f1bf50" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#ab1a06" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="moonGrad" x1="14" y1="6" x2="46" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f5e8b0"/>
-      <stop offset="100%" stop-color="#f1bf50"/>
-    </linearGradient>
-    <linearGradient id="flameOuter" x1="32" y1="44" x2="32" y2="68" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f1bf50"/>
-      <stop offset="60%" stop-color="#d34a24"/>
-      <stop offset="100%" stop-color="#ab1a06"/>
-    </linearGradient>
-    <linearGradient id="flameInner" x1="32" y1="48" x2="32" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fff8e0"/>
-      <stop offset="100%" stop-color="#f1bf50"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Moon crescent -->
-  <!-- Full circle then cut out -->
-  <circle cx="30" cy="22" r="15" fill="url(#moonGrad)"/>
-  <!-- The bite taken out for crescent -->
-  <circle cx="36" cy="18" r="13" fill="#1e1c1b"/>
-  <!-- Subtle crater details -->
-  <circle cx="22" cy="20" r="1.2" fill="#e8d080" opacity="0.4"/>
-  <circle cx="26" cy="28" r="0.8" fill="#e8d080" opacity="0.3"/>
-
-  <!-- Glow under fire -->
-  <ellipse cx="32" cy="66" rx="12" ry="4" fill="url(#glowFire)"/>
-
-  <!-- Logs -->
-  <rect x="20" y="63" width="24" height="4" rx="2" fill="#5a3520"/>
-  <rect x="17" y="61" width="30" height="3.5" rx="1.75" fill="#3d2410"/>
-
-  <!-- Outer left flame -->
-  <path d="M25 63 C22 55 25 49 22 43 C19 49 15 55 16 62 C16.5 64.5 25 65 25 63Z"
-        fill="#d34a24" opacity="0.75"/>
-  <!-- Outer right flame -->
-  <path d="M39 63 C42 55 39 49 42 43 C45 49 49 55 48 62 C47.5 64.5 39 65 39 63Z"
-        fill="#d34a24" opacity="0.75"/>
-  <!-- Main center flame -->
-  <path d="M32 44 C27 51 25 57 27 63 C28.5 66 35.5 66 37 63 C39 57 37 51 32 44Z"
-        fill="url(#flameOuter)"/>
-  <!-- Inner flame core -->
-  <path d="M32 51 C30 56 30 60 32 63 C34 60 34 56 32 51Z"
-        fill="url(#flameInner)" opacity="0.9"/>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 16.0.3, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="1920px" height="1080px" viewBox="0 0 1920 1080" enable-background="new 0 0 1920 1080" xml:space="preserve">
+<g opacity="0.9" enable-background="new    ">
+	
+		<image overflow="visible" opacity="0.75" width="758" height="811" xlink:href="BE72C4DA.png"  transform="matrix(1 0 0 1 595.5 55.5)">
+	</image>
+	<g>
+		<path fill="#E5E7EB" d="M1103.127,111c-120.08,125.881-115.378,325.273,10.504,445.354
+			c51.124,48.769,117.16,78.934,187.496,85.646c-103.784,169.586-325.394,222.929-494.979,119.145S583.219,435.75,687.003,266.165
+			C773.483,124.854,945.24,60.81,1103.127,111z"/>
+	</g>
+</g>
+<g transform="translate(0, 5)">
+	
+		<image overflow="visible" opacity="0.75" width="760" height="248" xlink:href="BE72C4DD.png"  transform="matrix(1 0 0 1 613.5 731.5)">
+	</image>
+	<g>
+		<g>
+			<path fill="#4B5563" d="M675.038,771.574l629.292,110.961c9.79,1.727,16.327,11.063,14.602,20.853l-1.563,8.863
+				c-1.726,9.79-11.062,16.327-20.853,14.601L667.224,815.891c-9.79-1.727-16.327-11.063-14.601-20.853l1.563-8.863
+				C655.912,776.385,665.248,769.848,675.038,771.574z"/>
+			<path fill="#6B7280" d="M668.787,880.973l629.292-110.961c9.79-1.727,19.126,4.811,20.853,14.601l1.563,8.863
+				c1.727,9.79-4.811,19.126-14.601,20.853L676.602,925.289c-9.791,1.727-19.127-4.811-20.853-14.601l-1.563-8.863
+				C652.46,892.035,658.997,882.699,668.787,880.973z"/>
+		</g>
+	</g>
+</g>
 </svg>
