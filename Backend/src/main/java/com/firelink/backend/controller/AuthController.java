@@ -18,7 +18,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = {"http://localhost:5175", "http://localhost:5173"})
+@CrossOrigin(origins = { "http://localhost:5175", "http://localhost:5173" })
 public class AuthController {
 
     @Autowired
@@ -28,7 +28,8 @@ public class AuthController {
     public ResponseEntity<?> login(@Valid @RequestBody LoginDto loginDto) {
         try {
             User user = authService.login(loginDto);
-            return ResponseEntity.ok(new AuthResponse(user.getId(), user.getEmail(), user.getName(), "Login successful", true));
+            return ResponseEntity
+                    .ok(new AuthResponse(user.getId(), user.getEmail(), user.getName(), "Login successful", true));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(new AuthResponse(null, null, null, e.getMessage(), false));
@@ -40,7 +41,8 @@ public class AuthController {
         try {
             User user = authService.register(registerDto);
             return ResponseEntity.status(HttpStatus.CREATED)
-                    .body(new AuthResponse(user.getId(), user.getEmail(), user.getName(), "Registration successful", true));
+                    .body(new AuthResponse(user.getId(), user.getEmail(), user.getName(), "Registration successful",
+                            true));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(new AuthResponse(null, null, null, e.getMessage(), false));
