@@ -3,9 +3,8 @@ package com.firelink.backend.entity;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.hibernate.type.ListType;
-
 import com.firelink.backend.dto.common.GameUserDataLiteDto;
+import com.firelink.backend.enumerated.ListType;
 import com.firelink.backend.enumerated.ListVisibility;
 
 import jakarta.persistence.Column;
@@ -15,6 +14,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Transient;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -36,8 +36,10 @@ public class List {
     @ManyToOne
     @JoinColumn(nullable = false)
     private User user;
-    
+
     private String listImageUrl;
+
+    @Transient
     private Set<GameUserDataLiteDto> gamesUser = new HashSet<>();
 
     @Enumerated

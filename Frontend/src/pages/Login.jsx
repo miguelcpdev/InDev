@@ -5,9 +5,9 @@ import { useAuth } from "../hooks/useAuth";
 export default function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
-  const [form, setForm] = useState({ 
-    email: import.meta.env.VITE_TEST_USER_EMAIL || "", 
-    password: import.meta.env.VITE_TEST_USER_PASSWORD || "" 
+  const [form, setForm] = useState({
+    email: import.meta.env.VITE_TEST_USER_EMAIL || "",
+    password: import.meta.env.VITE_TEST_USER_PASSWORD || "",
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
