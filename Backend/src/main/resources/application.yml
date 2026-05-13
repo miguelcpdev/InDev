@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/indev
+    username: postgres
+    password:
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      pool-name: IndevHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  sql:
+    init:
+      mode: never
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jwt:
+    secret: 7N2m7FYd5yH1m9jZc0Qx4P1T6K0Cz8wZJvKcFh5n7wA=
+  auth:
+    default_avatar_url: ""
+
+

@@ -1,0 +1,95 @@
+package com.example.indev.service.userAuthServices;
+
+
+import com.example.indev.api.model.auth.LoginRequest;
+import com.example.indev.api.model.auth.RefreshDto;
+import com.example.indev.api.model.auth.SignupRequest;
+import com.example.indev.domain.userAuth.RefreshToken;
+import com.example.indev.domain.userAuth.User;
+import com.example.indev.domain.userAuth.UserType;
+import com.example.indev.dto.auth.LoginODTO;
+import com.example.indev.exceptions.RefreshTokenInvalidException;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.PropertySource;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+@Slf4j
+@RequiredArgsConstructor
+@PropertySource("classpath:application.yml")
+public class AuthServiceImplements implements  AuthService{
+    @Value("${spring.auth.default_avatar_url}")
+    private  final String DEFAULT_AVATAR_URL;
+    @Autowired
+    AuthenticationManager authenticationManager;
+    @Autowired
+    JwtService jwtService;
+    @Autowired
+    RefreshTokenService refreshTokenService;
+    @Autowired
+    UserService userService;
+    @Autowired
+    PasswordEncoder passwordEncoder;
+
+    @Override
+    public LoginODTO login(LoginRequest loginRequest) {
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
+        User user = userService.findByEmail(loginRequest.getEmail());
+        String accessToken = jwtService.generateAccessToken(user);
+        RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
+        return new LoginODTO(user.getEmail(), accessToken, refreshToken, user.getRoles().contains("ADMIN"));
+    }
+
+    @Override
+    public void logout(String refreshToken) {
+        if (refreshToken != null) {
+            refreshTokenService.revokeToken(refreshToken);
+        }
+    }
+
+    @Override
+    public LoginODTO refresh(String refreshToken) {
+        if(refreshToken == null){
+            throw new RefreshTokenInvalidException();
+        }
+        refreshTokenService.validateRefreshToken(refreshToken);
+        String email = refreshTokenService.findEmailByToken(refreshToken);
+        User user = userService.findByEmail(email);
+        String newAccessToken = jwtService.generateAccessToken(user);
+        RefreshToken newRefreshToken = refreshTokenService.createRefreshToken(user);
+        return new LoginODTO(
+                user.getEmail(),
+                newAccessToken,
+                newRefreshToken,
+                user.getRoles().contains("ADMIN")
+        );
+    }
+
+    @Override
+    public void revoke(RefreshDto refreshDto) {
+        refreshTokenService.revokeToken(refreshDto.getRefreshToken());
+    }
+
+    @Override
+    public LoginODTO signup(SignupRequest signupRequest) {
+        User user = new User();
+        user.setName(signupRequest.getName());
+        user.setEmail(signupRequest.getEmail());
+        user.setPassword(passwordEncoder.encode(signupRequest.getPassword()));
+        user.getRoles().add("USER");
+        user.setAvatarUrl(DEFAULT_AVATAR_URL);
+        UserType userType = UserType.fromString(signupRequest.getUserType().toString());
+        user.setUserType(userType);
+        User savedUser = userService.addUser(user);
+        String accessToken = jwtService.generateAccessToken(savedUser);
+        RefreshToken refreshToken = refreshTokenService.createRefreshToken(savedUser);
+        return new LoginODTO(savedUser.getEmail(), accessToken, refreshToken, savedUser.getRoles().contains("ADMIN"));
+
+    }
+}
