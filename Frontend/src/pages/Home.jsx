@@ -1,17 +1,53 @@
 import { Link } from "react-router-dom";
 
 const recentProjects = [
-  { id: 1, title: "Hollow Knight: Silksong", genre: "Metroidvania", phase: "Alpha", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rgi.jpg" },
-  { id: 2, title: "Blasphemous II", genre: "Metroidvania", phase: "Beta", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co20y1.jpg" },
-  { id: 3, title: "Crowsworn", genre: "Acción/Plataformas", phase: "Pre-producción", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg" },
-  { id: 4, title: "Sea of Stars", genre: "RPG por turnos", phase: "Lanzamiento cercano", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vd5.jpg" },
-  { id: 5, title: "Earthblade", genre: "Acción/Metroidvania", phase: "Desarrollo activo", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co5xkk.jpg" },
-  { id: 6, title: "Mina the Hollower", genre: "Aventura/Acción", phase: "Alpha", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vcx.jpg" },
+  {
+    id: 1,
+    title: "Hollow Knight: Silksong",
+    genre: "Metroidvania",
+    phase: "Alpha",
+    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rgi.jpg",
+  },
+  {
+    id: 2,
+    title: "Blasphemous II",
+    genre: "Metroidvania",
+    phase: "Beta",
+    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co20y1.jpg",
+  },
+  {
+    id: 3,
+    title: "Crowsworn",
+    genre: "Acción/Plataformas",
+    phase: "Pre-producción",
+    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg",
+  },
+  {
+    id: 4,
+    title: "Sea of Stars",
+    genre: "RPG por turnos",
+    phase: "Lanzamiento cercano",
+    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vd5.jpg",
+  },
+  {
+    id: 5,
+    title: "Earthblade",
+    genre: "Acción/Metroidvania",
+    phase: "Desarrollo activo",
+    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co5xkk.jpg",
+  },
+  {
+    id: 6,
+    title: "Mina the Hollower",
+    genre: "Aventura/Acción",
+    phase: "Alpha",
+    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vcx.jpg",
+  },
 ];
 
 const devlogs = [
   { date: "16 Abr", project: "Hollow Knight: Silksong", title: "Nuevo sistema de herramientas y progreso de combate" },
-  { date: "3 Mar",  project: "Earthblade", title: "Actualización de mecánicas: Sprint y Dash" },
+  { date: "3 Mar", project: "Earthblade", title: "Actualización de mecánicas: Sprint y Dash" },
   { date: "12 Feb", project: "Sea of Stars", title: "Terminando la integración de la banda sonora con Mitsuda" },
   { date: "28 Ene", project: "Crowsworn", title: "Buscando Animador 2D para unirse al equipo" },
 ];
@@ -26,7 +62,6 @@ const pullQuote = {
 export default function Home() {
   return (
     <main className="home">
-
       {/* ════════════════════════════════
           1. HERO — caja a pantalla completa
           ════════════════════════════════ */}
@@ -40,9 +75,10 @@ export default function Home() {
             <span className="hero-line">Fire</span>
             <span className="hero-line">Link</span>
           </h1>
-          <p className="hero-sub" style={{maxWidth: "700px", margin: "0 auto", paddingBottom: "2rem"}}>
+          <p className="hero-sub" style={{ maxWidth: "700px", margin: "0 auto", paddingBottom: "2rem" }}>
             Descubre videojuegos indie en desarrollo. <br />
-            Sigue de cerca a tus creadores favoritos, lee sus devlogs diarios<br /> y encuentra oportunidades para colaborar.
+            Sigue de cerca a tus creadores favoritos, lee sus devlogs diarios
+            <br /> y encuentra oportunidades para colaborar.
           </p>
           <Link to="/search" className="hero-cta">
             Explorar proyectos <span aria-hidden="true">↓</span>
@@ -57,12 +93,16 @@ export default function Home() {
         <div className="about-text">
           <h2 className="section-heading">Nuestra Visión</h2>
           <p>
-            FireLink es más que un repositorio de juegos; es un ecosistema vivo donde los desarrolladores indie pueden compartir su progreso mediante devlogs, y los jugadores pueden involucrarse desde el primer polígono.
+            FireLink es más que un repositorio de juegos; es un ecosistema vivo donde los desarrolladores indie pueden
+            compartir su progreso mediante devlogs, y los jugadores pueden involucrarse desde el primer polígono.
           </p>
           <p>
-            En un espacio alejado del ruido comercial, apoyamos la libertad creativa y damos visibilidad a equipos que necesitan atención genuina, feedback o colaboración activa.
+            En un espacio alejado del ruido comercial, apoyamos la libertad creativa y damos visibilidad a equipos que
+            necesitan atención genuina, feedback o colaboración activa.
           </p>
-          <Link to="/register" className="text-link">Visibilidad para tu proyecto →</Link>
+          <Link to="/register" className="text-link">
+            Visibilidad para tu proyecto →
+          </Link>
         </div>
         <div className="about-img-wrap">
           <img src="/homeBackground.webp" alt="" className="about-img" />
@@ -94,12 +134,16 @@ export default function Home() {
           {devlogs.map((ev, i) => (
             <li key={i} className="event-row">
               <span className="event-date">{ev.date}</span>
-              <span className="event-divider" aria-hidden="true">—</span>
+              <span className="event-divider" aria-hidden="true">
+                —
+              </span>
               <div className="event-info">
                 <span className="event-title">{ev.title}</span>
                 <span className="event-detail">{ev.project}</span>
               </div>
-              <Link to="/search" className="event-link">leer →</Link>
+              <Link to="/search" className="event-link">
+                leer →
+              </Link>
             </li>
           ))}
         </ul>
@@ -114,10 +158,13 @@ export default function Home() {
           <div className="feature-overlay" />
         </div>
         <div className="feature-caption">
-          <h2 className="feature-heading">Desarrollo a<br />puertas abiertas</h2>
+          <h2 className="feature-heading">
+            Desarrollo a<br />
+            puertas abiertas
+          </h2>
           <p>
-            Sigue cada fase del desarrollo, desde el prototipo hasta el lanzamiento.
-            Conecta con los creadores y acompáñalos en la evolución de su obra.
+            Sigue cada fase del desarrollo, desde el prototipo hasta el lanzamiento. Conecta con los creadores y
+            acompáñalos en la evolución de su obra.
           </p>
         </div>
       </section>
@@ -137,7 +184,9 @@ export default function Home() {
                 <img src={g.img} alt={g.title} />
               </div>
               <div className="spotlight-info">
-                <p className="spotlight-genre">{g.genre} · {g.phase}</p>
+                <p className="spotlight-genre">
+                  {g.genre} · {g.phase}
+                </p>
                 <p className="spotlight-title">{g.title}</p>
               </div>
             </Link>
@@ -154,9 +203,13 @@ export default function Home() {
           <p className="quote-text">« {pullQuote.text} »</p>
           <footer className="quote-footer">
             <span className="quote-author">{pullQuote.author}</span>
-            <span className="quote-sep" aria-hidden="true">·</span>
+            <span className="quote-sep" aria-hidden="true">
+              ·
+            </span>
             <span className="quote-role">{pullQuote.role}</span>
-            <span className="quote-sep" aria-hidden="true">·</span>
+            <span className="quote-sep" aria-hidden="true">
+              ·
+            </span>
             <span className="quote-game">{pullQuote.game}</span>
           </footer>
         </blockquote>
@@ -170,10 +223,11 @@ export default function Home() {
         <div className="footer-hero-overlay" />
         <div className="footer-hero-content">
           <p className="footer-hero-text">Forma parte de la comunidad</p>
-          <Link to="/register" className="btn-ghost">Unirse a FireLink ↗</Link>
+          <Link to="/register" className="btn-ghost">
+            Unirse a FireLink ↗
+          </Link>
         </div>
       </section>
-
     </main>
   );
 }

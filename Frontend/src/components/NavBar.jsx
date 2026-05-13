@@ -14,15 +14,13 @@ export default function Navbar() {
     navigate("/");
   };
 
-  const getLinkClass = ({ isActive }) =>
-    `nav-link${isActive ? " nav-link--active" : ""}`;
+  const getLinkClass = ({ isActive }) => `nav-link${isActive ? " nav-link--active" : ""}`;
 
   return (
     <>
       {/* ── Main navbar ── */}
       <header className="navbar">
         <nav className="navbar-inner" aria-label="Navegación principal">
-
           {/* Logo */}
           <NavLink to="/" className="navbar-logo" onClick={closeMenu}>
             <img src="/logo.svg" alt="FireLink logo" className="logo-img" />
@@ -33,9 +31,21 @@ export default function Navbar() {
 
           {/* Desktop links — center */}
           <ul className="nav-links" role="list">
-            <li><NavLink to="/"        className={getLinkClass} onClick={closeMenu}>Inicio</NavLink></li>
-            <li><NavLink to="/search"  className={getLinkClass} onClick={closeMenu}>Buscar</NavLink></li>
-            <li><NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>Perfil</NavLink></li>
+            <li>
+              <NavLink to="/" className={getLinkClass} onClick={closeMenu}>
+                Inicio
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/search" className={getLinkClass} onClick={closeMenu}>
+                Buscar
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>
+                Perfil
+              </NavLink>
+            </li>
           </ul>
 
           {/* Right: CTA + toggle */}
@@ -57,28 +67,34 @@ export default function Navbar() {
               type="button"
               aria-label="Menú"
               aria-expanded={isMenuOpen}
-              onClick={() => setIsMenuOpen(p => !p)}
-            >
+              onClick={() => setIsMenuOpen((p) => !p)}>
               <span className={`bar${isMenuOpen ? " open" : ""}`} />
               <span className={`bar${isMenuOpen ? " open" : ""}`} />
               <span className={`bar${isMenuOpen ? " open" : ""}`} />
             </button>
           </div>
-
         </nav>
 
         {/* Mobile drawer */}
         {isMenuOpen && (
           <div className="nav-drawer">
-            <NavLink to="/"        className={getLinkClass} onClick={closeMenu}>Inicio</NavLink>
-            <NavLink to="/search"  className={getLinkClass} onClick={closeMenu}>Buscar</NavLink>
-            <NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>Perfil</NavLink>
+            <NavLink to="/" className={getLinkClass} onClick={closeMenu}>
+              Inicio
+            </NavLink>
+            <NavLink to="/search" className={getLinkClass} onClick={closeMenu}>
+              Buscar
+            </NavLink>
+            <NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>
+              Perfil
+            </NavLink>
             {isAuthenticated ? (
               <button className="nav-cta nav-cta--drawer" onClick={handleLogout}>
                 Salir
               </button>
             ) : (
-              <NavLink to="/login" className="nav-cta nav-cta--drawer" onClick={closeMenu}>Login ↗</NavLink>
+              <NavLink to="/login" className="nav-cta nav-cta--drawer" onClick={closeMenu}>
+                Login ↗
+              </NavLink>
             )}
           </div>
         )}
