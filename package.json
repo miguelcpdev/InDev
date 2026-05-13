@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "start": "npm --prefix Frontend run dev"
+  },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
     "tailwindcss": "^4.2.2"
