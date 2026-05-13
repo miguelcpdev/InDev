@@ -1,9 +1,18 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { isAuthenticated, user, logout } = useAuth();
+  const navigate = useNavigate();
   const closeMenu = () => setIsMenuOpen(false);
+
+  const handleLogout = () => {
+    logout();
+    closeMenu();
+    navigate("/");
+  };
 
   const getLinkClass = ({ isActive }) =>
     `nav-link${isActive ? " nav-link--active" : ""}`;
@@ -31,9 +40,18 @@ export default function Navbar() {
 
           {/* Right: CTA + toggle */}
           <div className="nav-right">
-            <NavLink to="/login" className="nav-cta" onClick={closeMenu}>
-              Login <span aria-hidden="true">↗</span>
-            </NavLink>
+            {isAuthenticated ? (
+              <div className="nav-user-menu">
+                <span className="nav-user-name">{user?.name}</span>
+                <button className="nav-logout" onClick={handleLogout}>
+                  Salir
+                </button>
+              </div>
+            ) : (
+              <NavLink to="/login" className="nav-cta" onClick={closeMenu}>
+                Login <span aria-hidden="true">↗</span>
+              </NavLink>
+            )}
             <button
               className="nav-toggle"
               type="button"
@@ -55,7 +73,13 @@ export default function Navbar() {
             <NavLink to="/"        className={getLinkClass} onClick={closeMenu}>Inicio</NavLink>
             <NavLink to="/search"  className={getLinkClass} onClick={closeMenu}>Buscar</NavLink>
             <NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>Perfil</NavLink>
-            <NavLink to="/login"   className="nav-cta nav-cta--drawer" onClick={closeMenu}>Login ↗</NavLink>
+            {isAuthenticated ? (
+              <button className="nav-cta nav-cta--drawer" onClick={handleLogout}>
+                Salir
+              </button>
+            ) : (
+              <NavLink to="/login" className="nav-cta nav-cta--drawer" onClick={closeMenu}>Login ↗</NavLink>
+            )}
           </div>
         )}
       </header>

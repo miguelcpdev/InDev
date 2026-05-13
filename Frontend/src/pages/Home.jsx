@@ -1,26 +1,26 @@
 import { Link } from "react-router-dom";
 
-const recentGames = [
-  { id: 1, title: "Dark Souls III",   genre: "Souls-like",   score: "9.4", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vcx.jpg" },
-  { id: 2, title: "Elden Ring",       genre: "RPG",          score: "9.8", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg" },
-  { id: 3, title: "Hollow Knight",    genre: "Metroidvania", score: "9.1", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rgi.jpg" },
-  { id: 4, title: "Sekiro",           genre: "Action RPG",   score: "9.5", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vd5.jpg" },
-  { id: 5, title: "Blasphemous",      genre: "Metroidvania", score: "8.7", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co20y1.jpg" },
-  { id: 6, title: "Lies of P",        genre: "Souls-like",   score: "8.9", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co5xkk.jpg" },
+const recentProjects = [
+  { id: 1, title: "Hollow Knight: Silksong", genre: "Metroidvania", phase: "Alpha", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rgi.jpg" },
+  { id: 2, title: "Blasphemous II", genre: "Metroidvania", phase: "Beta", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co20y1.jpg" },
+  { id: 3, title: "Crowsworn", genre: "Acción/Plataformas", phase: "Pre-producción", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg" },
+  { id: 4, title: "Sea of Stars", genre: "RPG por turnos", phase: "Lanzamiento cercano", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vd5.jpg" },
+  { id: 5, title: "Earthblade", genre: "Acción/Metroidvania", phase: "Desarrollo activo", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co5xkk.jpg" },
+  { id: 6, title: "Mina the Hollower", genre: "Aventura/Acción", phase: "Alpha", img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vcx.jpg" },
 ];
 
-const events = [
-  { date: "16 Abr", title: "Elden Ring — Shadow of the Erdtree", detail: "DLC de referencia · 9.7 / 10" },
-  { date: "3 Mar",  title: "Avowed — Reseña completa",           detail: "Obsidian regresa a la fantasía épica" },
-  { date: "12 Feb", title: "Monster Hunter Wilds — Análisis",    detail: "La caza evoluciona · 9.0 / 10" },
-  { date: "28 Ene", title: "Hollow Knight: Silksong — Preview",  detail: "Manos al mando · impresiones" },
+const devlogs = [
+  { date: "16 Abr", project: "Hollow Knight: Silksong", title: "Nuevo sistema de herramientas y progreso de combate" },
+  { date: "3 Mar",  project: "Earthblade", title: "Actualización de mecánicas: Sprint y Dash" },
+  { date: "12 Feb", project: "Sea of Stars", title: "Terminando la integración de la banda sonora con Mitsuda" },
+  { date: "28 Ene", project: "Crowsworn", title: "Buscando Animador 2D para unirse al equipo" },
 ];
 
 const pullQuote = {
-  text: "Elden Ring no es solo un videojuego, es un recordatorio de por qué amamos este medio. Cada rincón del Entretierras es un poema oscuro escrito en piedra y fuego.",
-  author: "Argos",
-  role: "Editor · FireLink",
-  game: "Elden Ring",
+  text: "La verdadera innovación nace en la escasez de recursos y la absoluta libertad creativa. FireLink conecta esa libertad con quienes saben apreciarla.",
+  author: "Elena M.",
+  role: "Desarrolladora Indie",
+  game: "Hollow Studio",
 };
 
 export default function Home() {
@@ -40,12 +40,12 @@ export default function Home() {
             <span className="hero-line">Fire</span>
             <span className="hero-line">Link</span>
           </h1>
-          <p className="hero-sub">
-            Reseña. Comparte. Descubre.<br />
-            Tu comunidad de videojuegos.
+          <p className="hero-sub" style={{maxWidth: "700px", margin: "0 auto", paddingBottom: "2rem"}}>
+            Descubre videojuegos indie en desarrollo. <br />
+            Sigue de cerca a tus creadores favoritos, lee sus devlogs diarios<br /> y encuentra oportunidades para colaborar.
           </p>
           <Link to="/search" className="hero-cta">
-            Explorar <span aria-hidden="true">↓</span>
+            Explorar proyectos <span aria-hidden="true">↓</span>
           </Link>
         </div>
       </section>
@@ -55,16 +55,14 @@ export default function Home() {
           ════════════════════════════════ */}
       <section className="about-section">
         <div className="about-text">
-          <h2 className="section-heading">Biografía</h2>
+          <h2 className="section-heading">Nuestra Visión</h2>
           <p>
-            FireLink nace de la hoguera. Como el fuego que une a los viajeros en la oscuridad,
-            esta plataforma reúne a quienes comparten la pasión por los mundos virtuales.
+            FireLink es más que un repositorio de juegos; es un ecosistema vivo donde los desarrolladores indie pueden compartir su progreso mediante devlogs, y los jugadores pueden involucrarse desde el primer polígono.
           </p>
           <p>
-            Aquí encontrarás reseñas honestas, debates encendidos y una comunidad
-            que entiende que cada partida es una historia que merece ser contada.
+            En un espacio alejado del ruido comercial, apoyamos la libertad creativa y damos visibilidad a equipos que necesitan atención genuina, feedback o colaboración activa.
           </p>
-          <Link to="/register" className="text-link">Únete →</Link>
+          <Link to="/register" className="text-link">Visibilidad para tu proyecto →</Link>
         </div>
         <div className="about-img-wrap">
           <img src="/homeBackground.webp" alt="" className="about-img" />
@@ -74,9 +72,9 @@ export default function Home() {
       {/* ════════════════════════════════
           3. TIRA DE PORTADAS — scroll horizontal
           ════════════════════════════════ */}
-      <div className="covers-strip" aria-label="Últimas reseñas">
+      <div className="covers-strip" aria-label="Proyectos activos">
         <div className="covers-track">
-          {[...recentGames, ...recentGames].map((g, i) => (
+          {[...recentProjects, ...recentProjects].map((g, i) => (
             <Link to={`/game/${g.id}`} key={i} className="cover-item">
               <img src={g.img} alt={g.title} />
             </Link>
@@ -85,23 +83,23 @@ export default function Home() {
       </div>
 
       {/* ════════════════════════════════
-          4. RESEÑAS RECIENTES — lista editorial
+          4. DEVLOGS RECIENTES — lista editorial
           ════════════════════════════════ */}
       <section className="events-section">
         <div className="events-header">
-          <h2 className="section-heading">Reseñas recientes</h2>
-          <span className="events-year">2025</span>
+          <h2 className="section-heading">Devlogs Recientes</h2>
+          <span className="events-year">Actualizaciones de la comunidad</span>
         </div>
         <ul className="events-list" role="list">
-          {events.map((ev, i) => (
+          {devlogs.map((ev, i) => (
             <li key={i} className="event-row">
               <span className="event-date">{ev.date}</span>
               <span className="event-divider" aria-hidden="true">—</span>
               <div className="event-info">
                 <span className="event-title">{ev.title}</span>
-                <span className="event-detail">{ev.detail}</span>
+                <span className="event-detail">{ev.project}</span>
               </div>
-              <Link to="/search" className="event-link">ver →</Link>
+              <Link to="/search" className="event-link">leer →</Link>
             </li>
           ))}
         </ul>
@@ -116,10 +114,10 @@ export default function Home() {
           <div className="feature-overlay" />
         </div>
         <div className="feature-caption">
-          <h2 className="feature-heading">Cada reseña,<br />una historia</h2>
+          <h2 className="feature-heading">Desarrollo a<br />puertas abiertas</h2>
           <p>
-            En FireLink, una reseña no es solo una puntuación.
-            Es una conversación entre el jugador y el mundo que exploró.
+            Sigue cada fase del desarrollo, desde el prototipo hasta el lanzamiento.
+            Conecta con los creadores y acompáñalos en la evolución de su obra.
           </p>
         </div>
       </section>
@@ -129,19 +127,18 @@ export default function Home() {
           ════════════════════════════════ */}
       <section className="spotlight-section">
         <div className="spotlight-header">
-          <p className="spotlight-counter">0 — {recentGames.length}</p>
-          <p className="spotlight-label">destacados</p>
+          <p className="spotlight-counter">Explora {recentProjects.length} más</p>
+          <p className="spotlight-label">Proyectos en foco</p>
         </div>
         <div className="spotlight-grid">
-          {recentGames.map((g) => (
+          {recentProjects.map((g) => (
             <Link to={`/game/${g.id}`} key={g.id} className="spotlight-card">
               <div className="spotlight-img">
                 <img src={g.img} alt={g.title} />
               </div>
               <div className="spotlight-info">
-                <p className="spotlight-genre">{g.genre}</p>
+                <p className="spotlight-genre">{g.genre} · {g.phase}</p>
                 <p className="spotlight-title">{g.title}</p>
-                <p className="spotlight-score">{g.score}</p>
               </div>
             </Link>
           ))}
@@ -172,8 +169,8 @@ export default function Home() {
         <img src="/homeBackground.webp" alt="" className="footer-hero-img" />
         <div className="footer-hero-overlay" />
         <div className="footer-hero-content">
-          <p className="footer-hero-text">Enciende tu hoguera</p>
-          <Link to="/register" className="btn-ghost">Crear cuenta ↗</Link>
+          <p className="footer-hero-text">Forma parte de la comunidad</p>
+          <Link to="/register" className="btn-ghost">Unirse a FireLink ↗</Link>
         </div>
       </section>
 

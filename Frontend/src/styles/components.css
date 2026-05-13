@@ -110,6 +110,33 @@
 }
 .nav-cta:hover { border-color: var(--gold); color: var(--gold); }
 
+/* User menu when authenticated */
+.nav-user-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.nav-user-name {
+  font-size: 0.875rem;
+  color: var(--text);
+  font-weight: 500;
+}
+.nav-logout {
+  padding: 0.45rem 1rem;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  border-radius: var(--r-pill);
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: border-color var(--t), color var(--t);
+}
+.nav-logout:hover { border-color: var(--gold); color: var(--gold); }
+
 /* Hamburger */
 .nav-toggle {
   display: none;
