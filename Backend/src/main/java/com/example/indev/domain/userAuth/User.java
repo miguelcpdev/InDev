@@ -1,8 +1,11 @@
 package com.example.indev.domain.userAuth;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
+import com.example.indev.domain.Project;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -27,4 +30,6 @@ public class User {
     private String avatarUrl;
     @Enumerated(EnumType.STRING)
     private UserType userType;
+    @ManyToMany(mappedBy = "members", fetch = FetchType.LAZY)
+    private List<Project> projects = new ArrayList<>();
 }

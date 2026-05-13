@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -22,4 +23,12 @@ public class Profile {
     @ElementCollection(fetch = FetchType.EAGER)
     private List<ProfileTags> profileTags;
     private String bio;
+
+    public List<String> getProfileTagsString() {
+        List<String> tags = new ArrayList<>();
+        for (ProfileTags profileTag : this.profileTags) {
+            tags.add(profileTag.toString());
+        }
+        return tags;
+    }
 }

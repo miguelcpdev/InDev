@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -23,9 +24,14 @@ public class Project {
     private String projectName;
     private ProjectStatus projectStatus;
     private String projectDescription;
-    private Integer points;
-    @ElementCollection(fetch = FetchType.EAGER)
-    private List<User> members;
+    private Long points;
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "project_members",
+            joinColumns = @JoinColumn(name = "project_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
+    private List<User> members = new ArrayList<>();
     @ElementCollection(fetch = FetchType.EAGER)
     private List<String> externalUrl;
 }

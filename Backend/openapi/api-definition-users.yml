@@ -12,6 +12,8 @@ servers:
 tags:
   - name: Users
     description: User operations
+  - name: Profile
+    description: User profile
 
 paths:
 
@@ -47,6 +49,34 @@ paths:
         '404':
           description: User not found
 
+  /profile/{userId}:
+    get:
+      tags: [Profile]
+      summary: Get user profile by id
+      description: Returns a user profile bi id. Authentication required.
+      operationId: getUserProfile
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          description: User id
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Profile found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileResponse'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Profile or user not found
+
 components:
 
   securitySchemes:
@@ -56,6 +86,23 @@ components:
       bearerFormat: JWT
 
   schemas:
+    ProfileResponse:
+      type: object
+      required:
+        - user
+      properties:
+        user:
+          $ref: '#/components/schemas/UserResponse'
+        profileTags:
+          type: array
+          items:
+            type: string
+        projects:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProfileProjects'
+        bio:
+          type: string
 
     UserResponse:
       type: object
@@ -100,3 +147,28 @@ components:
         - ARTIST
         - USER
         - DEVELOPER
+    ProfileProjects:
+      type: object
+      properties:
+        owner:
+          type: string
+        projectName:
+          type: string
+        projectDescription:
+          type: string
+        projectStatus:
+          type: string
+          enum:
+            - NEW
+            - STARTING
+            - LATE
+            - UPDATING
+            - TESTING
+        points:
+          type: integer
+          format: int64
+        members:
+          type: array
+          items:
+            type: string
+

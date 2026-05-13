@@ -1,0 +1,138 @@
+openapi: 3.0.3
+
+info:
+  title: Indev Projects API
+  description: Project endpoint
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Local development
+
+tags:
+  - name: Projects
+    description: Project operations
+
+paths:
+
+  /project/{userId}:
+    get:
+      tags: [Projects]
+      summary: Get projects by userId
+      description: Returns a list of projects by userId. Authentication required.
+      operationId: getProjectsByUserId
+      security:
+        - bearerAuth: []
+
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          description: User id
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Projects found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectResponseList'
+        '401':
+          description: Unauthorized
+
+        '404':
+          description: Projects not found
+
+  /project:
+    post:
+      tags: [Projects]
+      summary: Create a new project
+      description: Creates a new project. Authentication required.
+      operationId: createProject
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectRequest'
+      responses:
+        '200':
+          description: Project created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectResponse'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Error creating project
+
+components:
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ProjectResponse:
+      type: object
+      properties:
+        owner:
+          type: string
+        projectName:
+          type: string
+        projectDescription:
+          type: string
+        projectStatus:
+          type: string
+          enum:
+            - NEW
+            - STARTING
+            - LATE
+            - UPDATING
+            - TESTING
+        points:
+          type: integer
+          format: int64
+        members:
+          type: array
+          items:
+            type: string
+
+    ProjectRequest:
+      type: object
+      required:
+        - owner
+        - members
+        - projectName
+        - projectDescription
+      properties:
+        owner:
+          type: string
+        projectName:
+          type: string
+        projectDescription:
+          type: string
+        projectStatus:
+          type: string
+          enum:
+            - NEW
+            - STARTING
+            - LATE
+            - UPDATING
+            - TESTING
+        members:
+          type: array
+          items:
+            type: string
+    ProjectResponseList:
+      type: array
+      items:
+        $ref: '#/components/schemas/ProjectResponse'
+
+

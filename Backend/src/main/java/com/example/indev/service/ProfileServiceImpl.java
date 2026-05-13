@@ -1,0 +1,62 @@
+package com.example.indev.service;
+
+import com.example.indev.api.model.users.ProfileProjects;
+import com.example.indev.controller.transformer.ProfileTransformer;
+import com.example.indev.controller.transformer.UserTransformer;
+import com.example.indev.domain.Profile;
+import com.example.indev.domain.userAuth.User;
+import com.example.indev.dto.ProfileODTO;
+import com.example.indev.exceptions.UserNotFoundException;
+import com.example.indev.repository.ProfileRepository;
+import com.example.indev.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ProfileServiceImpl implements ProfileService {
+    @Autowired
+    ProfileRepository profileRepository;
+    @Autowired
+    UserRepository userRepository;
+    @Autowired
+    UserTransformer userTransformer;
+    @Autowired
+    ProfileTransformer profileTransformer;
+    @Autowired
+    ProjectService projectService;
+
+    @Override
+    public ProfileODTO getProfileByUserIdToDTO (Long userId) {
+        Profile profile = getProfileByUserId(userId);
+        ProfileODTO profileODTO = profileTransformer.toProfileODTO(profile);
+        List<ProfileProjects> profileProjects = projectService.findProfileProjectsByUserId(userId);
+        if(!profileProjects.isEmpty()) {
+            profileODTO.setProjects(profileProjects);
+        }
+        return profileODTO;
+
+    }
+    @Override
+    public ProfileODTO createProfile(User user) {
+        Profile profile = new Profile();
+        profile.setUser(user);
+        profileRepository.save(profile);
+        return profileTransformer.toProfileODTO(profile);
+    }
+
+    @Override
+    public ProfileODTO updateProfile( Profile newProfile) { //A cambiar por lo que llegue en el endpoint, que tendra user_id
+        User user = userRepository.findById(newProfile.getUser().getId()).orElseThrow(UserNotFoundException::new);
+        Profile profile = getProfileByUserId(user.getId());
+        profile.setProfileTags(newProfile.getProfileTags());
+        profile.setBio(newProfile.getBio());
+        profileRepository.save(profile);
+        return profileTransformer.toProfileODTO(profile);
+    }
+
+    private Profile getProfileByUserId(Long userId) {
+        return  profileRepository.findByUserId(userId).orElseThrow(UserNotFoundException::new);
+    }
+}
