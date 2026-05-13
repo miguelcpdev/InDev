@@ -13,5 +13,5 @@ public class LoginDto {
     @Email(message = "Field Email has to follow an Email valid pattern")
     private String email;
     @NotBlank
-    private String passWord;
+    private String password;
 }

@@ -1,12 +1,12 @@
 import axiosConfig from "./axiosConfig";
 
 export const login = async (credentials) => {
-  const { data } = await axiosConfig.post("/auth/login", credentials);
+  const { data } = await axiosConfig.post("/api/auth/login", credentials);
   return data;
 };
 
 export const register = async (payload) => {
-  const { data } = await axiosConfig.post("/auth/register", payload);
+  const { data } = await axiosConfig.post("/api/auth/register", payload);
   return data;
 };
 

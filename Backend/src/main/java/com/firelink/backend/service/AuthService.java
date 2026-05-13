@@ -46,7 +46,7 @@ public class AuthService {
             throw new RuntimeException("Invalid credentials");
         }
 
-        if (!passwordEncoder.matches(loginDto.getPassWord(), user.get().getPassword())) {
+        if (!passwordEncoder.matches(loginDto.getPassword(), user.get().getPassword())) {
             throw new RuntimeException("Invalid credentials");
         }
 
