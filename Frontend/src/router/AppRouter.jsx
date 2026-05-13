@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
+import PrivateRoute from "./PrivateRoute";
 import GameDetail from "../pages/GameDetail";
 import Home from "../pages/Home";
 import Login from "../pages/Login";
@@ -15,7 +16,14 @@ export default function AppRouter() {
           <Route path="/" element={<Home />} />
           <Route path="/game/:id" element={<GameDetail />} />
           <Route path="/search" element={<Search />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route 
+            path="/profile" 
+            element={
+              <PrivateRoute>
+                <Profile />
+              </PrivateRoute>
+            } 
+          />
         </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
