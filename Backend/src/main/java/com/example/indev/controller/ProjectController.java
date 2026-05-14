@@ -1,0 +1,29 @@
+package com.example.indev.controller;
+
+import com.example.indev.api.model.projects.ProjectRequest;
+import com.example.indev.api.model.projects.ProjectResponse;
+import com.example.indev.api.projects.ProjectsApi;
+import com.example.indev.service.ProjectService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+public class ProjectController implements ProjectsApi {
+    @Autowired
+    ProjectService projectService;
+
+    @Override
+    public ResponseEntity<ProjectResponse> createProject(ProjectRequest projectRequest) {
+        ProjectResponse createdProject = projectService.createProject(projectRequest);
+        return ResponseEntity.ok(createdProject);
+    }
+
+    @Override
+    public ResponseEntity<List<ProjectResponse>> getProjectsByUserId(Long userId) {
+        List<ProjectResponse> response = projectService.findProjectsResponseByUserId(userId);
+        return ResponseEntity.ok(response);
+    }
+}

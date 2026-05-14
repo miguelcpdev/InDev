@@ -21,10 +21,11 @@ public class Project {
     private Long id;
     @ManyToOne
     private User owner;
+    @Column(unique = true)
     private String projectName;
     private ProjectStatus projectStatus;
     private String projectDescription;
-    private Long points;
+    private Long points = 0L;
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "project_members",
@@ -33,5 +34,5 @@ public class Project {
     )
     private List<User> members = new ArrayList<>();
     @ElementCollection(fetch = FetchType.EAGER)
-    private List<String> externalUrl;
+    private List<String> externalUrl = new ArrayList<>();
 }

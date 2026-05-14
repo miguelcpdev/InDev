@@ -21,7 +21,7 @@ public class Profile {
     @OneToOne
     private User user;
     @ElementCollection(fetch = FetchType.EAGER)
-    private List<ProfileTags> profileTags;
+    private List<ProfileTags> profileTags = new ArrayList<>();
     private String bio;
 
     public List<String> getProfileTagsString() {

@@ -17,23 +17,23 @@ tags:
 
 paths:
 
-  /users/{email}:
+  /users/{userId}:
     get:
       tags: [Users]
-      summary: Get user by email
-      description: Returns a user by email. Authentication required.
-      operationId: getUserByEmail
+      summary: Get user by userId
+      description: Returns a user by userId. Authentication required.
+      operationId: getUserByUserId
       security:
         - bearerAuth: []
 
       parameters:
-        - name: email
+        - name: userId
           in: path
           required: true
-          description: User email
+          description: User id
           schema:
-            type: string
-            format: email
+            type: integer
+            format: int64
 
       responses:
         '200':
@@ -52,8 +52,8 @@ paths:
   /profile/{userId}:
     get:
       tags: [Profile]
-      summary: Get user profile by id
-      description: Returns a user profile bi id. Authentication required.
+      summary: Get user profile by userId
+      description: Returns a user profile by userId. Authentication required.
       operationId: getUserProfile
       security:
         - bearerAuth: []
@@ -113,6 +113,9 @@ components:
         - points
         - userType
       properties:
+        id:
+          type: integer
+          format: int64
         email:
           type: string
           format: email
@@ -150,6 +153,9 @@ components:
     ProfileProjects:
       type: object
       properties:
+        id:
+          type: integer
+          format: int64
         owner:
           type: string
         projectName:

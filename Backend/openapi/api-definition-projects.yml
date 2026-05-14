@@ -30,7 +30,8 @@ paths:
           required: true
           description: User id
           schema:
-            type: string
+            type: integer
+            format: int64
       responses:
         '200':
           description: Projects found
@@ -82,6 +83,9 @@ components:
     ProjectResponse:
       type: object
       properties:
+        id:
+          type: integer
+          format: int64
         owner:
           type: string
         projectName:
@@ -103,6 +107,14 @@ components:
           type: array
           items:
             type: string
+        externalUrl:
+          type: array
+          items:
+            type: string
+        posts:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectPost'
 
     ProjectRequest:
       type: object
@@ -112,8 +124,12 @@ components:
         - projectName
         - projectDescription
       properties:
+        id:
+          type: integer
+          format: int64
         owner:
-          type: string
+          type: integer
+          format: int64
         projectName:
           type: string
         projectDescription:
@@ -129,10 +145,50 @@ components:
         members:
           type: array
           items:
+            type: integer
+            format: int64
+        externalUrl:
+          type: array
+          items:
             type: string
+
     ProjectResponseList:
       type: array
       items:
         $ref: '#/components/schemas/ProjectResponse'
+
+    ProjectPost:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        project:
+          type: string
+        userInfo:
+          type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+            name:
+              type: string
+        subject:
+          type: string
+        description:
+          type: string
+        textContent:
+          type: string
+        postType:
+          type: string
+          enum:
+            - SEARCHING_TALENT
+            - SEARCHING_TESTERS
+            - RELEASE
+            - NEWS
+        attachedFiles:
+          type: array
+          items:
+            type: string
 
 

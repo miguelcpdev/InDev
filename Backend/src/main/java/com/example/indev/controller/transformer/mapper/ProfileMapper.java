@@ -9,7 +9,5 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface ProfileMapper {
     ProfileResponse toProfileResponse(ProfileODTO profileDto);
-    ProfileODTO toProfileODTO(ProfileResponse response);
-    Profile toProfile(ProfileODTO profileDto);
     ProfileODTO toProfileODTO(Profile profile);
 }

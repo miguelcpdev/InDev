@@ -2,8 +2,10 @@ package com.example.indev.service;
 
 import com.example.indev.api.model.users.ProfileProjects;
 import com.example.indev.controller.transformer.ProfileTransformer;
+import com.example.indev.controller.transformer.ProjectTransformer;
 import com.example.indev.controller.transformer.UserTransformer;
 import com.example.indev.domain.Profile;
+import com.example.indev.domain.Project;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.dto.ProfileODTO;
 import com.example.indev.exceptions.UserNotFoundException;
@@ -25,13 +27,16 @@ public class ProfileServiceImpl implements ProfileService {
     @Autowired
     ProfileTransformer profileTransformer;
     @Autowired
+    ProjectTransformer projectTransformer;
+    @Autowired
     ProjectService projectService;
 
     @Override
     public ProfileODTO getProfileByUserIdToDTO (Long userId) {
         Profile profile = getProfileByUserId(userId);
         ProfileODTO profileODTO = profileTransformer.toProfileODTO(profile);
-        List<ProfileProjects> profileProjects = projectService.findProfileProjectsByUserId(userId);
+        List<Project> projectResponse = projectService.findProjectByUserId(userId);
+        List<ProfileProjects> profileProjects = projectTransformer.toProfileProjectsList(projectResponse);
         if(!profileProjects.isEmpty()) {
             profileODTO.setProjects(profileProjects);
         }

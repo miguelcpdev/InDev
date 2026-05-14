@@ -12,12 +12,9 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ProfileODTO {
+    private Long id;
     private UserODTO user;
-
     private List<String> profileTags = new ArrayList<>();
-
     private List<ProfileProjects> projects = new ArrayList<>();
-
     private String bio;
-
 }

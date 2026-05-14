@@ -8,7 +8,6 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface UserMapper {
     UserResponse toUserResponse(UserODTO dto);
-    UserODTO toUserODTO(UserResponse response);
     UserODTO toUserODTO(User user);
     User toUser(UserODTO userODTO);
 

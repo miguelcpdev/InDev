@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -26,6 +27,8 @@ public class Post {
     private String subject;
     private  String description;
     private String textContent;
+    @Enumerated(EnumType.STRING)
     private PostType postType;
-    private List<String> attachedFiles;
+    @ElementCollection(fetch = FetchType.EAGER)
+    private List<String> attachedFiles = new ArrayList<>();
 }
