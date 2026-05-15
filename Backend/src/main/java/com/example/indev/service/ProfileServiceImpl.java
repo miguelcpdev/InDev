@@ -8,9 +8,10 @@ import com.example.indev.domain.Profile;
 import com.example.indev.domain.Project;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.dto.ProfileODTO;
+import com.example.indev.exceptions.UserMismatchException;
 import com.example.indev.exceptions.UserNotFoundException;
 import com.example.indev.repository.ProfileRepository;
-import com.example.indev.repository.UserRepository;
+import com.example.indev.service.userAuthServices.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +22,7 @@ public class ProfileServiceImpl implements ProfileService {
     @Autowired
     ProfileRepository profileRepository;
     @Autowired
-    UserRepository userRepository;
+    UserService userService;
     @Autowired
     UserTransformer userTransformer;
     @Autowired
@@ -53,7 +54,10 @@ public class ProfileServiceImpl implements ProfileService {
 
     @Override
     public ProfileODTO updateProfile( Profile newProfile) { //A cambiar por lo que llegue en el endpoint, que tendra user_id
-        User user = userRepository.findById(newProfile.getUser().getId()).orElseThrow(UserNotFoundException::new);
+        User user = userService.getAuthenticated();
+        if(!user.getId().equals(newProfile.getUser().getId())){
+            throw  new UserMismatchException(newProfile.getUser().getId().toString());
+        }
         Profile profile = getProfileByUserId(user.getId());
         profile.setProfileTags(newProfile.getProfileTags());
         profile.setBio(newProfile.getBio());

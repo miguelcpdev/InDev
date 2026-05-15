@@ -7,18 +7,17 @@ import com.example.indev.domain.Post;
 import com.example.indev.domain.Project;
 import com.example.indev.domain.userAuth.PostType;
 import com.example.indev.domain.userAuth.User;
-import com.example.indev.exceptions.MemberNotFoundException;
-import com.example.indev.exceptions.PostNotFoundException;
-import com.example.indev.exceptions.ProjectNotFoundException;
-import com.example.indev.exceptions.UserNotOwnerException;
+import com.example.indev.exceptions.*;
 import com.example.indev.repository.PostRepository;
 import com.example.indev.repository.ProjectRepository;
 import com.example.indev.service.userAuthServices.UserService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class PostServiceImpl implements PostService {
@@ -34,12 +33,18 @@ public class PostServiceImpl implements PostService {
     @Transactional
     @Override
     public PostResponse createPost(PostRequest postRequest, Long projectId) {
+        String email = Objects.requireNonNull(SecurityContextHolder.getContext().getAuthentication()).getName();
+        User user = userService.findByEmail(email);
+        if(!user.getId().equals( postRequest.getUser())){
+            throw  new UserMismatchException(postRequest.getUser().toString());
+        }
+
         Post post = postTransformer.toPost(postRequest);
         Project project = projectRepository.findByIdWithMembers(projectId).orElseThrow(
                 ()->new ProjectNotFoundException(projectId.toString())
         );
-        User user = userService.findById(postRequest.getUser());
-        if (project.getMembers().stream().anyMatch(userProject-> user.getId() == userProject.getId() )){
+
+        if (project.getMembers().stream().anyMatch(userProject-> Objects.equals(user.getId(), userProject.getId()))){
             post.setUser(user);
             post.setProject(project);
             postRepository.save(post);
@@ -51,8 +56,12 @@ public class PostServiceImpl implements PostService {
     @Transactional
     @Override
     public PostResponse editPost(PostRequest postRequest) throws UserNotOwnerException {
+        User user = userService.getAuthenticated();
+        if(!user.getId().equals( postRequest.getUser())){
+            throw  new UserMismatchException(postRequest.getUser().toString());
+        }
+
         Post updatingPost = findById(postRequest.getId());
-        User user = userService.findById(postRequest.getUser());
 
         if(!updatingPost.getProject().getMembers().contains(user)){
             throw new MemberNotFoundException(postRequest.getUser().toString());
@@ -79,8 +88,13 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public void deletePost(Long postId, Long userId) {
+        User user = userService.getAuthenticated();
+        if(!user.getId().equals( userId)){
+            throw  new UserMismatchException(userId.toString());
+        }
+
         Post post = findById(postId);
-        User user = userService.findById(userId);
+
         if(!post.getProject().getMembers().contains(user)){
             throw new MemberNotFoundException(user.getId().toString());
         }

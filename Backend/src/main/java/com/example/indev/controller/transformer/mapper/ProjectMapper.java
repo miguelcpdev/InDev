@@ -46,7 +46,7 @@ public interface ProjectMapper {
 
     default ProjectStatus map(ProjectRequest.ProjectStatusEnum status) {
         if (status == null) return null;
-        return ProjectStatus.valueOf(status.name());
+        return ProjectStatus.fromString(status.name());
     }
 
 }

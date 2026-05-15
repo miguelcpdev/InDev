@@ -11,5 +11,7 @@ public interface ProjectService {
     List<ProjectResponse> findProjectsResponseByUserId(Long userId);
     ProjectResponse createProject(ProjectRequest project);
     Project findByProjectId(Long projectId);
+    ProjectResponse editProject(ProjectRequest project);
     void deleteProject(Long projectId, Long userId);
+
 }

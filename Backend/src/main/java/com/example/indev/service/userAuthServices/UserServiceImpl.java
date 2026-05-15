@@ -7,9 +7,11 @@ import com.example.indev.exceptions.UserAlreadyExistsException;
 import com.example.indev.exceptions.UserNotFoundException;
 import com.example.indev.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class UserServiceImpl implements  UserService{
@@ -48,6 +50,11 @@ public class UserServiceImpl implements  UserService{
         User userEditing = findById(userId);
         userEditing.setAvatarUrl(newAvatar);
         userRepository.save(userEditing);   
+     }
+
+     public User getAuthenticated(){
+        String email = Objects.requireNonNull(SecurityContextHolder.getContext().getAuthentication()).getName();
+        return findByEmail(email);
      }
 
     private boolean existsByEmail(String email){
