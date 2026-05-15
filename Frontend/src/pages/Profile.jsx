@@ -25,18 +25,19 @@ export default function Profile() {
       navigate("/login");
       return;
     }
-    getProfile()
+    if (!user?.email) return;
+    getProfile(user.email)
       .then(setProfileData)
       .catch(() => setProfileData(null));
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, navigate, user?.email]);
 
   const displayUser = profileData || user;
   const ownedProjects = mockProjects.slice(0, 2);
   const followedProjects = mockProjects.slice(2, 5);
   const sentApplications = mockCollabRequests.slice(0, 2);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate("/");
   };
 

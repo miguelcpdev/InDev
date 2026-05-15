@@ -14,8 +14,8 @@ export default function Navbar() {
   const navigate = useNavigate();
   const closeMenu = () => setIsMenuOpen(false);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     closeMenu();
     navigate("/");
   };

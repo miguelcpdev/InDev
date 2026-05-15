@@ -1,10 +1,17 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { register } from "../api/authService";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Register() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ username: "", email: "", password: "", confirmPassword: "" });
+  const { register } = useAuth();
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    userType: "USER",
+  });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -19,10 +26,22 @@ export default function Register() {
     }
     setLoading(true);
     try {
-      await register({ username: form.username, email: form.email, password: form.password });
-      navigate("/login");
+      await register({
+        name: form.name,
+        email: form.email,
+        password: form.password,
+        userType: form.userType,
+      });
+      navigate("/");
     } catch (err) {
-      setError(err?.response?.data?.message || "Error al registrarse. Inténtalo de nuevo.");
+      const status = err?.response?.status;
+      const fallback =
+        status === 409
+          ? "Ya existe una cuenta con ese correo."
+          : status === 400
+          ? "Revisa los campos: el nombre admite 25 caracteres y la contraseña entre 6 y 25."
+          : "Error al registrarse. Inténtalo de nuevo.";
+      setError(err?.response?.data?.message || fallback);
     } finally {
       setLoading(false);
     }
@@ -66,17 +85,18 @@ export default function Register() {
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <div className="auth-field">
-              <label htmlFor="username" className="auth-label">Nombre de usuario</label>
+              <label htmlFor="name" className="auth-label">Nombre visible</label>
               <input
-                id="username"
-                name="username"
+                id="name"
+                name="name"
                 type="text"
                 className="auth-input"
-                placeholder="tu_nombre"
-                value={form.username}
+                placeholder="Tu nombre de creador"
+                value={form.name}
                 onChange={handleChange}
                 required
-                autoComplete="username"
+                maxLength={25}
+                autoComplete="name"
               />
             </div>
 
@@ -91,8 +111,23 @@ export default function Register() {
                 value={form.email}
                 onChange={handleChange}
                 required
+                maxLength={35}
                 autoComplete="email"
               />
+            </div>
+
+            <div className="auth-field">
+              <label htmlFor="userType" className="auth-label">¿Cómo te describes?</label>
+              <select
+                id="userType"
+                name="userType"
+                className="auth-input"
+                value={form.userType}
+                onChange={handleChange}>
+                <option value="USER">Jugador / seguidor</option>
+                <option value="DEVELOPER">Desarrollador/a indie</option>
+                <option value="ARTIST">Artista / músico / tester</option>
+              </select>
             </div>
 
             <div className="auth-field">
@@ -102,10 +137,12 @@ export default function Register() {
                 name="password"
                 type="password"
                 className="auth-input"
-                placeholder="••••••••"
+                placeholder="6-25 caracteres"
                 value={form.password}
                 onChange={handleChange}
                 required
+                minLength={6}
+                maxLength={25}
                 autoComplete="new-password"
               />
             </div>
@@ -117,10 +154,12 @@ export default function Register() {
                 name="confirmPassword"
                 type="password"
                 className="auth-input"
-                placeholder="••••••••"
+                placeholder="Repite tu contraseña"
                 value={form.confirmPassword}
                 onChange={handleChange}
                 required
+                minLength={6}
+                maxLength={25}
                 autoComplete="new-password"
               />
             </div>

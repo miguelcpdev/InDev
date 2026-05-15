@@ -22,7 +22,12 @@ export default function Login() {
       await login(form);
       navigate("/");
     } catch (err) {
-      setError(err?.response?.data?.message || "Error al iniciar sesión. Verifica tus credenciales.");
+      const status = err?.response?.status;
+      const fallback =
+        status === 401
+          ? "Credenciales inválidas."
+          : "No se pudo conectar. Verifica que el backend esté arriba en :8080.";
+      setError(err?.response?.data?.message || fallback);
     } finally {
       setLoading(false);
     }
