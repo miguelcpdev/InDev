@@ -1,12 +1,13 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import PrivateRoute from "./PrivateRoute";
-import GameDetail from "../pages/GameDetail";
 import Home from "../pages/Home";
 import Login from "../pages/Login";
 import Profile from "../pages/Profile";
+import Projects from "../pages/Projects";
+import ProjectDetail from "../pages/ProjectDetail";
+import Ranking from "../pages/Ranking";
 import Register from "../pages/Register";
-import Search from "../pages/Search";
 
 export default function AppRouter() {
   return (
@@ -14,8 +15,9 @@ export default function AppRouter() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/game/:id" element={<GameDetail />} />
-          <Route path="/search" element={<Search />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/ranking" element={<Ranking />} />
           <Route
             path="/profile"
             element={
@@ -27,6 +29,8 @@ export default function AppRouter() {
         </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/search" element={<Navigate to="/projects" replace />} />
+        <Route path="/game/:id" element={<Navigate to="/projects" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

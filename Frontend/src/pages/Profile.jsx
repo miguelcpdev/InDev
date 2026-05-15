@@ -1,40 +1,24 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import PointsBadge from "../components/PointsBadge";
+import ProjectCard from "../components/ProjectCard";
+import CollabRequestItem from "../components/CollabRequestItem";
 import { getProfile } from "../api/authService";
+import { mockCollabRequests, mockProjects } from "../data/mockProjects";
 import { useAuth } from "../hooks/useAuth";
 
-const mockProjects = [
-  {
-    id: 1,
-    game: "Crowsworn",
-    phase: "Alpha",
-    text: "Mundo de fantasía oscura estilo Metroidvania con un combate vertiginoso.",
-    date: "16 Abr 2025",
-    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg",
-  },
-  {
-    id: 2,
-    game: "Earthblade",
-    phase: "Prototipado",
-    text: "Aventura 2D enfocada en la exploración continua y el plataformeo.",
-    date: "3 Mar 2025",
-    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co5xkk.jpg",
-  },
-  {
-    id: 3,
-    game: "Mina the Hollower",
-    phase: "Desarrollo",
-    text: "Homenaje a los juegos de acción portátiles de los 90.",
-    date: "12 Feb 2025",
-    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vcx.jpg",
-  },
+const TABS = [
+  { id: "owned", label: "Mis proyectos" },
+  { id: "followed", label: "Siguiendo" },
+  { id: "applications", label: "Postulaciones" },
+  { id: "settings", label: "Ajustes" },
 ];
 
 export default function Profile() {
   const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
   const [profileData, setProfileData] = useState(null);
-  const [activeTab, setActiveTab] = useState("projects"); // projects, devlogs, settings
+  const [activeTab, setActiveTab] = useState("owned");
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -47,15 +31,22 @@ export default function Profile() {
   }, [isAuthenticated, navigate]);
 
   const displayUser = profileData || user;
+  const ownedProjects = mockProjects.slice(0, 2);
+  const followedProjects = mockProjects.slice(2, 5);
+  const sentApplications = mockCollabRequests.slice(0, 2);
 
   const handleLogout = () => {
     logout();
     navigate("/");
   };
 
+  const initial =
+    displayUser?.username?.[0]?.toUpperCase() ?? displayUser?.name?.[0]?.toUpperCase() ?? "?";
+  const displayName = displayUser?.username || displayUser?.name || "Usuario";
+
   return (
     <main className="profile-page">
-      {/* ── Banner con imagen de fondo ── */}
+      {/* ── Banner ── */}
       <div className="profile-banner">
         <div className="profile-banner-bg">
           <img src="/homeBackground.webp" alt="" />
@@ -63,191 +54,166 @@ export default function Profile() {
         </div>
         <div className="profile-banner-content">
           <div className="profile-avatar">
-            <span className="profile-avatar-initial">{displayUser?.username?.[0]?.toUpperCase() ?? displayUser?.name?.[0]?.toUpperCase() ?? "?"}</span>
+            <span className="profile-avatar-initial">{initial}</span>
           </div>
           <div className="profile-banner-info">
-            <p className="profile-eyebrow">Perfil de desarrollador/jugador</p>
-            <h1 className="profile-username">{displayUser?.username || displayUser?.name || "Usuario"}</h1>
+            <p className="profile-eyebrow">Perfil</p>
+            <h1 className="profile-username">{displayName}</h1>
             <p className="profile-email">{displayUser?.email ?? ""}</p>
           </div>
-          <button className="profile-logout-btn" onClick={handleLogout}>
+          <button className="profile-logout-btn" onClick={handleLogout} type="button">
             Cerrar sesión →
           </button>
         </div>
       </div>
 
-      {/* ── Tabs ── */}
-      <div className="flex justify-center mt-6 border-b border-white/10 max-w-4xl mx-auto px-4">
-        <button
-          onClick={() => setActiveTab("projects")}
-          className={\`px-6 py-3 font-medium transition-colors \${activeTab === "projects" ? "text-primary border-b-2 border-primary" : "text-white/60 hover:text-white"}\`}>
-          Mis Proyectos
-        </button>
-        <button
-          onClick={() => setActiveTab("devlogs")}
-          className={\`px-6 py-3 font-medium transition-colors \${activeTab === "devlogs" ? "text-primary border-b-2 border-primary" : "text-white/60 hover:text-white"}\`}>
-          Devlogs
-        </button>
-        <button
-          onClick={() => setActiveTab("settings")}
-          className={\`px-6 py-3 font-medium transition-colors \${activeTab === "settings" ? "text-primary border-b-2 border-primary" : "text-white/60 hover:text-white"}\`}>
-          Ajustes
-        </button>
+      {/* ── Stats bar ── */}
+      <div className="profile-stats-bar">
+        <div className="profile-stats-inner">
+          <div className="profile-stat">
+            <span className="profile-stat-value">{ownedProjects.length}</span>
+            <span className="profile-stat-label">Proyectos propios</span>
+          </div>
+          <div className="profile-stat-sep" aria-hidden="true" />
+          <div className="profile-stat">
+            <span className="profile-stat-value">{followedProjects.length}</span>
+            <span className="profile-stat-label">Siguiendo</span>
+          </div>
+          <div className="profile-stat-sep" aria-hidden="true" />
+          <div className="profile-stat">
+            <span className="profile-stat-value">{sentApplications.length}</span>
+            <span className="profile-stat-label">Postulaciones</span>
+          </div>
+          <div className="profile-stat-sep" aria-hidden="true" />
+          <div className="profile-stat profile-stat--points">
+            <PointsBadge value={7} max={10} />
+          </div>
+        </div>
       </div>
 
-      <div className="max-w-4xl mx-auto min-h-[40vh] py-8">
-        {/* ── Contenido: Mis Proyectos ── */}
-        {activeTab === "projects" && (
+      {/* ── Tabs ── */}
+      <nav className="project-tabs" aria-label="Secciones del perfil">
+        <div className="project-tabs-inner">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              className={`project-tab${activeTab === t.id ? " project-tab--active" : ""}`}
+              onClick={() => setActiveTab(t.id)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <section className="project-tab-content">
+        {activeTab === "owned" && (
           <>
-            {/* ── Barra de estadísticas ── */}
-            <div className="profile-stats-bar mb-10">
-              <div className="profile-stats-inner">
-                <div className="profile-stat">
-                  <span className="profile-stat-value">{mockProjects.length}</span>
-                  <span className="profile-stat-label">Proyectos Activos</span>
-                </div>
-                <div className="profile-stat-sep" aria-hidden="true" />
-                <div className="profile-stat">
-                  <span className="profile-stat-value">12</span>
-                  <span className="profile-stat-label">Devlogs</span>
-                </div>
-                <div className="profile-stat-sep" aria-hidden="true" />
-                <div className="profile-stat">
-                  <span className="profile-stat-value">25</span>
-                  <span className="profile-stat-label">Colaboradores</span>
-                </div>
-              </div>
+            <div className="profile-section-head">
+              <h2 className="section-heading">Tus proyectos</h2>
+              <button type="button" className="btn-pixel">
+                + Nuevo proyecto
+              </button>
             </div>
-
-            {/* ── Lista de proyectos ── */}
-            <section className="profile-reviews">
-              <div className="profile-reviews-inner">
-                <div className="profile-reviews-header">
-                  <h2 className="section-heading">Proyectos en curso</h2>
-                  <Link to="/search" className="text-link">
-                    Explorar más proyectos →
-                  </Link>
-                </div>
-
-                <div className="profile-reviews-list">
-                  {mockProjects.map((r) => (
-                    <article key={r.id} className="profile-review-card">
-                      <div className="prc-cover">
-                        <img src={r.img} alt={r.game} />
-                      </div>
-                      <div className="prc-body">
-                        <p className="prc-game">{r.game} <span className="text-xs ml-2 text-primary border border-primary/30 px-2 py-0.5 rounded-full">{r.phase}</span></p>
-                        <p className="prc-text">"{r.text}"</p>
-                        <div className="prc-meta">
-                          <span className="prc-date">Última act: {r.date}</span>
-                        </div>
-                      </div>
-                      <Link to={\`/game/\${r.id}\`} className="prc-arrow" aria-label={\`Ver proyecto \${r.game}\`}>
-                        →
-                      </Link>
-                    </article>
-                  ))}
-                </div>
+            {ownedProjects.length === 0 ? (
+              <div className="empty-state">
+                <p className="empty-state-title">Aún no has lanzado ningún proyecto.</p>
+                <p className="empty-state-sub">
+                  Recuerda: el proyecto solo se vuelve público cuando publicas tu primer devlog.
+                </p>
               </div>
-            </section>
+            ) : (
+              <div className="project-grid">
+                {ownedProjects.map((p) => (
+                  <ProjectCard key={p.id} project={p} />
+                ))}
+              </div>
+            )}
           </>
         )}
 
-        {/* ── Contenido: Devlogs ── */}
-        {activeTab === "devlogs" && (
-          <section className="px-4 text-center py-20">
-            <div className="text-6xl mb-4">📝</div>
-            <h2 className="text-2xl font-bold mb-2">Mis Devlogs y Actualizaciones</h2>
-            <p className="text-white/60 mb-6">Comparte el progreso de tu juego con la comunidad.</p>
-            <button className="btn-primary hover:scale-105 active:scale-95 transition-transform cursor-pointer shadow-[0_0_15px_rgba(235,160,89,0.3)] border border-primary">
-              Escribir nuevo Devlog
-            </button>
-          </section>
+        {activeTab === "followed" && (
+          <>
+            <div className="profile-section-head">
+              <h2 className="section-heading">Proyectos que sigues</h2>
+              <Link to="/projects" className="text-link">
+                Descubrir más →
+              </Link>
+            </div>
+            <div className="project-grid">
+              {followedProjects.map((p) => (
+                <ProjectCard key={p.id} project={p} />
+              ))}
+            </div>
+          </>
         )}
 
-        {/* ── Contenido: Ajustes ── */}
+        {activeTab === "applications" && (
+          <>
+            <div className="profile-section-head">
+              <h2 className="section-heading">Tus postulaciones</h2>
+              <Link to="/projects" className="text-link">
+                Ver llamadas abiertas →
+              </Link>
+            </div>
+            <div className="collab-grid">
+              {sentApplications.map((c) => (
+                <CollabRequestItem key={c.id} request={c} />
+              ))}
+            </div>
+          </>
+        )}
+
         {activeTab === "settings" && (
-          <section className="px-4 animate-fade-in">
-            <h2 className="text-2xl font-bold mb-8">Ajustes del perfil</h2>
-
-            <div className="space-y-8 max-w-xl mx-auto bg-dark/50 p-8 rounded-2xl border border-white/5">
-              {/* Cambiar foto */}
-              <div className="flex items-center gap-6 pb-6 border-b border-white/5">
-                <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center text-primary text-3xl font-bold overflow-hidden border-2 border-primary/50 relative group cursor-pointer">
-                  {displayUser?.username?.[0]?.toUpperCase() ?? displayUser?.name?.[0]?.toUpperCase() ?? "?"}
-                  <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="text-xs text-white uppercase tracking-widest">Editar</span>
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-medium mb-1">Logotipo del estudio / Foto</h3>
-                  <p className="text-sm text-white/50 mb-3">Sube una nueva foto de tu perfil o estudio.</p>
-                  <label className="btn-secondary text-sm cursor-pointer inline-block">
-                    Seleccionar archivo
-                    <input type="file" className="hidden" accept="image/*" />
-                  </label>
-                </div>
+          <>
+            <div className="profile-section-head">
+              <h2 className="section-heading">Ajustes</h2>
+            </div>
+            <form className="settings-form" onSubmit={(e) => e.preventDefault()}>
+              <div className="settings-field">
+                <label className="auth-label">Nombre visible</label>
+                <input
+                  className="auth-input"
+                  type="text"
+                  defaultValue={displayName}
+                  placeholder="Tu nombre de creador"
+                />
               </div>
-
-              {/* Cambiar nombre */}
-              <div className="space-y-4 pb-6 border-b border-white/5">
-                <h3 className="font-medium">Identidad en la plataforma</h3>
-                <div className="grid gap-2">
-                  <label className="text-sm text-white/60">Nombre de desarrollador o usuario</label>
-                  <input
-                    type="text"
-                    defaultValue={displayUser?.username || displayUser?.name || ""}
-                    className="input-field max-w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary transition-colors"
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <label className="text-sm text-white/60">Correo electrónico</label>
-                  <input
-                    type="email"
-                    defaultValue={displayUser?.email ?? ""}
-                    className="input-field max-w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2 text-white opacity-50 cursor-not-allowed"
-                    readOnly
-                  />
-                  <span className="text-xs text-primary">El correo electrónico no se puede cambiar.</span>
-                </div>
+              <div className="settings-field">
+                <label className="auth-label">Correo electrónico</label>
+                <input
+                  className="auth-input"
+                  type="email"
+                  defaultValue={displayUser?.email ?? ""}
+                  readOnly
+                />
+                <p className="settings-hint">El correo no se puede modificar.</p>
               </div>
-
-              {/* Roles */}
-              <div className="space-y-4 pb-6 border-b border-white/5">
-                <h3 className="font-medium">¿A qué te dedicas?</h3>
-                <label className="flex items-start gap-3 cursor-pointer group">
-                  <div className="relative flex items-center h-5 mt-0.5">
-                    <input type="checkbox" className="peer sr-only" defaultChecked />
-                    <div className="w-10 h-5 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
-                  </div>
-                  <div>
-                    <span className="text-sm font-medium">Buscando colaborar en proyectos</span>
-                    <p className="text-xs text-white/50 mt-1">
-                      Muestra a los desarrolladores que estás disponible para unirte a sus equipos (arte, dev, sonido...).
-                    </p>
-                  </div>
+              <div className="settings-field">
+                <label className="auth-label">Rol principal</label>
+                <select className="auth-input" defaultValue="player">
+                  <option value="player">Jugador / seguidor</option>
+                  <option value="developer">Desarrollador/a indie</option>
+                  <option value="artist">Artista / músico / tester</option>
+                </select>
+              </div>
+              <div className="settings-toggle">
+                <label className="settings-toggle-label">
+                  <input type="checkbox" defaultChecked />
+                  <span>Disponible para colaborar en otros proyectos</span>
                 </label>
               </div>
-
-              {/* Guardar */}
-              <div className="flex justify-end gap-4 pt-2">
-                <button className="btn-secondary" onClick={() => setActiveTab("projects")}>
+              <div className="settings-actions">
+                <button type="button" className="btn-ghost" onClick={() => setActiveTab("owned")}>
                   Cancelar
                 </button>
-                <button className="btn-primary" onClick={() => alert("Cambios guardados exitosamente")}>
+                <button type="submit" className="auth-submit">
                   Guardar cambios
                 </button>
               </div>
-            </div>
-          </section>
+            </form>
+          </>
         )}
-      </div>
-
-      {/* ── Footer CTA ── */}
-      <section className="profile-cta">
-        <div className="profile-cta-inner">
-          <p className="profile-cta-text">¿En qué has estado trabajando?</p>
-        </div>
       </section>
     </main>
   );

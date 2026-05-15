@@ -1,7 +1,16 @@
 /* ─────────────────────────────────────────
+   FUENTES — pixel para labels, serif para titulares
+───────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap");
+
+/* ─────────────────────────────────────────
    DESIGN TOKENS
 ───────────────────────────────────────── */
 :root {
+  --font-pixel: "VT323", "Press Start 2P", "Courier New", monospace;
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-sans:  "Segoe UI", system-ui, sans-serif;
+
   --gold:       #f1bf50;
   --gold-light: #f7dfa0;
   --ember:      #d34a24;

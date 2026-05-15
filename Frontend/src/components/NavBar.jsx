@@ -2,6 +2,12 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
+const NAV_LINKS = [
+  { to: "/", label: "Inicio", end: true },
+  { to: "/projects", label: "Proyectos" },
+  { to: "/ranking", label: "Ranking" },
+];
+
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuth();
@@ -17,88 +23,92 @@ export default function Navbar() {
   const getLinkClass = ({ isActive }) => `nav-link${isActive ? " nav-link--active" : ""}`;
 
   return (
-    <>
-      {/* ── Main navbar ── */}
-      <header className="navbar">
-        <nav className="navbar-inner" aria-label="Navegación principal">
-          {/* Logo */}
-          <NavLink to="/" className="navbar-logo" onClick={closeMenu}>
-            <img src="/logo.svg" alt="FireLink logo" className="logo-img" />
-            <span className="logo-text">
-              Fire<span className="logo-accent">Link</span>
-            </span>
-          </NavLink>
+    <header className="navbar">
+      <nav className="navbar-inner" aria-label="Navegación principal">
+        <NavLink to="/" className="navbar-logo" onClick={closeMenu}>
+          <img src="/logo.svg" alt="FireLink logo" className="logo-img" />
+          <span className="logo-text">
+            Fire<span className="logo-accent">Link</span>
+          </span>
+          <span className="logo-pixel-tag">InDev</span>
+        </NavLink>
 
-          {/* Desktop links — center */}
-          <ul className="nav-links" role="list">
-            <li>
-              <NavLink to="/" className={getLinkClass} onClick={closeMenu}>
-                Inicio
+        <ul className="nav-links" role="list">
+          {NAV_LINKS.map((l) => (
+            <li key={l.to}>
+              <NavLink to={l.to} end={l.end} className={getLinkClass} onClick={closeMenu}>
+                {l.label}
               </NavLink>
             </li>
-            <li>
-              <NavLink to="/search" className={getLinkClass} onClick={closeMenu}>
-                Buscar
-              </NavLink>
-            </li>
+          ))}
+          {isAuthenticated && (
             <li>
               <NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>
                 Perfil
               </NavLink>
             </li>
-          </ul>
+          )}
+        </ul>
 
-          {/* Right: CTA + toggle */}
-          <div className="nav-right">
-            {isAuthenticated ? (
-              <div className="nav-user-menu">
-                <span className="nav-user-name">{user?.name}</span>
-                <button className="nav-logout" onClick={handleLogout}>
-                  Salir
-                </button>
-              </div>
-            ) : (
-              <NavLink to="/login" className="nav-cta" onClick={closeMenu}>
-                Login <span aria-hidden="true">↗</span>
-              </NavLink>
-            )}
-            <button
-              className="nav-toggle"
-              type="button"
-              aria-label="Menú"
-              aria-expanded={isMenuOpen}
-              onClick={() => setIsMenuOpen((p) => !p)}>
-              <span className={`bar${isMenuOpen ? " open" : ""}`} />
-              <span className={`bar${isMenuOpen ? " open" : ""}`} />
-              <span className={`bar${isMenuOpen ? " open" : ""}`} />
-            </button>
-          </div>
-        </nav>
-
-        {/* Mobile drawer */}
-        {isMenuOpen && (
-          <div className="nav-drawer">
-            <NavLink to="/" className={getLinkClass} onClick={closeMenu}>
-              Inicio
-            </NavLink>
-            <NavLink to="/search" className={getLinkClass} onClick={closeMenu}>
-              Buscar
-            </NavLink>
-            <NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>
-              Perfil
-            </NavLink>
-            {isAuthenticated ? (
-              <button className="nav-cta nav-cta--drawer" onClick={handleLogout}>
+        <div className="nav-right">
+          {isAuthenticated ? (
+            <div className="nav-user-menu">
+              <span className="nav-user-name">{user?.name}</span>
+              <button className="nav-logout" onClick={handleLogout} type="button">
                 Salir
               </button>
-            ) : (
-              <NavLink to="/login" className="nav-cta nav-cta--drawer" onClick={closeMenu}>
-                Login ↗
+            </div>
+          ) : (
+            <>
+              <NavLink to="/login" className="nav-link" onClick={closeMenu}>
+                Iniciar sesión
               </NavLink>
-            )}
-          </div>
-        )}
-      </header>
-    </>
+              <NavLink to="/register" className="nav-cta" onClick={closeMenu}>
+                Crear cuenta <span aria-hidden="true">↗</span>
+              </NavLink>
+            </>
+          )}
+          <button
+            className="nav-toggle"
+            type="button"
+            aria-label="Menú"
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((p) => !p)}>
+            <span className={`bar${isMenuOpen ? " open" : ""}`} />
+            <span className={`bar${isMenuOpen ? " open" : ""}`} />
+            <span className={`bar${isMenuOpen ? " open" : ""}`} />
+          </button>
+        </div>
+      </nav>
+
+      {isMenuOpen && (
+        <div className="nav-drawer">
+          {NAV_LINKS.map((l) => (
+            <NavLink key={l.to} to={l.to} end={l.end} className={getLinkClass} onClick={closeMenu}>
+              {l.label}
+            </NavLink>
+          ))}
+          {isAuthenticated ? (
+            <>
+              <NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>
+                Perfil
+              </NavLink>
+              <button className="nav-cta nav-cta--drawer" onClick={handleLogout} type="button">
+                Salir
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className={getLinkClass} onClick={closeMenu}>
+                Iniciar sesión
+              </NavLink>
+              <NavLink to="/register" className="nav-cta nav-cta--drawer" onClick={closeMenu}>
+                Crear cuenta ↗
+              </NavLink>
+            </>
+          )}
+        </div>
+      )}
+    </header>
   );
 }

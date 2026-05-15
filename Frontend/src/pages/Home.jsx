@@ -1,157 +1,177 @@
 import { Link } from "react-router-dom";
-
-const recentProjects = [
-  {
-    id: 1,
-    title: "Hollow Knight: Silksong",
-    genre: "Metroidvania",
-    phase: "Alpha",
-    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rgi.jpg",
-  },
-  {
-    id: 2,
-    title: "Blasphemous II",
-    genre: "Metroidvania",
-    phase: "Beta",
-    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co20y1.jpg",
-  },
-  {
-    id: 3,
-    title: "Crowsworn",
-    genre: "Acción/Plataformas",
-    phase: "Pre-producción",
-    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg",
-  },
-  {
-    id: 4,
-    title: "Sea of Stars",
-    genre: "RPG por turnos",
-    phase: "Lanzamiento cercano",
-    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vd5.jpg",
-  },
-  {
-    id: 5,
-    title: "Earthblade",
-    genre: "Acción/Metroidvania",
-    phase: "Desarrollo activo",
-    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co5xkk.jpg",
-  },
-  {
-    id: 6,
-    title: "Mina the Hollower",
-    genre: "Aventura/Acción",
-    phase: "Alpha",
-    img: "https://images.igdb.com/igdb/image/upload/t_cover_big/co1vcx.jpg",
-  },
-];
-
-const devlogs = [
-  { date: "16 Abr", project: "Hollow Knight: Silksong", title: "Nuevo sistema de herramientas y progreso de combate" },
-  { date: "3 Mar", project: "Earthblade", title: "Actualización de mecánicas: Sprint y Dash" },
-  { date: "12 Feb", project: "Sea of Stars", title: "Terminando la integración de la banda sonora con Mitsuda" },
-  { date: "28 Ene", project: "Crowsworn", title: "Buscando Animador 2D para unirse al equipo" },
-];
-
-const pullQuote = {
-  text: "La verdadera innovación nace en la escasez de recursos y la absoluta libertad creativa. FireLink conecta esa libertad con quienes saben apreciarla.",
-  author: "Elena M.",
-  role: "Desarrolladora Indie",
-  game: "Hollow Studio",
-};
+import ProjectCard from "../components/ProjectCard";
+import PublicationItem from "../components/PublicationItem";
+import CollabRequestItem from "../components/CollabRequestItem";
+import {
+  mockProjects,
+  mockPublications,
+  mockCollabRequests,
+} from "../data/mockProjects";
 
 export default function Home() {
+  const spotlight = [...mockProjects].slice(0, 6);
+  const trending = [...mockProjects].sort((a, b) => b.weeklyVotes - a.weeklyVotes).slice(0, 5);
+  const recentDevlogs = [...mockPublications]
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 5);
+  const openCollabs = mockCollabRequests.slice(0, 3);
+
   return (
     <main className="home">
-      {/* ════════════════════════════════
-          1. HERO — caja a pantalla completa
-          ════════════════════════════════ */}
+      {/* ════════════════════════════════════════
+          1. HERO
+          ════════════════════════════════════════ */}
       <section className="hero">
         <div className="hero-bg">
           <img src="/homeBackground.webp" alt="" className="hero-img" />
           <div className="hero-overlay" />
+          <div className="hero-scanlines" aria-hidden="true" />
         </div>
         <div className="hero-content">
+          <p className="hero-eyebrow">Plataforma social · Indie en desarrollo</p>
           <h1 className="hero-h1">
             <span className="hero-line">Fire</span>
             <span className="hero-line">Link</span>
           </h1>
-          <p className="hero-sub" style={{ maxWidth: "700px", margin: "0 auto", paddingBottom: "2rem" }}>
-            Descubre videojuegos indie en desarrollo. <br />
-            Sigue de cerca a tus creadores favoritos, lee sus devlogs diarios
-            <br /> y encuentra oportunidades para colaborar.
+          <p className="hero-sub">
+            Descubre, sigue y participa en videojuegos indie mientras se crean. Devlogs, hitos y
+            llamadas de colaboración —todo girando alrededor del proyecto, no del feed.
           </p>
-          <Link to="/search" className="hero-cta">
-            Explorar proyectos <span aria-hidden="true">↓</span>
-          </Link>
+          <div className="hero-actions">
+            <Link to="/projects" className="hero-cta hero-cta--primary">
+              Explorar proyectos →
+            </Link>
+            <Link to="/register" className="hero-cta">
+              Crear cuenta ↗
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* ════════════════════════════════
-          2. ACERCA — texto + imagen
-          ════════════════════════════════ */}
-      <section className="about-section">
-        <div className="about-text">
-          <h2 className="section-heading">Nuestra Visión</h2>
-          <p>
-            FireLink es más que un repositorio de juegos; es un ecosistema vivo donde los desarrolladores indie pueden
-            compartir su progreso mediante devlogs, y los jugadores pueden involucrarse desde el primer polígono.
-          </p>
-          <p>
-            En un espacio alejado del ruido comercial, apoyamos la libertad creativa y damos visibilidad a equipos que
-            necesitan atención genuina, feedback o colaboración activa.
-          </p>
-          <Link to="/register" className="text-link">
-            Visibilidad para tu proyecto →
-          </Link>
+      {/* ════════════════════════════════════════
+          2. PILARES (cómo funciona)
+          ════════════════════════════════════════ */}
+      <section className="pillars-section">
+        <div className="pillars-header">
+          <p className="eyebrow">Cómo funciona InDev</p>
+          <h2 className="section-heading">Cuatro pilares, un solo espacio</h2>
         </div>
-        <div className="about-img-wrap">
-          <img src="/homeBackground.webp" alt="" className="about-img" />
+        <div className="pillars-grid">
+          <article className="pillar-card">
+            <span className="pillar-index">01</span>
+            <h3 className="pillar-title">Descubrimiento continuo</h3>
+            <p className="pillar-text">
+              Sigue proyectos desde su prototipo. Tags, estado de desarrollo y un ranking semanal
+              te ayudan a encontrar lo nuevo sin ahogarte en feeds genéricos.
+            </p>
+          </article>
+          <article className="pillar-card">
+            <span className="pillar-index">02</span>
+            <h3 className="pillar-title">Publicaciones tipadas</h3>
+            <p className="pillar-text">
+              Devlogs, hitos, anuncios o llamadas de ayuda. Cada publicación está clasificada y
+              vinculada al proyecto al que pertenece.
+            </p>
+          </article>
+          <article className="pillar-card">
+            <span className="pillar-index">03</span>
+            <h3 className="pillar-title">Interacción contextual</h3>
+            <p className="pillar-text">
+              Feedback estructurado en torno a hitos reales del desarrollo. Nada de métricas
+              vanidosas: prioridad a la conversación útil.
+            </p>
+          </article>
+          <article className="pillar-card">
+            <span className="pillar-index">04</span>
+            <h3 className="pillar-title">Postulación a equipos</h3>
+            <p className="pillar-text">
+              Programadores, artistas, músicos o testers responden a solicitudes abiertas y se
+              integran a proyectos vivos.
+            </p>
+          </article>
         </div>
       </section>
 
-      {/* ════════════════════════════════
-          3. TIRA DE PORTADAS — scroll horizontal
-          ════════════════════════════════ */}
+      {/* ════════════════════════════════════════
+          3. TIRA HORIZONTAL DE PORTADAS
+          ════════════════════════════════════════ */}
       <div className="covers-strip" aria-label="Proyectos activos">
         <div className="covers-track">
-          {[...recentProjects, ...recentProjects].map((g, i) => (
-            <Link to={`/game/${g.id}`} key={i} className="cover-item">
-              <img src={g.img} alt={g.title} />
+          {[...mockProjects, ...mockProjects].map((p, i) => (
+            <Link to={`/projects/${p.id}`} key={`${p.id}-${i}`} className="cover-item">
+              <img src={p.cover} alt={p.title} />
             </Link>
           ))}
         </div>
       </div>
 
-      {/* ════════════════════════════════
-          4. DEVLOGS RECIENTES — lista editorial
-          ════════════════════════════════ */}
-      <section className="events-section">
-        <div className="events-header">
-          <h2 className="section-heading">Devlogs Recientes</h2>
-          <span className="events-year">Actualizaciones de la comunidad</span>
+      {/* ════════════════════════════════════════
+          4. PROYECTOS EN FOCO (grid)
+          ════════════════════════════════════════ */}
+      <section className="spotlight-section">
+        <div className="spotlight-header">
+          <p className="spotlight-counter">{mockProjects.length} proyectos abiertos</p>
+          <p className="spotlight-label">Proyectos en foco</p>
         </div>
-        <ul className="events-list" role="list">
-          {devlogs.map((ev, i) => (
-            <li key={i} className="event-row">
-              <span className="event-date">{ev.date}</span>
-              <span className="event-divider" aria-hidden="true">
-                —
-              </span>
-              <div className="event-info">
-                <span className="event-title">{ev.title}</span>
-                <span className="event-detail">{ev.project}</span>
-              </div>
-              <Link to="/search" className="event-link">
-                leer →
-              </Link>
-            </li>
+        <div className="project-grid">
+          {spotlight.map((p) => (
+            <ProjectCard key={p.id} project={p} />
           ))}
-        </ul>
+        </div>
+        <div className="spotlight-footer">
+          <Link to="/projects" className="text-link">
+            Ver todos los proyectos →
+          </Link>
+        </div>
       </section>
 
-      {/* ════════════════════════════════
-          5. FEATURE — imagen a sangre + texto
-          ════════════════════════════════ */}
+      {/* ════════════════════════════════════════
+          5. RANKING SEMANAL + DEVLOGS — dos columnas
+          ════════════════════════════════════════ */}
+      <section className="dual-section">
+        <div className="dual-col">
+          <div className="dual-header">
+            <p className="eyebrow">Top semanal</p>
+            <h2 className="section-heading">Más votados esta semana</h2>
+          </div>
+          <ol className="ranking-list" reversed={false}>
+            {trending.map((p, i) => (
+              <li key={p.id} className="ranking-row">
+                <span className="ranking-pos">#{String(i + 1).padStart(2, "0")}</span>
+                <div className="ranking-cover">
+                  <img src={p.cover} alt={p.title} />
+                </div>
+                <div className="ranking-info">
+                  <Link to={`/projects/${p.id}`} className="ranking-title">
+                    {p.title}
+                  </Link>
+                  <span className="ranking-studio">{p.studio}</span>
+                </div>
+                <span className="ranking-votes">★ {p.weeklyVotes}</span>
+              </li>
+            ))}
+          </ol>
+          <Link to="/ranking" className="text-link">
+            Ver histórico →
+          </Link>
+        </div>
+
+        <div className="dual-col">
+          <div className="dual-header">
+            <p className="eyebrow">Actualidad</p>
+            <h2 className="section-heading">Devlogs recientes</h2>
+          </div>
+          <div className="publication-list">
+            {recentDevlogs.map((pub) => (
+              <PublicationItem key={pub.id} publication={pub} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════
+          6. FEATURE — colaboración a sangre
+          ════════════════════════════════════════ */}
       <section className="feature-section">
         <div className="feature-img-wrap">
           <img src="/homeBackground.webp" alt="" />
@@ -159,72 +179,47 @@ export default function Home() {
         </div>
         <div className="feature-caption">
           <h2 className="feature-heading">
-            Desarrollo a<br />
-            puertas abiertas
+            Talento +<br />
+            proyectos vivos
           </h2>
           <p>
-            Sigue cada fase del desarrollo, desde el prototipo hasta el lanzamiento. Conecta con los creadores y
-            acompáñalos en la evolución de su obra.
+            ¿Animas, compones, modelas o testeas? Los equipos publican sus necesidades concretas
+            y tú decides en qué historia quieres entrar.
           </p>
+          <Link to="/projects" className="hero-cta">
+            Ver llamadas abiertas →
+          </Link>
         </div>
       </section>
 
-      {/* ════════════════════════════════
-          6. JUEGOS DESTACADOS — grid de portadas
-          ════════════════════════════════ */}
-      <section className="spotlight-section">
-        <div className="spotlight-header">
-          <p className="spotlight-counter">Explora {recentProjects.length} más</p>
-          <p className="spotlight-label">Proyectos en foco</p>
+      {/* ════════════════════════════════════════
+          7. COLABORACIONES ABIERTAS
+          ════════════════════════════════════════ */}
+      <section className="collab-section">
+        <div className="collab-header">
+          <h2 className="section-heading">Llamadas abiertas</h2>
+          <Link to="/projects" className="text-link">
+            Todas las solicitudes →
+          </Link>
         </div>
-        <div className="spotlight-grid">
-          {recentProjects.map((g) => (
-            <Link to={`/game/${g.id}`} key={g.id} className="spotlight-card">
-              <div className="spotlight-img">
-                <img src={g.img} alt={g.title} />
-              </div>
-              <div className="spotlight-info">
-                <p className="spotlight-genre">
-                  {g.genre} · {g.phase}
-                </p>
-                <p className="spotlight-title">{g.title}</p>
-              </div>
-            </Link>
+        <div className="collab-grid">
+          {openCollabs.map((req) => (
+            <CollabRequestItem key={req.id} request={req} />
           ))}
         </div>
       </section>
 
-      {/* ════════════════════════════════
-          7. PULL QUOTE — editorial
-          ════════════════════════════════ */}
-      <section className="quote-section">
-        <div className="quote-rule" aria-hidden="true" />
-        <blockquote className="pull-quote">
-          <p className="quote-text">« {pullQuote.text} »</p>
-          <footer className="quote-footer">
-            <span className="quote-author">{pullQuote.author}</span>
-            <span className="quote-sep" aria-hidden="true">
-              ·
-            </span>
-            <span className="quote-role">{pullQuote.role}</span>
-            <span className="quote-sep" aria-hidden="true">
-              ·
-            </span>
-            <span className="quote-game">{pullQuote.game}</span>
-          </footer>
-        </blockquote>
-      </section>
-
-      {/* ════════════════════════════════
-          8. FOOTER HERO — imagen a sangre
-          ════════════════════════════════ */}
+      {/* ════════════════════════════════════════
+          8. FOOTER HERO
+          ════════════════════════════════════════ */}
       <section className="footer-hero">
         <img src="/homeBackground.webp" alt="" className="footer-hero-img" />
         <div className="footer-hero-overlay" />
         <div className="footer-hero-content">
-          <p className="footer-hero-text">Forma parte de la comunidad</p>
+          <p className="footer-hero-text">Press start.</p>
+          <p className="footer-hero-sub">Únete a FireLink y enciende la hoguera del indie.</p>
           <Link to="/register" className="btn-ghost">
-            Unirse a FireLink ↗
+            Crear cuenta ↗
           </Link>
         </div>
       </section>
