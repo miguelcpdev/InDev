@@ -61,5 +61,5 @@ jobs:
             sleep 10
 
             echo "Últimas líneas del log:"
-            tail -n 20 backend.log
+            tail -n 200 backend.log
           EOF
