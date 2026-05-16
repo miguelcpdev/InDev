@@ -11,53 +11,44 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 2. Setup Java
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
 
-      # 3. Restaurar configuración (si usas application.properties en Base64)
       - name: Restore Spring Boot config files
         working-directory: Backend
         run: |
           mkdir -p src/main/resources
           echo "${{ secrets.APP_PROPERTIES_B64 }}" | base64 -d > src/main/resources/application.properties
 
-      # 4. Hacer ejecutable mvnw
       - name: Make Maven Wrapper Executable
         working-directory: Backend
         run: chmod +x mvnw
 
-      # 5. Construir el proyecto
       - name: Build Spring Boot App
         working-directory: Backend
         run: ./mvnw clean package -DskipTests
 
-      # 6. Crear clave SSH
       - name: Create SSH key from secret
         run: |
           echo "${{ secrets.EC2_SSH_KEY_B64 }}" | base64 -d > ec2key.pem
           chmod 600 ec2key.pem
 
-      # 7. Copiar JAR a EC2
       - name: Copy JAR to EC2
         run: |
           scp -i ec2key.pem -o StrictHostKeyChecking=no \
             Backend/target/*.jar \
             ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:/home/${{ secrets.EC2_USERNAME }}/app.jar
 
-      # 8. Ejecutar JAR en EC2
       - name: Run Spring Boot JAR on EC2
         run: |
           ssh -i ec2key.pem -o StrictHostKeyChecking=no \
             ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }} << 'EOF'
-
             echo "Deteniendo aplicación anterior..."
             pkill -f 'app.jar' || true
 
@@ -70,5 +61,4 @@ jobs:
 
             echo "Últimas líneas del log:"
             tail -n 20 backend.log
-
           EOF
