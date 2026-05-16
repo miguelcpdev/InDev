@@ -8,6 +8,9 @@ servers:
   - url: http://localhost:8080
     description: Local development
 
+  - url: http://44.194.204.49:8080
+    description: Deployed endpoint
+
 tags:
   - name: Auth
     description: Authentication endpoints for InDev web application
