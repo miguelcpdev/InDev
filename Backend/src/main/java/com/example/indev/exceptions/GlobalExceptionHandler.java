@@ -67,6 +67,11 @@ public class GlobalExceptionHandler {
         ErrorBody error = new ErrorBody(null, HttpStatus.BAD_REQUEST.value(),"User Mismatch",exception.getMessage(), request.getRequestURI());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
+    @ExceptionHandler(FavoriteNotFoundException.class)
+    public ResponseEntity<ErrorBody> handleFavoriteNotFoundException(FavoriteNotFoundException exception, HttpServletRequest request){
+        ErrorBody error = new ErrorBody(null, HttpStatus.NOT_FOUND.value(),"Favorite Not Found",exception.getMessage(), request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorBody> handleHttpMessageNotReadableException(HttpMessageNotReadableException exception, HttpServletRequest request){
         ErrorBody error = new ErrorBody(null, HttpStatus.BAD_REQUEST.value(),"Malformed Petition",exception.getMessage(), request.getRequestURI());

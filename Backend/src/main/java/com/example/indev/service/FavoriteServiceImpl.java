@@ -5,16 +5,19 @@ import com.example.indev.controller.transformer.ProjectTransformer;
 import com.example.indev.domain.Favorite;
 import com.example.indev.domain.Project;
 import com.example.indev.domain.userAuth.User;
+import com.example.indev.exceptions.FavoriteNotFoundException;
 import com.example.indev.exceptions.UserMismatchException;
 import com.example.indev.repository.FavoriteRepository;
 import com.example.indev.service.userAuthServices.UserService;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Slf4j
 @Service
 public class FavoriteServiceImpl implements  FavoriteService{
     @Autowired
@@ -49,8 +52,11 @@ public class FavoriteServiceImpl implements  FavoriteService{
         if(!user.getId().equals(userId)) {
             throw new UserMismatchException(userId.toString());
         }
-        Optional<Favorite> existingFavorite = favoriteRepository.findByUserIdAndProjectId(user.getId(), project.getId());
-        existingFavorite.ifPresent(favorite -> favoriteRepository.delete(favorite));
+        Favorite existingFavorite = favoriteRepository.findByUserIdAndProjectId(user.getId(), project.getId()).orElseThrow(
+                ()-> new FavoriteNotFoundException(userId.toString(), projectId.toString())
+        );
+        favoriteRepository.delete(existingFavorite);
+        favoriteRepository.flush();
     }
 
     @Transactional

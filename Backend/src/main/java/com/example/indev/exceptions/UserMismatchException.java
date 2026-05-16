@@ -5,7 +5,7 @@ public class UserMismatchException extends RuntimeException {
         super("User " + user + " doesn`t match security context one");
     }
     public UserMismatchException() {
-        super("User doesn`t match security context one");
+        super("User doesn`t match security token one");
     }
 
 }

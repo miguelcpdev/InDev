@@ -1,5 +1,8 @@
 package com.example.indev.service;
 
+import com.example.indev.api.model.projects.JoinResponse;
+import com.example.indev.api.model.projects.RequestOperation;
+import com.example.indev.controller.transformer.JoinRequestTransformer;
 import com.example.indev.domain.Project;
 import com.example.indev.domain.ProjectJoinRequest;
 import com.example.indev.domain.RequestStatus;
@@ -24,12 +27,15 @@ public class JoinRequestServiceImpl implements JoinRequestService {
     @Autowired
     ProjectRepository projectRepository;
     @Autowired
+    JoinRequestTransformer joinRequestTransformer;
+    @Autowired
     UserService userService;
     @Autowired
     ProjectService projectService;
 
     @Override
-    public ProjectJoinRequest requestToJoin(Long projectId, Long userId) {
+    @Transactional
+    public JoinResponse requestToJoin(Long projectId, Long userId) {
         User user = userService.getAuthenticated();
         if(!user.getId().equals(userId)){
             throw  new UserMismatchException(userId.toString());
@@ -46,11 +52,11 @@ public class JoinRequestServiceImpl implements JoinRequestService {
         joinRequest.setProject(project);
         joinRequest.setStatus(RequestStatus.PENDING);
         joinRequestRepository.save(joinRequest);
-        return joinRequest;
+        return joinRequestTransformer.toJoinResponse(joinRequest);
     }
 
     @Override
-    public List<ProjectJoinRequest> getRequests(Long projectId, Long userId) {
+    public List<JoinResponse> getRequests(Long projectId, Long userId) {
         User user = userService.getAuthenticated();
         if(!user.getId().equals(userId)){
             throw  new UserMismatchException(userId.toString());
@@ -59,13 +65,26 @@ public class JoinRequestServiceImpl implements JoinRequestService {
         if (!project.getOwner().getId().equals(user.getId())) {
             throw new UserNotOwnerException(userId.toString());
         }
-        return joinRequestRepository.findByProjectAndStatus(project, RequestStatus.PENDING);
+        List<ProjectJoinRequest> requests = joinRequestRepository.findByProjectAndStatus(project, RequestStatus.PENDING);
+        return joinRequestTransformer.toJoinResponseList(requests);
     }
-
 
     @Override
     @Transactional
-    public void acceptRequest(Long requestId, Long userId){
+    public void handleJoinRequest(RequestOperation operation) {
+        switch (operation.getOperation()){
+            case ACCEPT:
+                acceptRequest(operation.getId(), operation.getUserId());
+                break;
+            case REJECT:
+                rejectRequest(operation.getId(), operation.getUserId());
+                break;
+        }
+    }
+
+
+    @Transactional
+    private void acceptRequest(Long requestId, Long userId){
         User user = userService.getAuthenticated();
         if(!user.getId().equals(userId)){
             throw  new UserMismatchException(userId.toString());
@@ -88,9 +107,9 @@ public class JoinRequestServiceImpl implements JoinRequestService {
         joinRequestRepository.save(request);
     }
 
-    @Override
+
     @Transactional
-    public void rejectRequest(Long requestId, Long userId){
+    private void rejectRequest(Long requestId, Long userId){
         User user = userService.getAuthenticated();
         if(!user.getId().equals(userId)){
             throw  new UserMismatchException(userId.toString());
@@ -103,6 +122,7 @@ public class JoinRequestServiceImpl implements JoinRequestService {
         request.setStatus(RequestStatus.REJECTED);
         joinRequestRepository.save(request);
     }
+
 
     private ProjectJoinRequest findByIdAndStatus(Long requestId, RequestStatus status){
         return joinRequestRepository.findByIdAndStatus(requestId, status).orElseThrow(()-> new RequestNotFoundException(requestId.toString()));
