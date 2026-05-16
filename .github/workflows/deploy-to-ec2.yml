@@ -52,7 +52,12 @@ jobs:
             ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }} << 'EOF'
             echo "Deteniendo aplicación anterior..."
             pkill -f 'app.jar' || true
-
+            
+            echo "Exportando variables de entorno..."
+            export SUPABASE_DB_URL="${{ secrets.SUPABASE_DB_URL }}"
+            export SUPABASE_DB_USERNAME="${{ secrets.SUPABASE_DB_USERNAME }}"
+            export SUPABASE_DB_PASSWORD="${{ secrets.SUPABASE_DB_PASSWORD }}"
+            
             echo "Arrancando nueva aplicación..."
             nohup java -jar /home/${{ secrets.EC2_USERNAME }}/app.jar \
               --spring.profiles.active=prod \
