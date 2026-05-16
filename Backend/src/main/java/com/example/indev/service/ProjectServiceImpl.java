@@ -56,7 +56,7 @@ public class ProjectServiceImpl implements ProjectService {
     @Transactional
     public ProjectResponse createProject(ProjectRequest projectRequest) throws UserNotFoundException {//Cambiar al objeto de entrada del controller
         User owner = userService.getAuthenticated();
-        if(owner.getId().equals(projectRequest.getOwner())){
+        if(!owner.getId().equals(projectRequest.getOwner())){
             throw new UserMismatchException(projectRequest.getOwner().toString());
         }
         Project newProject = projectTransformer.toProject(projectRequest);

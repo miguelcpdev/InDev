@@ -85,17 +85,17 @@ paths:
       security:
         - bearerAuth: [ ]
       parameters:
-        - name: projectId
-          in: path
-          required: true
-          description: Project id
-          schema:
-            type: integer
-            format: int64
         - name: userId
           in: path
           required: true
           description: User requestor id
+          schema:
+            type: integer
+            format: int64
+        - name: projectId
+          in: path
+          required: true
+          description: Project id
           schema:
             type: integer
             format: int64
