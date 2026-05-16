@@ -5,8 +5,10 @@ import com.example.indev.domain.userAuth.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -14,6 +16,7 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@EqualsAndHashCode(of = "id")
 @Table(name = "posts")
 public class Post {
     @Id
@@ -26,6 +29,8 @@ public class Post {
     private String subject;
     private  String description;
     private String textContent;
+    @Enumerated(EnumType.STRING)
     private PostType postType;
-    private List<String> attachedFiles;
+    @ElementCollection(fetch = FetchType.EAGER)
+    private List<String> attachedFiles = new ArrayList<>();
 }

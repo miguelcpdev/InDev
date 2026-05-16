@@ -1,7 +1,4 @@
 package com.example.indev.service.userAuthServices;
-import java.time.LocalDateTime;
-import java.util.Optional;
-import java.util.UUID;
 
 import com.example.indev.domain.userAuth.RefreshToken;
 import com.example.indev.domain.userAuth.User;
@@ -10,6 +7,10 @@ import com.example.indev.repository.RefreshTokenRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.Optional;
+import java.util.UUID;
 
 
 @Service
@@ -36,19 +37,17 @@ public class RefreshTokenService {
     }
      public void revokeToken(String tokenValue) {
         RefreshToken token = refreshTokenRepository.findByToken(tokenValue)
-            .orElseThrow(() -> new RefreshTokenInvalidException());
+            .orElseThrow(RefreshTokenInvalidException::new);
         
         token.setRevoked(true);
         refreshTokenRepository.save(token);
      }
      
     public RefreshToken validateRefreshToken(String token){
-        return findValidRefreshToken(token).orElseThrow(()-> new RefreshTokenInvalidException());
+        return findValidRefreshToken(token).orElseThrow(RefreshTokenInvalidException::new);
     }
 
     private Optional<RefreshToken> findValidRefreshToken(String tokenValue){
-        System.out.println(tokenValue + "find valid");
-
         return refreshTokenRepository.findByToken(tokenValue).filter((token) -> !token.isRevoked()).filter(token -> token.getExpiryDate().isAfter(LocalDateTime.now()));
     }
 

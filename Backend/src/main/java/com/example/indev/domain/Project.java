@@ -5,14 +5,17 @@ import com.example.indev.domain.userAuth.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@EqualsAndHashCode(of = "id")
 @Table(name = "projects")
 public class Project {
     @Id
@@ -20,12 +23,18 @@ public class Project {
     private Long id;
     @ManyToOne
     private User owner;
+    @Column(unique = true)
     private String projectName;
     private ProjectStatus projectStatus;
     private String projectDescription;
-    private Integer points;
+    private Long points = 0L;
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "project_members",
+            joinColumns = @JoinColumn(name = "project_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
+    private List<User> members = new ArrayList<>();
     @ElementCollection(fetch = FetchType.EAGER)
-    private List<User> members;
-    @ElementCollection(fetch = FetchType.EAGER)
-    private List<String> externalUrl;
+    private List<String> externalUrl = new ArrayList<>();
 }

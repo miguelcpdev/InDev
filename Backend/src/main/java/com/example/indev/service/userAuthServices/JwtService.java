@@ -30,7 +30,6 @@ public class JwtService {
         List<String> roleList = new ArrayList<>(user.getRoles());
         claims.put("roles", roleList);
         claims.put("isAdmin", roleList.contains("ADMIN"));
-        System.out.println(roleList);
         return Jwts.builder()
         .claims(claims)
         .subject(user.getEmail())
@@ -80,5 +79,4 @@ public class JwtService {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-   
 }

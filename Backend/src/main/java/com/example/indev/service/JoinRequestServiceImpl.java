@@ -1,0 +1,110 @@
+package com.example.indev.service;
+
+import com.example.indev.domain.Project;
+import com.example.indev.domain.ProjectJoinRequest;
+import com.example.indev.domain.RequestStatus;
+import com.example.indev.domain.userAuth.User;
+import com.example.indev.exceptions.IllegalOperationException;
+import com.example.indev.exceptions.RequestNotFoundException;
+import com.example.indev.exceptions.UserMismatchException;
+import com.example.indev.exceptions.UserNotOwnerException;
+import com.example.indev.repository.JoinRequestRepository;
+import com.example.indev.repository.ProjectRepository;
+import com.example.indev.service.userAuthServices.UserService;
+import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class JoinRequestServiceImpl implements JoinRequestService {
+    @Autowired
+    JoinRequestRepository joinRequestRepository;
+    @Autowired
+    ProjectRepository projectRepository;
+    @Autowired
+    UserService userService;
+    @Autowired
+    ProjectService projectService;
+
+    @Override
+    public ProjectJoinRequest requestToJoin(Long projectId, Long userId) {
+        User user = userService.getAuthenticated();
+        if(!user.getId().equals(userId)){
+            throw  new UserMismatchException(userId.toString());
+        }
+        Project project = projectService.findByProjectId(projectId);
+        if(project.getMembers().stream().anyMatch(u-> u.getId().equals(user.getId()))){
+            throw  new IllegalOperationException("Already a member");
+        }
+        if(joinRequestRepository.existsByRequesterAndProjectAndStatus(user, project, RequestStatus.PENDING)){
+            throw new IllegalOperationException("Request already sent");
+        }
+        ProjectJoinRequest joinRequest = new ProjectJoinRequest();
+        joinRequest.setRequester(user);
+        joinRequest.setProject(project);
+        joinRequest.setStatus(RequestStatus.PENDING);
+        joinRequestRepository.save(joinRequest);
+        return joinRequest;
+    }
+
+    @Override
+    public List<ProjectJoinRequest> getRequests(Long projectId, Long userId) {
+        User user = userService.getAuthenticated();
+        if(!user.getId().equals(userId)){
+            throw  new UserMismatchException(userId.toString());
+        }
+        Project project = projectService.findByProjectId(projectId);
+        if (!project.getOwner().getId().equals(user.getId())) {
+            throw new UserNotOwnerException(userId.toString());
+        }
+        return joinRequestRepository.findByProjectAndStatus(project, RequestStatus.PENDING);
+    }
+
+
+    @Override
+    @Transactional
+    public void acceptRequest(Long requestId, Long userId){
+        User user = userService.getAuthenticated();
+        if(!user.getId().equals(userId)){
+            throw  new UserMismatchException(userId.toString());
+        }
+        ProjectJoinRequest request = findByIdAndStatus(requestId, RequestStatus.PENDING);
+        Project project = request.getProject();
+
+        if(!user.getId().equals(project.getOwner().getId())){
+            throw  new UserNotOwnerException(user.getId().toString());
+        }
+        if(project.getOwner().getId().equals(request.getRequester().getId())){
+            throw  new IllegalOperationException("Owner cannot request to join");
+        }
+        if(project.getMembers().stream().anyMatch(u-> u.getId().equals(request.getRequester().getId()))){
+            throw  new IllegalOperationException("Already a member");
+        }
+        project.getMembers().add(request.getRequester());
+        request.setStatus(RequestStatus.ACCEPTED);
+        projectRepository.save(project);
+        joinRequestRepository.save(request);
+    }
+
+    @Override
+    @Transactional
+    public void rejectRequest(Long requestId, Long userId){
+        User user = userService.getAuthenticated();
+        if(!user.getId().equals(userId)){
+            throw  new UserMismatchException(userId.toString());
+        }
+        ProjectJoinRequest request = findByIdAndStatus(requestId, RequestStatus.PENDING);
+        Project project = request.getProject();
+        if(!user.getId().equals(project.getOwner().getId())){
+            throw  new UserNotOwnerException(user.getId().toString());
+        }
+        request.setStatus(RequestStatus.REJECTED);
+        joinRequestRepository.save(request);
+    }
+
+    private ProjectJoinRequest findByIdAndStatus(Long requestId, RequestStatus status){
+        return joinRequestRepository.findByIdAndStatus(requestId, status).orElseThrow(()-> new RequestNotFoundException(requestId.toString()));
+    }
+}

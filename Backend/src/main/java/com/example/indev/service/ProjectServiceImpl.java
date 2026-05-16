@@ -1,0 +1,123 @@
+package com.example.indev.service;
+
+import com.example.indev.api.model.posts.PostResponse;
+import com.example.indev.api.model.projects.ProjectPost;
+import com.example.indev.api.model.projects.ProjectRequest;
+import com.example.indev.api.model.projects.ProjectResponse;
+import com.example.indev.controller.transformer.PostTransformer;
+import com.example.indev.controller.transformer.ProjectTransformer;
+import com.example.indev.domain.Project;
+import com.example.indev.domain.ProjectStatus;
+import com.example.indev.domain.userAuth.User;
+import com.example.indev.exceptions.*;
+import com.example.indev.repository.ProjectRepository;
+import com.example.indev.service.userAuthServices.UserService;
+import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+@Service
+public class ProjectServiceImpl implements ProjectService {
+    @Autowired
+    ProjectRepository projectRepository;
+    @Autowired
+    PostService postService;
+    @Autowired
+    PostTransformer postTransformer;
+    @Autowired
+    UserService userService;
+    @Autowired
+    ProjectTransformer projectTransformer;
+
+    @Override
+    public List<Project> findProjectByUserId(Long userId) {
+        return projectRepository.findByMemberId(userId);
+    }
+
+    @Override
+    public List<ProjectResponse> findProjectsResponseByUserId(Long userId) {
+        List<ProjectResponse> projectResponses = new ArrayList<>();
+        List<Project> projects = findProjectByUserId(userId);
+        for(Project project : projects){
+            List<PostResponse> posts = postService.getAllByProject(project.getId());
+            List<ProjectPost> projectPosts = postTransformer.toProjectPostList(posts);
+            ProjectResponse projectResponse = projectTransformer.toProjectResponse(project);
+            projectResponse.setPosts(projectPosts);
+            projectResponses.add(projectResponse);
+        }
+        return projectResponses;
+    }
+
+    @Override
+    @Transactional
+    public ProjectResponse createProject(ProjectRequest projectRequest) throws UserNotFoundException {//Cambiar al objeto de entrada del controller
+        User owner = userService.getAuthenticated();
+        if(owner.getId().equals(projectRequest.getOwner())){
+            throw new UserMismatchException(projectRequest.getOwner().toString());
+        }
+        Project newProject = projectTransformer.toProject(projectRequest);
+        List<User> members = userService.findAllByIdIn(projectRequest.getMembers());
+        newProject.setMembers(members);
+        newProject.setOwner(owner);
+        projectRepository.save(newProject);
+        return projectTransformer.toProjectResponse(newProject);
+    }
+
+    @Override
+    public Project findByProjectId(Long projectId) throws ProjectNotFoundException {
+        return projectRepository.findById(projectId).orElseThrow(()-> new ProjectNotFoundException(projectId.toString()));
+    }
+
+    @Override
+    public ProjectResponse editProject(ProjectRequest projectRequest) {
+        User user = userService.getAuthenticated();
+        Project project = findByProjectId(projectRequest.getId());
+
+        if(!Objects.equals(project.getOwner().getId(), user.getId()) ){
+            throw new UserNotOwnerException(user.getId().toString());
+        }
+        if(!Objects.equals(user.getId(), projectRequest.getOwner())){
+            throw new UserMismatchException(projectRequest.getOwner().toString());
+        }
+        if (projectRequest.getProjectName() != null && !projectRequest.getProjectName().isBlank()) {
+            project.setProjectName(projectRequest.getProjectName());
+        }
+        if (projectRequest.getProjectDescription() != null && !projectRequest.getProjectDescription().isBlank()) {
+            project.setProjectDescription(projectRequest.getProjectDescription());
+        }
+        if (projectRequest.getProjectStatus() != null) {
+            project.setProjectStatus(ProjectStatus.fromString(projectRequest.getProjectStatus().toString()));
+        }
+        if (projectRequest.getExternalUrl() != null && !projectRequest.getExternalUrl().isEmpty()) {
+            project.setExternalUrl(projectRequest.getExternalUrl());
+        }
+        if (projectRequest.getMembers() != null && !projectRequest.getMembers().isEmpty()) {
+            List<User> members = userService.findAllByIdIn(projectRequest.getMembers());
+            if (members.stream().noneMatch(u -> u.getId().equals(project.getOwner().getId()))) {
+                throw new IllegalOperationException("Owner must remain in project");
+            }
+            project.setMembers(members);
+        }
+        projectRepository.save(project);
+        return  projectTransformer.toProjectResponse(project);
+    }
+
+    @Override
+    public void deleteProject(Long projectId, Long userId) {
+        User user = userService.getAuthenticated();
+        Project project = findByProjectId(projectId);
+        if(!Objects.equals(project.getOwner().getId(), user.getId()) ){
+            throw new UserNotOwnerException(user.getId().toString());
+        }
+        if(!Objects.equals(user.getId(), userId)){
+            throw new UserMismatchException(userId.toString());
+        }
+        projectRepository.delete(project);
+    }
+
+
+}

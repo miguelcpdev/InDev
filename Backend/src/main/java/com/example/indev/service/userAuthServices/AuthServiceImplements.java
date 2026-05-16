@@ -4,11 +4,14 @@ package com.example.indev.service.userAuthServices;
 import com.example.indev.api.model.auth.LoginRequest;
 import com.example.indev.api.model.auth.RefreshDto;
 import com.example.indev.api.model.auth.SignupRequest;
+import com.example.indev.domain.Profile;
 import com.example.indev.domain.userAuth.RefreshToken;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.domain.userAuth.UserType;
 import com.example.indev.dto.auth.LoginODTO;
 import com.example.indev.exceptions.RefreshTokenInvalidException;
+import com.example.indev.service.ProfileService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +38,8 @@ public class AuthServiceImplements implements  AuthService{
     @Autowired
     UserService userService;
     @Autowired
+    ProfileService profileService;
+    @Autowired
     PasswordEncoder passwordEncoder;
 
     @Override
@@ -43,7 +48,7 @@ public class AuthServiceImplements implements  AuthService{
         User user = userService.findByEmail(loginRequest.getEmail());
         String accessToken = jwtService.generateAccessToken(user);
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
-        return new LoginODTO(user.getEmail(), accessToken, refreshToken, user.getRoles().contains("ADMIN"));
+        return new LoginODTO(user.getId(), user.getEmail(), accessToken, refreshToken, user.getRoles().contains("ADMIN"));
     }
 
     @Override
@@ -64,6 +69,7 @@ public class AuthServiceImplements implements  AuthService{
         String newAccessToken = jwtService.generateAccessToken(user);
         RefreshToken newRefreshToken = refreshTokenService.createRefreshToken(user);
         return new LoginODTO(
+                user.getId(),
                 user.getEmail(),
                 newAccessToken,
                 newRefreshToken,
@@ -76,6 +82,7 @@ public class AuthServiceImplements implements  AuthService{
         refreshTokenService.revokeToken(refreshDto.getRefreshToken());
     }
 
+    @Transactional
     @Override
     public LoginODTO signup(SignupRequest signupRequest) {
         User user = new User();
@@ -87,9 +94,10 @@ public class AuthServiceImplements implements  AuthService{
         UserType userType = UserType.fromString(signupRequest.getUserType().toString());
         user.setUserType(userType);
         User savedUser = userService.addUser(user);
+        profileService.createProfile(savedUser);
         String accessToken = jwtService.generateAccessToken(savedUser);
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(savedUser);
-        return new LoginODTO(savedUser.getEmail(), accessToken, refreshToken, savedUser.getRoles().contains("ADMIN"));
+        return new LoginODTO(savedUser.getId(), savedUser.getEmail(), accessToken, refreshToken, savedUser.getRoles().contains("ADMIN"));
 
     }
 }

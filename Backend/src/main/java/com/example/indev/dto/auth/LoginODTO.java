@@ -12,13 +12,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class LoginODTO {
+    private Long id;
     private String email;
     private String accessToken;
     private RefreshToken refreshToken;
-    @JsonIgnore
+    @JsonProperty("isAdmin")
     private boolean isAdmin;
-    @JsonProperty("isAdmin")  
-    public boolean isAdmin() {
-        return isAdmin;
-    }
 }
