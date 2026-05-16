@@ -28,7 +28,7 @@
 .page-title {
   font-family: var(--font-serif);
   font-size: clamp(2.4rem, 5vw, 3.8rem);
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--text);
@@ -58,7 +58,11 @@
   border: 2px solid rgba(241, 191, 80, 0.5);
   border-radius: 2px;
   cursor: pointer;
-  transition: background var(--t), border-color var(--t), color var(--t), transform var(--t);
+  transition:
+    background var(--t),
+    border-color var(--t),
+    color var(--t),
+    transform var(--t);
 }
 .btn-pixel:hover {
   background: rgba(241, 191, 80, 0.1);
@@ -93,14 +97,33 @@
   background: rgba(16, 13, 11, 0.7);
   backdrop-filter: blur(4px);
 }
-.status-chip--md { height: 26px; font-size: 1rem; }
-.status-chip--gold        { color: var(--gold); }
-.status-chip--gold-bright { color: var(--gold-light); border-color: var(--gold); background: rgba(241,191,80,0.18); }
-.status-chip--ember       { color: var(--ember); }
-.status-chip--ash         { color: var(--ash); }
-.status-chip--teal        { color: var(--teal); }
-.status-chip--dim         { color: var(--muted); }
-.status-chip--muted       { color: var(--muted); }
+.status-chip--md {
+  height: 26px;
+  font-size: 1rem;
+}
+.status-chip--gold {
+  color: var(--gold);
+}
+.status-chip--gold-bright {
+  color: var(--gold-light);
+  border-color: var(--gold);
+  background: rgba(241, 191, 80, 0.18);
+}
+.status-chip--ember {
+  color: var(--ember);
+}
+.status-chip--ash {
+  color: var(--ash);
+}
+.status-chip--teal {
+  color: var(--teal);
+}
+.status-chip--dim {
+  color: var(--muted);
+}
+.status-chip--muted {
+  color: var(--muted);
+}
 
 /* Empty state */
 .empty-state {
@@ -117,7 +140,7 @@
 .empty-state-title {
   font-family: var(--font-serif);
   font-size: 1.15rem;
-  font-style: italic;
+  font-style: normal;
   color: var(--text);
   margin-bottom: 0.4rem;
 }
@@ -203,7 +226,7 @@
   font-family: "Georgia", serif;
   font-size: 1.4rem;
   font-weight: 700;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: -0.03em;
   color: var(--text);
   line-height: 1;
@@ -406,18 +429,23 @@
 /* Big stacked title */
 .hero-h1 {
   display: flex;
-  flex-direction: column;
-  gap: 0;
+  flex-direction: row;
+  gap: 0.4rem;
+  align-items: baseline;
+  flex-wrap: wrap;
   line-height: 0.88;
 }
 .hero-line {
-  display: block;
-  font-family: "Georgia", serif;
+  display: inline-block;
+  font-family: "VT323", serif;
   font-size: clamp(5.5rem, 14vw, 13rem);
   font-weight: 700;
-  font-style: italic;
   letter-spacing: -0.04em;
   color: var(--text);
+}
+.hero-line + .hero-line {
+  /* slight spacing when inline */
+  margin-left: 0.15rem;
 }
 .hero-line:last-child {
   color: var(--gold);
@@ -559,7 +587,7 @@
 .events-year {
   font-family: "Georgia", serif;
   font-size: clamp(3rem, 6vw, 5rem);
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   color: var(--dim);
   line-height: 1;
@@ -661,7 +689,7 @@
 }
 .feature-heading {
   font-size: clamp(2.5rem, 6vw, 5rem);
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   color: var(--text);
   max-width: 12ch;
@@ -701,7 +729,6 @@
 .spotlight-label {
   font-family: "Georgia", serif;
   font-size: clamp(2rem, 5vw, 4rem);
-  font-style: italic;
   font-weight: 700;
   color: var(--dim);
   line-height: 1;
@@ -789,7 +816,7 @@
 .quote-text {
   font-family: "Georgia", serif;
   font-size: clamp(1.2rem, 3vw, 1.85rem);
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   line-height: 1.55;
   color: var(--text);
@@ -855,7 +882,7 @@
 .footer-hero-text {
   font-family: "Georgia", serif;
   font-size: clamp(2rem, 6vw, 5rem);
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.03em;
@@ -966,7 +993,7 @@
   font-family: "Georgia", serif;
   font-size: 1.35rem;
   font-weight: 700;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: -0.03em;
   color: var(--text);
 }
@@ -986,7 +1013,7 @@
   font-family: "Georgia", serif;
   font-size: clamp(2.8rem, 6vw, 4.5rem);
   font-weight: 700;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: -0.03em;
   color: var(--text);
 }
@@ -1031,7 +1058,7 @@
 }
 .auth-title {
   font-size: clamp(1.8rem, 4vw, 2.5rem);
-  font-style: italic;
+  font-style: normal;
   color: var(--text);
   margin-bottom: 0.5rem;
 }
@@ -1194,7 +1221,7 @@
 .profile-avatar-initial {
   font-family: "Georgia", serif;
   font-size: 2.2rem;
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   color: var(--gold);
   line-height: 1;
@@ -1218,7 +1245,7 @@
   font-family: "Georgia", serif;
   font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 700;
-  font-style: italic;
+  font-style: normal;
   letter-spacing: -0.03em;
   color: var(--text);
   line-height: 1;
@@ -1274,7 +1301,7 @@
   font-family: "Georgia", serif;
   font-size: 1.5rem;
   font-weight: 700;
-  font-style: italic;
+  font-style: normal;
   color: var(--gold);
   line-height: 1;
 }
@@ -1356,7 +1383,7 @@
   font-size: 0.88rem;
   line-height: 1.55;
   color: var(--muted);
-  font-style: italic;
+  font-style: normal;
   max-width: 60ch;
 }
 .prc-meta {
@@ -1407,7 +1434,7 @@
 .profile-cta-text {
   font-family: "Georgia", serif;
   font-size: clamp(1.3rem, 3vw, 2rem);
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
   color: var(--text);
 }
@@ -1470,7 +1497,10 @@
   font-size: 1.05rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: background var(--t), color var(--t), transform var(--t);
+  transition:
+    background var(--t),
+    color var(--t),
+    transform var(--t);
 }
 .hero-cta--primary:hover {
   background: var(--gold);
@@ -1520,7 +1550,9 @@
   background: var(--bg-2);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  transition: border-color var(--t), transform var(--t);
+  transition:
+    border-color var(--t),
+    transform var(--t);
 }
 .pillar-card:hover {
   border-color: rgba(241, 191, 80, 0.35);
@@ -1537,7 +1569,7 @@
 .pillar-title {
   font-family: var(--font-serif);
   font-size: 1.25rem;
-  font-style: italic;
+  font-style: normal;
   color: var(--text);
   margin-bottom: 0.6rem;
 }
@@ -1563,7 +1595,10 @@
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   overflow: hidden;
-  transition: transform var(--t), border-color var(--t), box-shadow var(--t);
+  transition:
+    transform var(--t),
+    border-color var(--t),
+    box-shadow var(--t);
 }
 .project-card:hover {
   transform: translateY(-4px);
@@ -1668,11 +1703,23 @@
   border-radius: 2px;
   width: fit-content;
 }
-.pub-type--devlog       { color: var(--gold); }
-.pub-type--update       { color: var(--teal); }
-.pub-type--milestone    { color: var(--gold-light); background: rgba(241,191,80,0.12); }
-.pub-type--help_request { color: var(--ember); background: rgba(211,74,36,0.12); }
-.pub-type--announcement { color: var(--muted); }
+.pub-type--devlog {
+  color: var(--gold);
+}
+.pub-type--update {
+  color: var(--teal);
+}
+.pub-type--milestone {
+  color: var(--gold-light);
+  background: rgba(241, 191, 80, 0.12);
+}
+.pub-type--help_request {
+  color: var(--ember);
+  background: rgba(211, 74, 36, 0.12);
+}
+.pub-type--announcement {
+  color: var(--muted);
+}
 
 .pub-body {
   display: flex;
@@ -1752,7 +1799,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  transition: border-color var(--t), transform var(--t);
+  transition:
+    border-color var(--t),
+    transform var(--t);
 }
 .collab-item:hover {
   border-color: rgba(241, 191, 80, 0.4);
@@ -1775,7 +1824,7 @@
 }
 .collab-project {
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-size: 0.95rem;
   color: var(--text);
 }
@@ -1818,7 +1867,9 @@
   border-radius: 2px;
   padding: 0.3rem 0.7rem;
   cursor: pointer;
-  transition: background var(--t), color var(--t);
+  transition:
+    background var(--t),
+    color var(--t);
 }
 .collab-apply:hover {
   background: var(--gold);
@@ -1995,7 +2046,10 @@
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  transition: border-color var(--t), color var(--t), background var(--t);
+  transition:
+    border-color var(--t),
+    color var(--t),
+    background var(--t);
 }
 .filter-chip:hover {
   color: var(--text);
@@ -2079,7 +2133,7 @@
 .project-banner-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(16,13,11,0.4) 0%, rgba(16,13,11,0.95) 100%);
+  background: linear-gradient(to bottom, rgba(16, 13, 11, 0.4) 0%, rgba(16, 13, 11, 0.95) 100%);
 }
 .project-banner-content {
   position: relative;

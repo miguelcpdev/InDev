@@ -1,4 +1,4 @@
-# Diagrama de Casos de Uso - Proyecto FireLink
+# Diagrama de Casos de Uso - Proyecto InDev
 
 A continuación se presenta el diagrama de casos de uso adaptado a la funcionalidad real y los servicios que expone el proyecto (Auth, Usuarios, Proyectos, Colaboraciones, y Publicaciones). 
 

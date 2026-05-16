@@ -1,4 +1,4 @@
-# Diagrama de Clases - Proyecto FireLink
+# Diagrama de Clases - Proyecto InDev
 
 ## 1. Backend - Arquitectura de Capas (Java/Spring Boot)
 

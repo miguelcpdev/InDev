@@ -39,8 +39,8 @@ export default function Register() {
         status === 409
           ? "Ya existe una cuenta con ese correo."
           : status === 400
-          ? "Revisa los campos: el nombre admite 25 caracteres y la contraseña entre 6 y 25."
-          : "Error al registrarse. Inténtalo de nuevo.";
+            ? "Revisa los campos: el nombre admite 25 caracteres y la contraseña entre 6 y 25."
+            : "Error al registrarse. Inténtalo de nuevo.";
       setError(err?.response?.data?.message || fallback);
     } finally {
       setLoading(false);
@@ -49,7 +49,6 @@ export default function Register() {
 
   return (
     <div className="auth-page">
-
       {/* Panel izquierdo — imagen de fondo + branding */}
       <div className="auth-brand">
         <div className="auth-brand-bg">
@@ -58,17 +57,16 @@ export default function Register() {
         </div>
         <div className="auth-brand-content">
           <Link to="/" className="auth-logo">
-            <img src="/logo.svg" alt="FireLink" className="auth-logo-img" />
-            <span className="auth-logo-text">
-              Fire<span className="auth-logo-accent">Link</span>
-            </span>
+            <img src="/logo.svg" alt="InDev" className="auth-logo-img" />
+            <span className="auth-logo-text">InDev</span>
           </Link>
           <h2 className="auth-brand-title">
             <span className="auth-brand-line">Enciende</span>
             <span className="auth-brand-line auth-brand-gold">tu hoguera.</span>
           </h2>
           <p className="auth-brand-sub">
-            Únete a la comunidad. Comparte tus reseñas.<br />
+            Únete a la comunidad. Comparte tus reseñas.
+            <br />
             Descubre nuevos mundos.
           </p>
         </div>
@@ -79,13 +77,13 @@ export default function Register() {
         <div className="auth-form-wrap">
           <p className="auth-eyebrow">Crear cuenta</p>
           <h1 className="auth-title">Bienvenido</h1>
-          <p className="auth-subtitle">
-            Completa los campos para unirte a FireLink.
-          </p>
+          <p className="auth-subtitle">Completa los campos para unirte a InDev.</p>
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <div className="auth-field">
-              <label htmlFor="name" className="auth-label">Nombre visible</label>
+              <label htmlFor="name" className="auth-label">
+                Nombre visible
+              </label>
               <input
                 id="name"
                 name="name"
@@ -101,7 +99,9 @@ export default function Register() {
             </div>
 
             <div className="auth-field">
-              <label htmlFor="email" className="auth-label">Correo electrónico</label>
+              <label htmlFor="email" className="auth-label">
+                Correo electrónico
+              </label>
               <input
                 id="email"
                 name="email"
@@ -117,7 +117,9 @@ export default function Register() {
             </div>
 
             <div className="auth-field">
-              <label htmlFor="userType" className="auth-label">¿Cómo te describes?</label>
+              <label htmlFor="userType" className="auth-label">
+                ¿Cómo te describes?
+              </label>
               <select
                 id="userType"
                 name="userType"
@@ -131,7 +133,9 @@ export default function Register() {
             </div>
 
             <div className="auth-field">
-              <label htmlFor="password" className="auth-label">Contraseña</label>
+              <label htmlFor="password" className="auth-label">
+                Contraseña
+              </label>
               <input
                 id="password"
                 name="password"
@@ -148,7 +152,9 @@ export default function Register() {
             </div>
 
             <div className="auth-field">
-              <label htmlFor="confirmPassword" className="auth-label">Confirmar contraseña</label>
+              <label htmlFor="confirmPassword" className="auth-label">
+                Confirmar contraseña
+              </label>
               <input
                 id="confirmPassword"
                 name="confirmPassword"
@@ -173,11 +179,12 @@ export default function Register() {
 
           <p className="auth-switch">
             ¿Ya tienes cuenta?{" "}
-            <Link to="/login" className="text-link">Inicia sesión →</Link>
+            <Link to="/login" className="text-link">
+              Inicia sesión →
+            </Link>
           </p>
         </div>
       </div>
-
     </div>
   );
 }

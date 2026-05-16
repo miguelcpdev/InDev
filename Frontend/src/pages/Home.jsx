@@ -2,18 +2,12 @@ import { Link } from "react-router-dom";
 import ProjectCard from "../components/ProjectCard";
 import PublicationItem from "../components/PublicationItem";
 import CollabRequestItem from "../components/CollabRequestItem";
-import {
-  mockProjects,
-  mockPublications,
-  mockCollabRequests,
-} from "../data/mockProjects";
+import { mockProjects, mockPublications, mockCollabRequests } from "../data/mockProjects";
 
 export default function Home() {
   const spotlight = [...mockProjects].slice(0, 6);
   const trending = [...mockProjects].sort((a, b) => b.weeklyVotes - a.weeklyVotes).slice(0, 5);
-  const recentDevlogs = [...mockPublications]
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 5);
+  const recentDevlogs = [...mockPublications].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 5);
   const openCollabs = mockCollabRequests.slice(0, 3);
 
   return (
@@ -30,12 +24,12 @@ export default function Home() {
         <div className="hero-content">
           <p className="hero-eyebrow">Plataforma social · Indie en desarrollo</p>
           <h1 className="hero-h1">
-            <span className="hero-line">Fire</span>
-            <span className="hero-line">Link</span>
+            <span className="hero-line">In</span>
+            <span className="hero-line">Dev</span>
           </h1>
           <p className="hero-sub">
-            Descubre, sigue y participa en videojuegos indie mientras se crean. Devlogs, hitos y
-            llamadas de colaboración —todo girando alrededor del proyecto, no del feed.
+            Descubre, sigue y participa en videojuegos indie mientras se crean. Devlogs, hitos y llamadas de
+            colaboración —todo girando alrededor del proyecto, no del feed.
           </p>
           <div className="hero-actions">
             <Link to="/projects" className="hero-cta hero-cta--primary">
@@ -61,32 +55,32 @@ export default function Home() {
             <span className="pillar-index">01</span>
             <h3 className="pillar-title">Descubrimiento continuo</h3>
             <p className="pillar-text">
-              Sigue proyectos desde su prototipo. Tags, estado de desarrollo y un ranking semanal
-              te ayudan a encontrar lo nuevo sin ahogarte en feeds genéricos.
+              Sigue proyectos desde su prototipo. Tags, estado de desarrollo y un ranking semanal te ayudan a encontrar
+              lo nuevo sin ahogarte en feeds genéricos.
             </p>
           </article>
           <article className="pillar-card">
             <span className="pillar-index">02</span>
             <h3 className="pillar-title">Publicaciones tipadas</h3>
             <p className="pillar-text">
-              Devlogs, hitos, anuncios o llamadas de ayuda. Cada publicación está clasificada y
-              vinculada al proyecto al que pertenece.
+              Devlogs, hitos, anuncios o llamadas de ayuda. Cada publicación está clasificada y vinculada al proyecto al
+              que pertenece.
             </p>
           </article>
           <article className="pillar-card">
             <span className="pillar-index">03</span>
             <h3 className="pillar-title">Interacción contextual</h3>
             <p className="pillar-text">
-              Feedback estructurado en torno a hitos reales del desarrollo. Nada de métricas
-              vanidosas: prioridad a la conversación útil.
+              Feedback estructurado en torno a hitos reales del desarrollo. Nada de métricas vanidosas: prioridad a la
+              conversación útil.
             </p>
           </article>
           <article className="pillar-card">
             <span className="pillar-index">04</span>
             <h3 className="pillar-title">Postulación a equipos</h3>
             <p className="pillar-text">
-              Programadores, artistas, músicos o testers responden a solicitudes abiertas y se
-              integran a proyectos vivos.
+              Programadores, artistas, músicos o testers responden a solicitudes abiertas y se integran a proyectos
+              vivos.
             </p>
           </article>
         </div>
@@ -183,8 +177,8 @@ export default function Home() {
             proyectos vivos
           </h2>
           <p>
-            ¿Animas, compones, modelas o testeas? Los equipos publican sus necesidades concretas
-            y tú decides en qué historia quieres entrar.
+            ¿Animas, compones, modelas o testeas? Los equipos publican sus necesidades concretas y tú decides en qué
+            historia quieres entrar.
           </p>
           <Link to="/projects" className="hero-cta">
             Ver llamadas abiertas →
@@ -217,7 +211,7 @@ export default function Home() {
         <div className="footer-hero-overlay" />
         <div className="footer-hero-content">
           <p className="footer-hero-text">Press start.</p>
-          <p className="footer-hero-sub">Únete a FireLink y enciende la hoguera del indie.</p>
+          <p className="footer-hero-sub">Únete a InDev y enciende la hoguera del indie.</p>
           <Link to="/register" className="btn-ghost">
             Crear cuenta ↗
           </Link>

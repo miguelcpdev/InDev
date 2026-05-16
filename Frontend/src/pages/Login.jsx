@@ -43,10 +43,8 @@ export default function Login() {
         </div>
         <div className="auth-brand-content">
           <Link to="/" className="auth-logo">
-            <img src="/logo.svg" alt="FireLink" className="auth-logo-img" />
-            <span className="auth-logo-text">
-              Fire<span className="auth-logo-accent">Link</span>
-            </span>
+            <img src="/logo.svg" alt="InDev" className="auth-logo-img" />
+            <span className="auth-logo-text">InDev</span>
           </Link>
           <h2 className="auth-brand-title">
             <span className="auth-brand-line">Enciende</span>
