@@ -36,11 +36,6 @@ export default function Profile() {
   const followedProjects = mockProjects.slice(2, 5);
   const sentApplications = mockCollabRequests.slice(0, 2);
 
-  const handleLogout = async () => {
-    await logout();
-    navigate("/");
-  };
-
   const initial =
     displayUser?.username?.[0]?.toUpperCase() ?? displayUser?.name?.[0]?.toUpperCase() ?? "?";
   const displayName = displayUser?.username || displayUser?.name || "Usuario";
@@ -62,9 +57,6 @@ export default function Profile() {
             <h1 className="profile-username">{displayName}</h1>
             <p className="profile-email">{displayUser?.email ?? ""}</p>
           </div>
-          <button className="profile-logout-btn" onClick={handleLogout} type="button">
-            Cerrar sesión →
-          </button>
         </div>
       </div>
 
