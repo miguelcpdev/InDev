@@ -7,6 +7,10 @@ package-lock.json
 # Build (Java/Maven)
 Backend/target/
 
+# Environment files
+**/.env
+**/.env.*
+
 # IDEs
 .vscode/
 .idea/
