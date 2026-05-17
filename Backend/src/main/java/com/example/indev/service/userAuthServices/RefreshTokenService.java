@@ -4,11 +4,14 @@ import com.example.indev.domain.userAuth.RefreshToken;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.exceptions.RefreshTokenInvalidException;
 import com.example.indev.repository.RefreshTokenRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -28,12 +31,18 @@ public class RefreshTokenService {
         token.setRevoked(false);
         return refreshTokenRepository.save(token);
     }
+    @Transactional
     public void revokeAllTokens(User user){
-        refreshTokenRepository.findAllByUserAndRevokedFalse(user).forEach(token -> {
-            token.setRevoked(true);
-            refreshTokenRepository.save(token);
-            }
-        );
+        List<RefreshToken> tokens = refreshTokenRepository.findAllByUserAndRevokedFalse(user);
+
+        if (tokens == null || tokens.isEmpty()) {
+            return;
+        }
+        tokens.stream()
+                .filter(Objects::nonNull)
+                .forEach(token -> token.setRevoked(true));
+
+        refreshTokenRepository.saveAll(tokens);
     }
      public void revokeToken(String tokenValue) {
         RefreshToken token = refreshTokenRepository.findByToken(tokenValue)
