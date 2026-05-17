@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class LoginODTO {
     private Long id;
+    private String name;
     private String email;
     private String accessToken;
     private RefreshToken refreshToken;

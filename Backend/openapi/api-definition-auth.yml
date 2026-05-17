@@ -198,6 +198,9 @@ components:
         id:
           type: integer
           format: int64
+        name:
+          type: string
+          example: Ruben
         email:
           type: string
           format: email

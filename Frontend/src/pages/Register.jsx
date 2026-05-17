@@ -26,12 +26,15 @@ export default function Register() {
     }
     setLoading(true);
     try {
-      await register({
+      const request = {
         name: form.name,
         email: form.email,
         password: form.password,
         userType: form.userType,
-      });
+      };
+      console.log(request);
+      
+      await register(request);
       navigate("/");
     } catch (err) {
       const status = err?.response?.status;
