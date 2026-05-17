@@ -11,24 +11,32 @@ classDiagram
         -String password
         -String name
         -UserType userType
-        -Set~String~ roles
+        -Set~Role~ roles
         -Long points
-        -String avatarUrl
+        -LocalDateTime createdAt
         +getEmail() String
-        +isAdmin() boolean
+        +hasRole(role) boolean
+        +addPoints(amount) void
     }
 
     class Project {
         -Long id
+        -String slug
         -String title
+        -String tagline
         -String description
         -User owner
         -ProjectStatus status
-        -List~User~ members
+        -Set~String~ tags
+        -String coverUrl
+        -Set~User~ members
+        -Long points
+        -Long followers
         -LocalDateTime createdAt
         -LocalDateTime updatedAt
         +addMember(user) void
-        +getStatus() ProjectStatus
+        +removeMember(user) void
+        +updateStatus(status) void
     }
 
     class Profile {
@@ -36,35 +44,45 @@ classDiagram
         -User user
         -String bio
         -String avatarUrl
-        -Integer points
-        -Set~String~ tags
-        +updatePoints(amount) void
+        -Set~String~ specialties
+        +updateBio(text) void
+        +addSpecialty(specialty) void
     }
 
     class Post {
         -Long id
+        -String slug
         -User author
         -Project project
+        -String title
+        -String excerpt
         -String content
-        -PostType postType
+        -PostType type
+        -LocalDateTime publishedAt
         -LocalDateTime createdAt
+        -LocalDateTime updatedAt
         +getAuthor() User
+        +getType() PostType
     }
 
     class ProjectJoinRequest {
         -Long id
         -User requester
         -Project project
+        -String role
         -RequestStatus status
         -LocalDateTime createdAt
+        -LocalDateTime respondedAt
         +approve() void
         +reject() void
+        +getStatus() RequestStatus
     }
 
     class Favorite {
         -Long id
-        -Profile profile
+        -User user
         -Project project
+        -LocalDateTime createdAt
         +isFavorite() boolean
     }
 
@@ -73,14 +91,18 @@ classDiagram
         -User user
         -String token
         -LocalDateTime expiryDate
+        -Boolean revoked
+        +isValid() boolean
     }
 
     %% ===== ENUMS =====
     class UserType {
         <<enumeration>>
-        ARTIST
         DEVELOPER
-        USER
+        DESIGNER
+        ARTIST
+        COMPOSER
+        OTHER
     }
 
     class ProjectStatus {
@@ -106,21 +128,24 @@ classDiagram
         UPDATE
         MILESTONE
         ANNOUNCEMENT
+        HELP_REQUEST
     }
 
     %% ===== SERVICIOS BACKEND =====
     class AuthService {
         <<service>>
-        +login(email, password) LoginODTO
-        +register(userData) User
-        +logout() void
-        +refreshToken() String
+        +login(email, password) AuthResponse
+        +signup(signupRequest) User
+        +logout(userId) void
+        +refreshToken(token) AuthResponse
     }
 
     class UserService {
         <<service>>
         +getUserByEmail(email) User
+        +getUserById(id) User
         +updateUser(user) User
+        +deleteUser(id) void
         +getProfile(email) Profile
     }
 
@@ -128,7 +153,8 @@ classDiagram
         <<service>>
         +createProject(project) Project
         +getProjectById(id) Project
-        +listProjects() List~Project~
+        +getProjectBySlug(slug) Project
+        +listProjects(filter) List~Project~
         +updateProject(project) Project
         +deleteProject(id) void
     }
@@ -137,6 +163,7 @@ classDiagram
         <<service>>
         +createPost(post) Post
         +listPostsByProject(projectId) List~Post~
+        +updatePost(post) Post
         +deletePost(id) void
     }
 
@@ -146,13 +173,24 @@ classDiagram
         +approveRequest(requestId) void
         +rejectRequest(requestId) void
         +listPending(projectId) List~ProjectJoinRequest~
+        +getUserRequests(userId) List~ProjectJoinRequest~
     }
 
     class JwtService {
         <<service>>
         +generateToken(user) String
+        +generateRefreshToken(user) RefreshToken
         +validateToken(token) boolean
         +extractEmail(token) String
+        +revokeToken(tokenId) void
+    }
+
+    class FavoriteService {
+        <<service>>
+        +addFavorite(userId, projectId) void
+        +removeFavorite(userId, projectId) void
+        +getUserFavorites(userId) List~Project~
+        +isFavorite(userId, projectId) boolean
     }
 
     %% ===== COMPONENTES FRONTEND =====
@@ -160,102 +198,155 @@ classDiagram
         <<context>>
         -user: User
         -token: String
-        -isAdmin: boolean
+        -refreshToken: String
+        -isAuthenticated: boolean
         +login(credentials) void
         +logout() void
         +register(data) void
+        +updateToken(token) void
     }
 
     class useAuth {
         <<hook>>
+        +user: User
+        +token: String
         +getUser() User
         +isAuthenticated() boolean
-        +login() void
+        +login(credentials) Promise
         +logout() void
     }
 
     class useFetch {
         <<hook>>
-        +data: Object
+        +data: any
         +loading: boolean
-        +fetchData(url) Promise
+        +error: string
+        +fetchData(url, options) Promise
     }
 
     class NavBar {
         <<component>>
         -user: User
         +handleLogout() void
+        +handleNavigation() void
     }
 
     class ProjectCard {
         <<component>>
         -project: Project
+        -isFavorite: boolean
         +handleFavorite() void
+        +handleNavigate() void
     }
 
     class StatusChip {
         <<component>>
         -status: ProjectStatus
+        +getColor() string
         +render() JSX
+    }
+
+    class PublicationItem {
+        <<component>>
+        -post: Post
+        +handleClick() void
+    }
+
+    class CollabRequestItem {
+        <<component>>
+        -request: ProjectJoinRequest
+        +handleApprove() void
+        +handleReject() void
     }
 
     class Login {
         <<page>>
-        -email: String
-        -password: String
+        -email: string
+        -password: string
         +handleSubmit() void
+        +navigateToRegister() void
     }
 
-    class ProfilePage {
+    class Register {
         <<page>>
-        -user: User
-        +updateProfile() void
+        -formData: object
+        +handleSubmit() void
+        +navigateToLogin() void
+    }
+
+    class Home {
+        <<page>>
+        -featured: Project[]
+        -ranking: User[]
+        -publications: Post[]
+        +displayFeatured() void
     }
 
     class Projects {
         <<page>>
-        -projects: List~Project~
+        -projects: Project[]
+        -filters: object
         +filterProjects() void
+        +searchProjects() void
     }
 
     class ProjectDetail {
         <<page>>
         -project: Project
-        -members: List~User~
-        -posts: List~Post~
+        -members: User[]
+        -posts: Post[]
+        -requests: ProjectJoinRequest[]
+        +loadProject() void
+        +handleJoinRequest() void
     }
 
-    class Home {
+    class Profile {
         <<page>>
-        +displayFeatured() void
+        -user: User
+        -profile: Profile
+        +updateProfile() void
+        +viewRanking() void
+    }
+
+    class Ranking {
+        <<page>>
+        -ranking: User[]
+        +loadRanking() void
+        +sortByPoints() void
     }
 
     %% ===== SERVICIOS HTTP =====
-    class AuthServiceHTTP {
+    class authService {
         <<http-service>>
         +login(credentials) Promise
         +signup(userData) Promise
-        +getProfile(email) Promise
+        +logout() Promise
+        +refreshToken() Promise
     }
 
-    class ProjectsServiceHTTP {
+    class projectsService {
         <<http-service>>
-        +listProjects() Promise
+        +listProjects(filters) Promise
         +getProject(id) Promise
         +createProject(project) Promise
+        +updateProject(id, data) Promise
+        +deleteProject(id) Promise
     }
 
-    class PostsServiceHTTP {
+    class publicationsService {
         <<http-service>>
         +listPosts(projectId) Promise
         +createPost(post) Promise
+        +updatePost(id, data) Promise
+        +deletePost(id) Promise
     }
 
-    class CollabServiceHTTP {
+    class collabService {
         <<http-service>>
         +listRequests() Promise
-        +sendRequest(projectId) Promise
+        +sendRequest(projectId, data) Promise
         +approveRequest(requestId) Promise
+        +rejectRequest(requestId) Promise
     }
 
     %% ===== RELACIONES CORE =====
@@ -265,22 +356,23 @@ classDiagram
     User --> ProjectJoinRequest : sends
     User --> RefreshToken : has
     User --> UserType : hasType
-    User --> "N" Favorite : has
+    User --> "N" Favorite : creates
 
     Project --> Post : contains
     Project --> ProjectJoinRequest : receives
-    Project --> "N" User : hasMember
+    Project --> "N" User : hasMembers
     Project --> ProjectStatus : hasStatus
-    Project --> "N" Favorite : favoriteOf
+    Project --> "N" Favorite : favoritedBy
 
     Post --> PostType : hasType
-    Post --> "N" User : hasAuthor
+    Post --> Project : belongsTo
 
     ProjectJoinRequest --> RequestStatus : hasStatus
-    ProjectJoinRequest --> User : fromUser
+    ProjectJoinRequest --> User : from
+    ProjectJoinRequest --> Project : for
 
-    Favorite --> Profile : belongsTo
-    Favorite --> Project : favoritesOf
+    Favorite --> User : by
+    Favorite --> Project : on
 
     %% ===== RELACIONES SERVICIOS BACKEND =====
     AuthService --> User : manages
@@ -299,57 +391,67 @@ classDiagram
     JoinRequestService --> ProjectJoinRequest : manages
     JoinRequestService --> Project : references
 
+    FavoriteService --> Favorite : manages
+    FavoriteService --> User : references
+
     %% ===== RELACIONES FRONTEND =====
-    AuthContext --> AuthServiceHTTP : calls
+    AuthContext --> authService : calls
     useAuth --> AuthContext : accesses
-    useFetch --> ProjectsServiceHTTP : calls
-    useFetch --> PostsServiceHTTP : calls
+    useFetch --> projectsService : calls
+    useFetch --> publicationsService : calls
 
     Login --> AuthContext : uses
-    ProfilePage --> AuthContext : uses
+    Register --> AuthContext : uses
+    NavBar --> useAuth : uses
+
+    Home --> useFetch : uses
     Projects --> useFetch : uses
     ProjectDetail --> useFetch : uses
-    Home --> useFetch : uses
-
-    NavBar --> useAuth : uses
-    NavBar --> AuthServiceHTTP : calls
+    Profile --> useAuth : uses
+    Ranking --> useFetch : uses
 
     ProjectCard --> StatusChip : displays
-    ProjectCard --> ProjectsServiceHTTP : calls
+    ProjectCard --> projectsService : calls
+    PublicationItem --> publicationsService : references
+    CollabRequestItem --> collabService : calls
 
     Projects --> ProjectCard : displays
     ProjectDetail --> Post : displays
     ProjectDetail --> ProjectJoinRequest : displays
-
-    %% ===== RELACIONES HTTP =====
-    AuthServiceHTTP --|> AuthService : calls
-    ProjectsServiceHTTP --|> ProjectService : calls
-    PostsServiceHTTP --|> PostService : calls
-    CollabServiceHTTP --|> JoinRequestService : calls
+    Home --> ProjectCard : displays
 ```
 
 ## Componentes Principales
 
-| Categoría         | Entidades                                             |
-| ----------------- | ----------------------------------------------------- |
-| **Autenticación** | User, RefreshToken, AuthService, AuthContext          |
-| **Proyectos**     | Project, ProjectStatus, ProjectService, ProjectCard   |
-| **Colaboración**  | ProjectJoinRequest, RequestStatus, JoinRequestService |
-| **Contenido**     | Post, PostType, PostService, Publication              |
-| **Perfil**        | Profile, UserType, Favorite, ProfilePage              |
-| **UI**            | NavBar, StatusChip, ProjectCard, Login, Projects      |
+| Categoría          | Entidades                                                                |
+| ------------------ | ------------------------------------------------------------------------ |
+| **Autenticación**  | User, RefreshToken, AuthService, JwtService, AuthContext, useAuth        |
+| **Proyectos**      | Project, ProjectStatus, ProjectService, ProjectCard, StatusChip          |
+| **Colaboración**   | ProjectJoinRequest, RequestStatus, JoinRequestService, CollabRequestItem |
+| **Contenido**      | Post, PostType, PostService, PublicationItem, Publications               |
+| **Perfil**         | Profile, UserType, Favorite, FavoriteService, Profile (página)           |
+| **Vistas**         | Home, Projects, ProjectDetail, Login, Register, Ranking, Profile         |
+| **Hooks**          | useAuth, useFetch                                                        |
+| **Servicios HTTP** | authService, projectsService, publicationsService, collabService         |
 
 ---
 
 ## Leyenda
 
-- **Domain**: Entidades JPA que representan tablas de la base de datos
-- **DTO**: Objetos para transferencia de datos entre Frontend y Backend
-- **Service**: Lógica de negocio
-- **Controller**: Endpoints REST
-- **Repository**: Acceso a datos (Spring Data JPA)
-- **Components**: Componentes React reutilizables
-- **Pages**: Vistas completas de React
-- **Services**: Clases que comunican con el Backend
-- **Context**: Gestión de estado global (autenticación)
-- **Hooks**: Lógica personalizada reutilizable en componentes
+- **Domain**: Entidades JPA que representan tablas de la base de datos (User, Project, Post, etc.)
+- **Enum**: Enumeraciones que definen estados y tipos (ProjectStatus, PostType, UserType, RequestStatus)
+- **Service**: Servicios backend que contienen la lógica de negocio
+- **JwtService**: Gestión de tokens JWT y autenticación
+- **Page**: Vistas completas de React (Home, Projects, ProjectDetail, Profile, etc.)
+- **Component**: Componentes React reutilizables (ProjectCard, StatusChip, NavBar, etc.)
+- **Context**: Gestión de estado global con React Context (AuthContext)
+- **Hook**: Hooks personalizados de React para lógica reutilizable (useAuth, useFetch)
+- **HTTP Service**: Servicios que comunican con el backend REST (authService, projectsService, etc.)
+
+## Flujo de Datos
+
+1. **Autenticación**: Usuario → Login → AuthService → AuthContext → useAuth
+2. **Carga de Proyectos**: Pages/Components → useFetch → projectsService → ProjectService
+3. **Gestión de Colaboración**: User → JoinRequest → JoinRequestService → collabService
+4. **Publicaciones**: Post → PostService → publicationsService → PublicationItem
+5. **Favoritos**: Favorite → FavoriteService → ProjectCard
