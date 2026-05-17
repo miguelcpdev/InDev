@@ -9,7 +9,7 @@ export const login = async (credentials) => {
   return {
     user: {
       email: data.email,
-      name: credentials.email,
+      name: data.name,
       isAdmin: Boolean(data.isAdmin),
     },
     token: data.accessToken,
@@ -45,7 +45,11 @@ export const logout = async () => {
 // POST /auth/refresh — emite un nuevo accessToken usando la cookie
 export const refresh = async () => {
   const { data } = await axiosConfig.post("/auth/refresh");
-  return { token: data.accessToken, email: data.email, isAdmin: Boolean(data.isAdmin) };
+  return {
+    token: data.accessToken,
+    email: data.email,
+    isAdmin: Boolean(data.isAdmin),
+  };
 };
 
 // GET /users/{email}  →  { email, name, roles, points, avatarUrl, userType }

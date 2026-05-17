@@ -122,11 +122,9 @@ components:
           type: string
           format: email
           example: user@example.com
-
         name:
           type: string
           example: Ruben
-
         roles:
           type: array
           items:

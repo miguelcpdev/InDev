@@ -4,7 +4,6 @@ package com.example.indev.service.userAuthServices;
 import com.example.indev.api.model.auth.LoginRequest;
 import com.example.indev.api.model.auth.RefreshDto;
 import com.example.indev.api.model.auth.SignupRequest;
-import com.example.indev.domain.Profile;
 import com.example.indev.domain.userAuth.RefreshToken;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.domain.userAuth.UserType;
@@ -48,7 +47,7 @@ public class AuthServiceImplements implements  AuthService{
         User user = userService.findByEmail(loginRequest.getEmail());
         String accessToken = jwtService.generateAccessToken(user);
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
-        return new LoginODTO(user.getId(), user.getEmail(), accessToken, refreshToken, user.getRoles().contains("ADMIN"));
+        return new LoginODTO(user.getId(), user.getName(), user.getEmail(), accessToken, refreshToken, user.getRoles().contains("ADMIN"));
     }
 
     @Override
@@ -70,6 +69,7 @@ public class AuthServiceImplements implements  AuthService{
         RefreshToken newRefreshToken = refreshTokenService.createRefreshToken(user);
         return new LoginODTO(
                 user.getId(),
+                user.getName(),
                 user.getEmail(),
                 newAccessToken,
                 newRefreshToken,
@@ -97,7 +97,7 @@ public class AuthServiceImplements implements  AuthService{
         profileService.createProfile(savedUser);
         String accessToken = jwtService.generateAccessToken(savedUser);
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(savedUser);
-        return new LoginODTO(savedUser.getId(), savedUser.getEmail(), accessToken, refreshToken, savedUser.getRoles().contains("ADMIN"));
+        return new LoginODTO(savedUser.getId(), savedUser.getName(), savedUser.getEmail(), accessToken, refreshToken, savedUser.getRoles().contains("ADMIN"));
 
     }
 }
