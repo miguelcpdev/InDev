@@ -26,11 +26,8 @@ export default function Navbar() {
     <header className="navbar">
       <nav className="navbar-inner" aria-label="Navegación principal">
         <NavLink to="/" className="navbar-logo" onClick={closeMenu}>
-          <img src="/logo.svg" alt="FireLink logo" className="logo-img" />
-          <span className="logo-text">
-            Fire<span className="logo-accent">Link</span>
-          </span>
-          <span className="logo-pixel-tag">InDev</span>
+          <img src="/logo.svg" alt="InDev logo" className="logo-img" />
+          <span className="logo-text">InDev</span>
         </NavLink>
 
         <ul className="nav-links" role="list">
