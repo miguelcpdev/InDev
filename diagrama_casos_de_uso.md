@@ -126,22 +126,22 @@ Usuario con permisos especiales. Hereda todos los permisos de Usuario Registrado
 
 ## Casos de Uso Principales
 
-| Caso de Uso | Actor | Descripción |
-|-------------|-------|------------|
-| Registrarse | Anónimo | Crear una nueva cuenta con email y contraseña |
-| Iniciar Sesión | Anónimo | Autenticación con credenciales |
-| Ver Catálogo | Anónimo/Registrado | Explorar proyectos con filtros |
-| Ver Detalles | Anónimo/Registrado | Visualizar información completa del proyecto |
-| Ver Ranking | Anónimo/Registrado | Consultar posiciones de usuarios por puntos |
-| Gestionar Perfil | Registrado | Editar información personal y especialidades |
-| Crear Proyecto | Registrado | Iniciar nuevo proyecto |
-| Editar Proyecto | Registrado | Actualizar información del proyecto |
-| Publicar Devlog | Registrado | Crear entrada de desarrollo |
-| Publicar Update | Registrado | Anunciar cambios/patches |
-| Solicitar Colaboración | Registrado | Enviar solicitud para unirse a proyecto |
-| Gestionar Solicitudes | Registrado | Aceptar/rechazar solicitudes de colaboración |
-| Gestionar Favoritos | Registrado | Marcar/desmarcar proyectos como favoritos |
-| Ver Mi Perfil | Registrado | Consultar datos personales y estadísticas |
-| Eliminar Usuario | Admin | Remover usuario del sistema |
-| Revocar Token | Admin | Invalidar refresh token de usuario |
-| Ver Estadísticas | Admin | Acceder a métricas del sistema |
+| Caso de Uso            | Actor              | Descripción                                   |
+| ---------------------- | ------------------ | --------------------------------------------- |
+| Registrarse            | Anónimo            | Crear una nueva cuenta con email y contraseña |
+| Iniciar Sesión         | Anónimo            | Autenticación con credenciales                |
+| Ver Catálogo           | Anónimo/Registrado | Explorar proyectos con filtros                |
+| Ver Detalles           | Anónimo/Registrado | Visualizar información completa del proyecto  |
+| Ver Ranking            | Anónimo/Registrado | Consultar posiciones de usuarios por puntos   |
+| Gestionar Perfil       | Registrado         | Editar información personal y especialidades  |
+| Crear Proyecto         | Registrado         | Iniciar nuevo proyecto                        |
+| Editar Proyecto        | Registrado         | Actualizar información del proyecto           |
+| Publicar Devlog        | Registrado         | Crear entrada de desarrollo                   |
+| Publicar Update        | Registrado         | Anunciar cambios/patches                      |
+| Solicitar Colaboración | Registrado         | Enviar solicitud para unirse a proyecto       |
+| Gestionar Solicitudes  | Registrado         | Aceptar/rechazar solicitudes de colaboración  |
+| Gestionar Favoritos    | Registrado         | Marcar/desmarcar proyectos como favoritos     |
+| Ver Mi Perfil          | Registrado         | Consultar datos personales y estadísticas     |
+| Eliminar Usuario       | Admin              | Remover usuario del sistema                   |
+| Revocar Token          | Admin              | Invalidar refresh token de usuario            |
+| Ver Estadísticas       | Admin              | Acceder a métricas del sistema                |
