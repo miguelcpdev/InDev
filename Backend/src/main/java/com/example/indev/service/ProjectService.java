@@ -1,7 +1,7 @@
 package com.example.indev.service;
 
-import com.example.indev.api.model.projects.ProjectRequest;
-import com.example.indev.api.model.projects.ProjectResponse;
+import com.example.indev.api.model.ProjectRequest;
+import com.example.indev.api.model.ProjectResponse;
 import com.example.indev.domain.Project;
 
 import java.util.List;

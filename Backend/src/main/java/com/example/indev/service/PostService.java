@@ -1,7 +1,7 @@
 package com.example.indev.service;
 
-import com.example.indev.api.model.posts.PostRequest;
-import com.example.indev.api.model.posts.PostResponse;
+import com.example.indev.api.model.PostRequest;
+import com.example.indev.api.model.PostResponse;
 
 import java.util.List;
 

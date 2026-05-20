@@ -1,9 +1,9 @@
 package com.example.indev.service.userAuthServices;
 
 
-import com.example.indev.api.model.auth.LoginRequest;
-import com.example.indev.api.model.auth.RefreshDto;
-import com.example.indev.api.model.auth.SignupRequest;
+import com.example.indev.api.model.LoginRequest;
+import com.example.indev.api.model.RefreshDto;
+import com.example.indev.api.model.SignupRequest;
 import com.example.indev.domain.userAuth.RefreshToken;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.domain.userAuth.UserType;

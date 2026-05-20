@@ -14,6 +14,8 @@ public class IndevApplication {
 		System.setProperty("SUPABASE_DB_URL", dotenv.get("SUPABASE_DB_URL"));
 		System.setProperty("SUPABASE_DB_USERNAME", dotenv.get("SUPABASE_DB_USERNAME"));
 		System.setProperty("SUPABASE_DB_PASSWORD", dotenv.get("SUPABASE_DB_PASSWORD"));
+		System.setProperty("EXTERNAL_GAMES_URL", dotenv.get("EXTERNAL_GAMES_URL"));
+		System.setProperty("EXTERNAL_GAMES_API_KEY", dotenv.get("EXTERNAL_GAMES_API_KEY"));
 		SpringApplication.run(IndevApplication.class, args);
 	}
 

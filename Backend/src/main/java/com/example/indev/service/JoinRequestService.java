@@ -1,7 +1,7 @@
 package com.example.indev.service;
 
-import com.example.indev.api.model.projects.JoinResponse;
-import com.example.indev.api.model.projects.RequestOperation;
+import com.example.indev.api.model.JoinResponse;
+import com.example.indev.api.model.RequestOperation;
 import java.util.List;
 
 public interface JoinRequestService {

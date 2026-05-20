@@ -1,6 +1,6 @@
 package com.example.indev.service;
 
-import com.example.indev.api.model.projects.ProjectResponse;
+import com.example.indev.api.model.ProjectResponse;
 import com.example.indev.controller.transformer.ProjectTransformer;
 import com.example.indev.domain.Favorite;
 import com.example.indev.domain.Project;

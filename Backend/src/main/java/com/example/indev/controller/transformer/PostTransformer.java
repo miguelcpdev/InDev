@@ -1,8 +1,8 @@
 package com.example.indev.controller.transformer;
 
-import com.example.indev.api.model.posts.PostRequest;
-import com.example.indev.api.model.posts.PostResponse;
-import com.example.indev.api.model.projects.ProjectPost;
+import com.example.indev.api.model.PostRequest;
+import com.example.indev.api.model.PostResponse;
+import com.example.indev.api.model.ProjectPost;
 import com.example.indev.controller.transformer.mapper.PostMapper;
 import com.example.indev.domain.Post;
 import org.springframework.beans.factory.annotation.Autowired;

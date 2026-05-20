@@ -1,6 +1,6 @@
 package com.example.indev.dto;
 
-import com.example.indev.api.model.users.ProfileProjects;
+import com.example.indev.api.model.ProfileProjects;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

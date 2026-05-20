@@ -1,6 +1,6 @@
 package com.example.indev.controller.transformer.mapper;
 
-import com.example.indev.api.model.users.UserResponse;
+import com.example.indev.api.model.UserResponse;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.dto.UserODTO;
 import org.mapstruct.Mapper;

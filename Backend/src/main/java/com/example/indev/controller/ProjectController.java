@@ -1,8 +1,8 @@
 package com.example.indev.controller;
 
-import com.example.indev.api.model.projects.ProjectRequest;
-import com.example.indev.api.model.projects.ProjectResponse;
-import com.example.indev.api.projects.ProjectsApi;
+import com.example.indev.api.model.ProjectRequest;
+import com.example.indev.api.model.ProjectResponse;
+import com.example.indev.api.ProjectsApi;
 import com.example.indev.service.ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

@@ -1,8 +1,8 @@
 package com.example.indev.controller.transformer.mapper;
 
-import com.example.indev.api.model.projects.JoinResponse;
-import com.example.indev.api.model.projects.JoinResponseProjectInfo;
-import com.example.indev.api.model.projects.JoinResponseUserInfo;
+import com.example.indev.api.model.JoinResponse;
+import com.example.indev.api.model.JoinResponseProjectInfo;
+import com.example.indev.api.model.JoinResponseUserInfo;
 import com.example.indev.domain.Project;
 import com.example.indev.domain.ProjectJoinRequest;
 import com.example.indev.domain.userAuth.User;
