@@ -23,6 +23,7 @@ public class Project {
     private Long id;
     @ManyToOne
     private User owner;
+    private String projectImageUrl;
     @Column(unique = true)
     private String projectName;
     private ProjectStatus projectStatus;

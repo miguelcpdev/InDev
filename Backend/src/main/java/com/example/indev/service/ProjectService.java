@@ -13,5 +13,6 @@ public interface ProjectService {
     Project findByProjectId(Long projectId);
     ProjectResponse editProject(ProjectRequest project);
     void deleteProject(Long projectId, Long userId);
-
+    void addPoints(Project project, Long quantity);
+    List<ProjectResponse> findMostRatedProjects();
 }

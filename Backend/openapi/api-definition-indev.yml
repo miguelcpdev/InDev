@@ -28,6 +28,8 @@ tags:
     description: Requests project operations
   - name: Games
     description: Latest games operations
+  - name: Points
+    description: Points operations
 paths:
   /auth/login:
     post:
@@ -501,6 +503,21 @@ paths:
         '404':
           description: Error updating post
 
+  /ranking:
+    get:
+      tags: [ Projects ]
+      summary: Get most rated projects
+      description: Get top 20 most rated projects. Authentication required.
+      operationId: getMostRatedProjects
+      responses:
+        '200':
+          description: Projects found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectResponseList'
+        '404':
+          description: Projects not found
 
   /post/{projectId}:
     get:
@@ -564,6 +581,26 @@ paths:
         '404':
           description: Error creating post
 
+  /points:
+    post:
+      tags: [Points]
+      summary: Add points to a project
+      description: Add points to a project by userId and projectId. Authentication required.
+      operationId: addPoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PointsRequest'
+      responses:
+        '204':
+          description: Points added
+        '401':
+          description: Unauthorized
+        '404':
+          description: Error adding points
+
   /games:
     get:
       tags: [ Games ]
@@ -581,7 +618,20 @@ paths:
           description: Games not found
 components:
   schemas:
-
+    
+    PointsRequest:
+      type: object
+      properties:
+        quantity:
+          type: integer
+          format: int64
+        userId:
+          type: integer
+          format: int64
+        projectId:
+          type: integer
+          format: int64
+    
     NewGamesResponse:
       type: object
       properties:
@@ -828,6 +878,8 @@ components:
           format: int64
         owner:
           type: string
+        projectImageUrl:
+          type: string
         projectName:
           type: string
         projectDescription:
@@ -907,6 +959,8 @@ components:
           format: int64
         owner:
           type: string
+        projectImageUrl:
+          type: string
         projectName:
           type: string
         projectDescription:
@@ -949,6 +1003,8 @@ components:
         owner:
           type: integer
           format: int64
+        projectImageUrl:
+          type: string
         projectName:
           type: string
         projectDescription:

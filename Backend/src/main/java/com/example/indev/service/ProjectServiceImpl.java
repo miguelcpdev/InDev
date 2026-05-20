@@ -14,6 +14,8 @@ import com.example.indev.repository.ProjectRepository;
 import com.example.indev.service.userAuthServices.UserService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -21,6 +23,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
+@PropertySource("classpath:application.yml")
 public class ProjectServiceImpl implements ProjectService {
     @Autowired
     ProjectRepository projectRepository;
@@ -32,6 +35,8 @@ public class ProjectServiceImpl implements ProjectService {
     UserService userService;
     @Autowired
     ProjectTransformer projectTransformer;
+    @Value("${spring.auth.default_avatar_url}")
+    private String DEFAULT_AVATAR_URL;
 
     @Override
     public List<Project> findProjectByUserId(Long userId) {
@@ -60,6 +65,9 @@ public class ProjectServiceImpl implements ProjectService {
             throw new UserMismatchException(projectRequest.getOwner().toString());
         }
         Project newProject = projectTransformer.toProject(projectRequest);
+        if( projectRequest.getProjectImageUrl() == null || projectRequest.getProjectImageUrl().isBlank()){
+            newProject.setProjectImageUrl(DEFAULT_AVATAR_URL);
+        }
         List<User> members = userService.findAllByIdIn(projectRequest.getMembers());
         newProject.setMembers(members);
         newProject.setOwner(owner);
@@ -73,6 +81,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
+    @Transactional
     public ProjectResponse editProject(ProjectRequest projectRequest) {
         User user = userService.getAuthenticated();
         Project project = findByProjectId(projectRequest.getId());
@@ -119,5 +128,19 @@ public class ProjectServiceImpl implements ProjectService {
         projectRepository.delete(project);
     }
 
+    @Override
+    public void addPoints(Project project, Long quantity) {
+        if (quantity == null || quantity<0){
+            throw new IllegalOperationException("Quantity must be greater than 0");
+        }
+        project.setPoints(project.getPoints() + quantity);
+        projectRepository.save(project);
+    }
 
+    @Override
+    @Transactional
+    public List<ProjectResponse> findMostRatedProjects() {
+        List<Project> mostRatedProjects = projectRepository.findTop20ByOrderByPointsDesc();
+        return projectTransformer.toProjectResponseList(mostRatedProjects);
+    }
 }
