@@ -14,4 +14,5 @@ public interface UserService {
     User editUser(User user);
     void changeAvatar(Long userId, String newAvatar);
     User getAuthenticated();
+    void usePoints(User user, Long quantity);
 }

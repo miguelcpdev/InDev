@@ -14,7 +14,4 @@ public interface UserRepository extends JpaRepository<User, Long>{
    boolean existsByEmail(String email);
    List<User> findAllByIdIn(List<Long > ids);
    Optional<User> findByName(String name);
-   @Modifying(clearAutomatically = true)
-   @Query("UPDATE User u SET u.points = u.points + 1000")
-   void addWeeklyPointsToUsers();
 }

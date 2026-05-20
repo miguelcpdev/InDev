@@ -66,6 +66,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth->auth
                     .requestMatchers("/").permitAll()
                     .requestMatchers("/games").permitAll()
+                    .requestMatchers("/ranking").permitAll()
                     .requestMatchers("/auth/login").permitAll()
                     .requestMatchers("/auth/logout").permitAll()
                     .requestMatchers("/auth/signup").permitAll()

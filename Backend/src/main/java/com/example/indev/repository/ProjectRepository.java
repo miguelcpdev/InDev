@@ -11,4 +11,5 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     List<Project> findByMemberId(Long userId);
     @Query("SELECT p FROM Project p LEFT JOIN FETCH p.members WHERE p.id = :projectId")
     Optional<Project> findByIdWithMembers(Long projectId);
+    List<Project> findTop20ByOrderByPointsDesc();
 }

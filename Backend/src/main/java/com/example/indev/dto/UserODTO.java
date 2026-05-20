@@ -1,7 +1,5 @@
 package com.example.indev.dto;
 
-
-
 import com.example.indev.domain.userAuth.UserType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
