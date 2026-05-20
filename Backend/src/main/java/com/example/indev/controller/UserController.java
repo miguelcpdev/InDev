@@ -1,7 +1,7 @@
 package com.example.indev.controller;
 
-import com.example.indev.api.model.users.UserResponse;
-import com.example.indev.api.users.UsersApi;
+import com.example.indev.api.model.UserResponse;
+import com.example.indev.api.UsersApi;
 import com.example.indev.controller.transformer.UserTransformer;
 import com.example.indev.dto.UserODTO;
 import com.example.indev.service.userAuthServices.UserServiceImpl;

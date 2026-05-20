@@ -1,14 +1,13 @@
 package com.example.indev.controller.transformer.mapper;
 
-import com.example.indev.api.model.posts.PostRequest;
-import com.example.indev.api.model.posts.PostResponse;
-import com.example.indev.api.model.posts.PostResponseUserInfo;
-import com.example.indev.api.model.projects.ProjectPost;
+import com.example.indev.api.model.PostRequest;
+import com.example.indev.api.model.PostResponse;
+import com.example.indev.api.model.PostResponseUserInfo;
+import com.example.indev.api.model.ProjectPost;
 import com.example.indev.domain.Post;
 import com.example.indev.domain.Project;
 import com.example.indev.domain.userAuth.PostType;
 import com.example.indev.domain.userAuth.User;
-import com.example.indev.dto.UserODTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;

@@ -36,5 +36,9 @@ spring:
     secret: 7N2m7FYd5yH1m9jZc0Qx4P1T6K0Cz8wZJvKcFh5n7wA=
   auth:
     default_avatar_url: ""
+  games_api:
+    url: ${EXTERNAL_GAMES_URL}
+    api_key: ${EXTERNAL_GAMES_API_KEY}
+
 
 

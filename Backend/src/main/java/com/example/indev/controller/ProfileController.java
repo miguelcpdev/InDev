@@ -1,7 +1,7 @@
 package com.example.indev.controller;
 
-import com.example.indev.api.model.users.ProfileResponse;
-import com.example.indev.api.users.ProfileApi;
+import com.example.indev.api.model.ProfileResponse;
+import com.example.indev.api.ProfileApi;
 import com.example.indev.controller.transformer.ProfileTransformer;
 import com.example.indev.dto.ProfileODTO;
 import com.example.indev.service.ProfileService;

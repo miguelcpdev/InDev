@@ -1,9 +1,9 @@
 package com.example.indev.service;
 
-import com.example.indev.api.model.posts.PostResponse;
-import com.example.indev.api.model.projects.ProjectPost;
-import com.example.indev.api.model.projects.ProjectRequest;
-import com.example.indev.api.model.projects.ProjectResponse;
+import com.example.indev.api.model.PostResponse;
+import com.example.indev.api.model.ProjectPost;
+import com.example.indev.api.model.ProjectRequest;
+import com.example.indev.api.model.ProjectResponse;
 import com.example.indev.controller.transformer.PostTransformer;
 import com.example.indev.controller.transformer.ProjectTransformer;
 import com.example.indev.domain.Project;

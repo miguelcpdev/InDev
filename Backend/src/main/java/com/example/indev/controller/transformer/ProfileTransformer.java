@@ -1,6 +1,6 @@
 package com.example.indev.controller.transformer;
 
-import com.example.indev.api.model.users.ProfileResponse;
+import com.example.indev.api.model.ProfileResponse;
 import com.example.indev.controller.transformer.mapper.ProfileMapper;
 import com.example.indev.controller.transformer.mapper.UserMapper;
 import com.example.indev.domain.Profile;

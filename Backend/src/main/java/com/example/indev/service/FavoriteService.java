@@ -1,6 +1,6 @@
 package com.example.indev.service;
 
-import com.example.indev.api.model.projects.ProjectResponse;
+import com.example.indev.api.model.ProjectResponse;
 
 import java.util.List;
 

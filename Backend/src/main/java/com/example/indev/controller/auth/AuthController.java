@@ -1,11 +1,11 @@
 package com.example.indev.controller.auth;
 
 
-import com.example.indev.api.auth.AuthApi;
-import com.example.indev.api.model.auth.LoginRequest;
-import com.example.indev.api.model.auth.LoginResponse;
-import com.example.indev.api.model.auth.RefreshDto;
-import com.example.indev.api.model.auth.SignupRequest;
+import com.example.indev.api.AuthApi;
+import com.example.indev.api.model.LoginRequest;
+import com.example.indev.api.model.LoginResponse;
+import com.example.indev.api.model.RefreshDto;
+import com.example.indev.api.model.SignupRequest;
 import com.example.indev.controller.auth.transformer.AuthTransformer;
 import com.example.indev.dto.auth.LoginODTO;
 import com.example.indev.service.userAuthServices.AuthService;

@@ -1,7 +1,7 @@
 package com.example.indev.controller;
 
-import com.example.indev.api.model.projects.ProjectResponse;
-import com.example.indev.api.projects.FavoritesApi;
+import com.example.indev.api.model.ProjectResponse;
+import com.example.indev.api.FavoritesApi;
 import com.example.indev.service.FavoriteService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

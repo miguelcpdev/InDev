@@ -6,9 +6,13 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageConversionException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
 
 import java.time.LocalDateTime;
 
@@ -81,6 +85,24 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorBody> handleIllegalOperationException(IllegalOperationException exception, HttpServletRequest request){
         ErrorBody error = new ErrorBody(null, HttpStatus.BAD_REQUEST.value(),"Illegal Operation",exception.getMessage(), request.getRequestURI());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
+    @ExceptionHandler(RestClientResponseException .class)
+    public ResponseEntity<ErrorBody> handleRestClientException(RestClientResponseException exception, HttpServletRequest request){
+        exception.printStackTrace();
+        ErrorBody error = new ErrorBody(null, exception.getStatusCode().value(),"Rest Client Exception", exception.getMessage(),request.getRequestURI());
+        return ResponseEntity.status(exception.getStatusCode()).body(error);
+    }
+    @ExceptionHandler(ResourceAccessException .class)
+    public ResponseEntity<ErrorBody> handleResourceAccessException(ResourceAccessException exception, HttpServletRequest request){
+        exception.printStackTrace();
+        ErrorBody error = new ErrorBody(null, HttpStatus.SERVICE_UNAVAILABLE.value(), "External Api not reachable", exception.getMessage(),request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(error);
+    }
+    @ExceptionHandler(HttpMessageConversionException.class)
+    public ResponseEntity<ErrorBody> handleHttpMessageConversionException(HttpMessageConversionException exception, HttpServletRequest request){
+        exception.printStackTrace();
+        ErrorBody error = new ErrorBody(null, HttpStatus.INTERNAL_SERVER_ERROR.value(), "Error parsing external API response", exception.getMessage(),request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorBody> handleGlobalExceptions(Exception exception, HttpServletRequest request){

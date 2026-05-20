@@ -1,6 +1,6 @@
 package com.example.indev.service;
 
-import com.example.indev.api.model.users.ProfileProjects;
+import com.example.indev.api.model.ProfileProjects;
 import com.example.indev.controller.transformer.ProfileTransformer;
 import com.example.indev.controller.transformer.ProjectTransformer;
 import com.example.indev.controller.transformer.UserTransformer;
