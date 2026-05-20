@@ -9,6 +9,7 @@ import com.example.indev.domain.userAuth.User;
 import com.example.indev.domain.userAuth.UserType;
 import com.example.indev.dto.auth.LoginODTO;
 import com.example.indev.exceptions.RefreshTokenInvalidException;
+import com.example.indev.external.SupabaseStorageService;
 import com.example.indev.service.ProfileService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +21,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @Slf4j
@@ -40,6 +42,8 @@ public class AuthServiceImplements implements  AuthService{
     ProfileService profileService;
     @Autowired
     PasswordEncoder passwordEncoder;
+    @Autowired
+    SupabaseStorageService supabaseStorageService;
 
     @Override
     public LoginODTO login(LoginRequest loginRequest) {
@@ -47,7 +51,7 @@ public class AuthServiceImplements implements  AuthService{
         User user = userService.findByEmail(loginRequest.getEmail());
         String accessToken = jwtService.generateAccessToken(user);
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
-        return new LoginODTO(user.getId(), user.getName(), user.getEmail(), accessToken, refreshToken, user.getRoles().contains("ADMIN"));
+        return new LoginODTO(user.getId(), user.getName(), user.getEmail(), accessToken,user.getAvatarUrl(), refreshToken, user.getRoles().contains("ADMIN"));
     }
 
     @Override
@@ -72,6 +76,7 @@ public class AuthServiceImplements implements  AuthService{
                 user.getName(),
                 user.getEmail(),
                 newAccessToken,
+                user.getAvatarUrl(),
                 newRefreshToken,
                 user.getRoles().contains("ADMIN")
         );
@@ -84,20 +89,26 @@ public class AuthServiceImplements implements  AuthService{
 
     @Transactional
     @Override
-    public LoginODTO signup(SignupRequest signupRequest) {
+    public LoginODTO signup(SignupRequest signupRequest, MultipartFile file) {
         User user = new User();
         user.setName(signupRequest.getName());
         user.setEmail(signupRequest.getEmail());
         user.setPassword(passwordEncoder.encode(signupRequest.getPassword()));
         user.getRoles().add("USER");
-        user.setAvatarUrl(DEFAULT_AVATAR_URL);
+        if(file != null ){
+            String fileName = user.getEmail();
+            String url = supabaseStorageService.uploadFile(file, "PROFILE_AVATARS", fileName);
+            user.setAvatarUrl(url);
+        }else {
+            user.setAvatarUrl(DEFAULT_AVATAR_URL);
+        }
         UserType userType = UserType.fromString(signupRequest.getUserType().toString());
         user.setUserType(userType);
         User savedUser = userService.addUser(user);
         profileService.createProfile(savedUser);
         String accessToken = jwtService.generateAccessToken(savedUser);
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(savedUser);
-        return new LoginODTO(savedUser.getId(), savedUser.getName(), savedUser.getEmail(), accessToken, refreshToken, savedUser.getRoles().contains("ADMIN"));
+        return new LoginODTO(savedUser.getId(), savedUser.getName(), savedUser.getEmail(), accessToken, user.getAvatarUrl() ,refreshToken, savedUser.getRoles().contains("ADMIN"));
 
     }
 }

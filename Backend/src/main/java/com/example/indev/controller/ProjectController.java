@@ -7,6 +7,7 @@ import com.example.indev.service.ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -15,9 +16,10 @@ public class ProjectController implements ProjectsApi {
     @Autowired
     ProjectService projectService;
 
+
     @Override
-    public ResponseEntity<ProjectResponse> createProject(ProjectRequest projectRequest) {
-        ProjectResponse createdProject = projectService.createProject(projectRequest);
+    public ResponseEntity<ProjectResponse> createProject(ProjectRequest data, MultipartFile file) {
+        ProjectResponse createdProject = projectService.createProject(data, file);
         return ResponseEntity.ok(createdProject);
     }
 

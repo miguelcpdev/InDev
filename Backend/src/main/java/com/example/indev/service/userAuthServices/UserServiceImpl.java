@@ -1,18 +1,23 @@
 package com.example.indev.service.userAuthServices;
 
+import com.example.indev.api.model.UserResponse;
 import com.example.indev.controller.transformer.UserTransformer;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.dto.UserODTO;
 import com.example.indev.exceptions.IllegalOperationException;
 import com.example.indev.exceptions.UserAlreadyExistsException;
+import com.example.indev.exceptions.UserMismatchException;
 import com.example.indev.exceptions.UserNotFoundException;
+import com.example.indev.external.SupabaseStorageService;
 import com.example.indev.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 @Service
 public class UserServiceImpl implements  UserService{
@@ -20,6 +25,8 @@ public class UserServiceImpl implements  UserService{
     UserRepository userRepository;
     @Autowired
     UserTransformer userTransformer;
+    @Autowired
+    SupabaseStorageService supabaseStorageService;
 
     public UserODTO findByIdToDTO (Long userId) throws UserNotFoundException{
         User user = findById(userId);
@@ -47,10 +54,17 @@ public class UserServiceImpl implements  UserService{
         return userRepository.save(findById(user.getId()));
     }
 
-    public void changeAvatar(Long userId, String newAvatar){
-        User userEditing = findById(userId);
-        userEditing.setAvatarUrl(newAvatar);
-        userRepository.save(userEditing);   
+    public UserODTO changeAvatar(Long userId, MultipartFile file){
+        User user = getAuthenticated();
+        if(!user.getId().equals(userId)){
+            throw new UserMismatchException(userId.toString());
+        }
+        String fileName = user.getEmail();
+        String url = supabaseStorageService.uploadFile(file, "PROFILE_AVATARS", fileName);
+        user.setAvatarUrl(url);
+        userRepository.save(user);
+
+        return userTransformer.toUserDTO(user);
      }
 
      public User getAuthenticated(){

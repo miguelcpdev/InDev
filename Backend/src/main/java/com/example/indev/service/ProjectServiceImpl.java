@@ -10,13 +10,14 @@ import com.example.indev.domain.Project;
 import com.example.indev.domain.ProjectStatus;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.exceptions.*;
+import com.example.indev.external.SupabaseStorageService;
 import com.example.indev.repository.ProjectRepository;
 import com.example.indev.service.userAuthServices.UserService;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,8 +36,9 @@ public class ProjectServiceImpl implements ProjectService {
     UserService userService;
     @Autowired
     ProjectTransformer projectTransformer;
-    @Value("${spring.auth.default_avatar_url}")
-    private String DEFAULT_AVATAR_URL;
+    @Autowired
+    SupabaseStorageService supabaseStorageService;
+
 
     @Override
     public List<Project> findProjectByUserId(Long userId) {
@@ -59,14 +61,16 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     @Transactional
-    public ProjectResponse createProject(ProjectRequest projectRequest) throws UserNotFoundException {//Cambiar al objeto de entrada del controller
+    public ProjectResponse createProject(ProjectRequest projectRequest, MultipartFile file) throws UserNotFoundException {
         User owner = userService.getAuthenticated();
         if(!owner.getId().equals(projectRequest.getOwner())){
             throw new UserMismatchException(projectRequest.getOwner().toString());
         }
         Project newProject = projectTransformer.toProject(projectRequest);
-        if( projectRequest.getProjectImageUrl() == null || projectRequest.getProjectImageUrl().isBlank()){
-            newProject.setProjectImageUrl(DEFAULT_AVATAR_URL);
+        if(file != null){
+            String fileName = newProject.getProjectName();
+            String url = supabaseStorageService.uploadFile(file, "PROJECT_IMAGES", fileName);
+            newProject.setProjectImageUrl(url);
         }
         List<User> members = userService.findAllByIdIn(projectRequest.getMembers());
         newProject.setMembers(members);
@@ -142,5 +146,23 @@ public class ProjectServiceImpl implements ProjectService {
     public List<ProjectResponse> findMostRatedProjects() {
         List<Project> mostRatedProjects = projectRepository.findTop20ByOrderByPointsDesc();
         return projectTransformer.toProjectResponseList(mostRatedProjects);
+    }
+
+    @Override
+    @Transactional
+    public ProjectResponse updateProjectImage(Long projectId, Long userId, MultipartFile file) {
+        User user = userService.getAuthenticated();
+        if(!user.getId().equals(userId)){
+            throw new UserMismatchException(userId.toString());
+        }
+        Project project = findByProjectId(projectId);
+        if(!project.getOwner().getId().equals(userId)){
+            throw new UserNotOwnerException(userId.toString());
+        }
+        String filename = project.getProjectName();
+        String url = supabaseStorageService.uploadFile(file, "PROJECT_IMAGES", filename);
+        project.setProjectImageUrl(url);
+        projectRepository.save(project);
+        return projectTransformer.toProjectResponse(project);
     }
 }

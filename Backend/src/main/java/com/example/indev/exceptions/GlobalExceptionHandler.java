@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 import java.time.LocalDateTime;
 
@@ -103,6 +104,13 @@ public class GlobalExceptionHandler {
         exception.printStackTrace();
         ErrorBody error = new ErrorBody(null, HttpStatus.INTERNAL_SERVER_ERROR.value(), "Error parsing external API response", exception.getMessage(),request.getRequestURI());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+    }
+
+    @ExceptionHandler(MissingServletRequestPartException.class)
+    public ResponseEntity<ErrorBody> handleMissingServletRequestPartException(MissingServletRequestPartException exception, HttpServletRequest request){
+        exception.printStackTrace();
+        ErrorBody error = new ErrorBody(null, HttpStatus.BAD_REQUEST.value(),"Missing Request Part",exception.getMessage(),request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorBody> handleGlobalExceptions(Exception exception, HttpServletRequest request){
