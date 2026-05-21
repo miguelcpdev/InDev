@@ -56,9 +56,12 @@ jobs:
           SUPABASE_DB_USERNAME=${{ secrets.SUPABASE_DB_USERNAME }}
           SUPABASE_DB_PASSWORD=${{ secrets.SUPABASE_DB_PASSWORD }}
           SUPABASE_URL=${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY=${{ secrets.SUPABASE_KEY }}
+          SUPABASE_API_KEY=${{ secrets.SUPABASE_API_KEY }}
           EXTERNAL_GAMES_URL=${{ secrets.EXTERNAL_GAMES_URL}}
           EXTERNAL_GAMES_API_KEY=${{ secrets.EXTERNAL_GAMES_API_KEY }}
+          SUPABASE_DEFAULT_AVATAR_URL=${{ secrets.SUPABASE_DEFAULT_AVATAR_URL }}
+          JWT_SECRET=${{secrets.JWT_SECRET}}
+          
           EOT
           
           sudo chown ${{ secrets.EC2_USERNAME }}:${{ secrets.EC2_USERNAME }} /home/${{ secrets.EC2_USERNAME }}/.env
