@@ -45,11 +45,11 @@ public class ProfileServiceImpl implements ProfileService {
 
     }
     @Override
-    public ProfileODTO createProfile(User user) {
+    public void createProfile(User user) {
         Profile profile = new Profile();
         profile.setUser(user);
         profileRepository.save(profile);
-        return profileTransformer.toProfileODTO(profile);
+        profileTransformer.toProfileODTO(profile);
     }
 
     @Override

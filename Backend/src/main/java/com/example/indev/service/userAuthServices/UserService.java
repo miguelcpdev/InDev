@@ -2,6 +2,7 @@ package com.example.indev.service.userAuthServices;
 
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.dto.UserODTO;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -12,7 +13,7 @@ public interface UserService {
     List<User> findAllByIdIn(List<Long> ids);
     User addUser(User user);
     User editUser(User user);
-    void changeAvatar(Long userId, String newAvatar);
+    UserODTO changeAvatar(Long userId, MultipartFile file);
     User getAuthenticated();
     void usePoints(User user, Long quantity);
 }

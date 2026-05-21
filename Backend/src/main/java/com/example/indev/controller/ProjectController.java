@@ -7,6 +7,7 @@ import com.example.indev.service.ProjectService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -15,10 +16,23 @@ public class ProjectController implements ProjectsApi {
     @Autowired
     ProjectService projectService;
 
+
     @Override
-    public ResponseEntity<ProjectResponse> createProject(ProjectRequest projectRequest) {
-        ProjectResponse createdProject = projectService.createProject(projectRequest);
+    public ResponseEntity<ProjectResponse> createProject(ProjectRequest data, MultipartFile file) {
+        ProjectResponse createdProject = projectService.createProject(data, file);
         return ResponseEntity.ok(createdProject);
+    }
+
+    @Override
+    public ResponseEntity<Void> deleteProject(Long userId, Long projectId) {
+        projectService.deleteProject(projectId, userId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Override
+    public ResponseEntity<ProjectResponse> editProject(ProjectRequest projectRequest) {
+        ProjectResponse response = projectService.editProject(projectRequest);
+        return ResponseEntity.ok(response);
     }
 
     @Override
@@ -30,6 +44,12 @@ public class ProjectController implements ProjectsApi {
     @Override
     public ResponseEntity<List<ProjectResponse>> getProjectsByUserId(Long userId) {
         List<ProjectResponse> response = projectService.findProjectsResponseByUserId(userId);
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<ProjectResponse> updateProjectImage(Long userId, Long projectId, MultipartFile file) {
+        ProjectResponse response = projectService.updateProjectImage(projectId, userId, file);
         return ResponseEntity.ok(response);
     }
 }

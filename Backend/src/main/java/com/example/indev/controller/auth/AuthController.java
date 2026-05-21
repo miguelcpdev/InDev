@@ -14,7 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
-
+import org.springframework.web.multipart.MultipartFile;
 
 
 @RestController
@@ -72,8 +72,8 @@ public class AuthController implements AuthApi {
     }
 
     @Override
-    public ResponseEntity<LoginResponse> authSignup(SignupRequest signupRequest) {
-        LoginODTO loginODTO = authService.signup(signupRequest);
+    public ResponseEntity<LoginResponse> authSignup(SignupRequest data, MultipartFile file) {
+        LoginODTO loginODTO = authService.signup(data, file);
         LoginResponse response = authTransformer.toLoginResponse(loginODTO);
         ResponseCookie refreshCookie = ResponseCookie.from("refreshToken",
                         loginODTO.getRefreshToken().getToken())
@@ -84,5 +84,7 @@ public class AuthController implements AuthApi {
                 .build();
         return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, refreshCookie.toString()).body(response);
     }
+
+
 
 }

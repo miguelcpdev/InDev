@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.apache.tomcat.util.http.fileupload.impl.FileSizeLimitExceededException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageConversionException;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 import java.time.LocalDateTime;
 
@@ -86,11 +88,27 @@ public class GlobalExceptionHandler {
         ErrorBody error = new ErrorBody(null, HttpStatus.BAD_REQUEST.value(),"Illegal Operation",exception.getMessage(), request.getRequestURI());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
+    @ExceptionHandler(IllegalFileTypeException.class)
+    public ResponseEntity<ErrorBody> handleIllegalFileTypeException(IllegalFileTypeException exception, HttpServletRequest request){
+        ErrorBody error = new ErrorBody(null, HttpStatus.BAD_REQUEST.value(),"Illegal File Type",exception.getMessage(), request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
+    @ExceptionHandler(IllegalFileExtensionException.class)
+    public ResponseEntity<ErrorBody> handleIllegalFileExtensionException(IllegalFileExtensionException exception, HttpServletRequest request){
+        ErrorBody error = new ErrorBody(null, HttpStatus.BAD_REQUEST.value(),"Illegal File Extension",exception.getMessage(), request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
     @ExceptionHandler(RestClientResponseException .class)
     public ResponseEntity<ErrorBody> handleRestClientException(RestClientResponseException exception, HttpServletRequest request){
         exception.printStackTrace();
         ErrorBody error = new ErrorBody(null, exception.getStatusCode().value(),"Rest Client Exception", exception.getMessage(),request.getRequestURI());
         return ResponseEntity.status(exception.getStatusCode()).body(error);
+    }
+    @ExceptionHandler(FileSizeLimitException .class)
+    public ResponseEntity<ErrorBody> handleFileSizeLimitException(FileSizeLimitException exception, HttpServletRequest request){
+        exception.printStackTrace();
+        ErrorBody error = new ErrorBody(null, HttpStatus.BAD_REQUEST.value(), "File Size Limit exceeded", exception.getMessage(),request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
     @ExceptionHandler(ResourceAccessException .class)
     public ResponseEntity<ErrorBody> handleResourceAccessException(ResourceAccessException exception, HttpServletRequest request){
@@ -103,6 +121,13 @@ public class GlobalExceptionHandler {
         exception.printStackTrace();
         ErrorBody error = new ErrorBody(null, HttpStatus.INTERNAL_SERVER_ERROR.value(), "Error parsing external API response", exception.getMessage(),request.getRequestURI());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+    }
+
+    @ExceptionHandler(MissingServletRequestPartException.class)
+    public ResponseEntity<ErrorBody> handleMissingServletRequestPartException(MissingServletRequestPartException exception, HttpServletRequest request){
+        exception.printStackTrace();
+        ErrorBody error = new ErrorBody(null, HttpStatus.BAD_REQUEST.value(),"Missing Request Part",exception.getMessage(),request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorBody> handleGlobalExceptions(Exception exception, HttpServletRequest request){

@@ -1,13 +1,13 @@
 package com.example.indev.controller;
 
-import com.example.indev.api.model.DeletePostRequest;
+import com.example.indev.api.PostsApi;
 import com.example.indev.api.model.PostRequest;
 import com.example.indev.api.model.PostResponse;
-import com.example.indev.api.PostsApi;
 import com.example.indev.service.PostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -17,14 +17,16 @@ public class PostController implements PostsApi {
     PostService postService;
 
     @Override
-    public ResponseEntity<PostResponse> createPost(Long projectId, PostRequest postRequest) {
-        PostResponse response = postService.createPost(postRequest, projectId);
+    public ResponseEntity<PostResponse> createPost(Long projectId, PostRequest data, List<MultipartFile> files) {
+
+        PostResponse response = postService.createPost(data, projectId, files);
         return ResponseEntity.ok(response);
+
     }
 
     @Override
-    public ResponseEntity<Void> deletePost(DeletePostRequest deletePostRequest) {
-        postService.deletePost(deletePostRequest.getPostId(), deletePostRequest.getUserId());
+    public ResponseEntity<Void> deletePost(Long userId, Long postId) {
+        postService.deletePost(postId, userId);
         return ResponseEntity.noContent().build();
     }
 
@@ -39,4 +41,12 @@ public class PostController implements PostsApi {
         PostResponse response = postService.editPost(postRequest);
         return ResponseEntity.ok(response);
     }
+
+    @Override
+    public ResponseEntity<PostResponse> updatePostFiles(Long userId, Long postId, List<MultipartFile> files) {
+        PostResponse response = postService.updatePostFiles(userId, postId, files);
+        return ResponseEntity.ok(response);
+    }
+
+
 }

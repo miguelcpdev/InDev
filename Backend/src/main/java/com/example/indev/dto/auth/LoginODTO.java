@@ -16,6 +16,7 @@ public class LoginODTO {
     private String name;
     private String email;
     private String accessToken;
+    private String avatarUrl;
     private RefreshToken refreshToken;
     @JsonProperty("isAdmin")
     private boolean isAdmin;
