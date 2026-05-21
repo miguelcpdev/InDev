@@ -1,8 +1,6 @@
 package com.example.indev.config;
 
-import java.util.Arrays;
-import java.util.List;
-
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -19,7 +17,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import jakarta.servlet.http.HttpServletResponse;
+import java.util.Arrays;
+import java.util.List;
 
 
 @Configuration
@@ -65,6 +64,9 @@ public class SecurityConfig {
                 }))
             .authorizeHttpRequests(auth->auth
                     .requestMatchers("/").permitAll()
+                    .requestMatchers("/project/*/*").authenticated()
+                    .requestMatchers("/project").authenticated()
+                    .requestMatchers("/project/*").permitAll()
                     .requestMatchers("/games").permitAll()
                     .requestMatchers("/ranking").permitAll()
                     .requestMatchers("/auth/login").permitAll()

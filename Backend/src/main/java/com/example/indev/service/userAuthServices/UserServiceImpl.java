@@ -1,6 +1,5 @@
 package com.example.indev.service.userAuthServices;
 
-import com.example.indev.api.model.UserResponse;
 import com.example.indev.controller.transformer.UserTransformer;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.dto.UserODTO;
@@ -10,6 +9,8 @@ import com.example.indev.exceptions.UserMismatchException;
 import com.example.indev.exceptions.UserNotFoundException;
 import com.example.indev.external.SupabaseStorageService;
 import com.example.indev.repository.UserRepository;
+import com.example.indev.utils.FileType;
+import com.example.indev.utils.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.UUID;
 
 @Service
 public class UserServiceImpl implements  UserService{
@@ -54,12 +54,13 @@ public class UserServiceImpl implements  UserService{
         return userRepository.save(findById(user.getId()));
     }
 
-    public UserODTO changeAvatar(Long userId, MultipartFile file){
+    public UserODTO changeAvatar(Long userId, MultipartFile file)  {
         User user = getAuthenticated();
         if(!user.getId().equals(userId)){
             throw new UserMismatchException(userId.toString());
         }
-        String fileName = user.getEmail();
+        FileUtils.isValid(file, FileType.AVATAR);
+        String fileName = user.getEmail().trim().toLowerCase().replaceAll("[^a-z0-9]", "");
         String url = supabaseStorageService.uploadFile(file, "PROFILE_AVATARS", fileName);
         user.setAvatarUrl(url);
         userRepository.save(user);

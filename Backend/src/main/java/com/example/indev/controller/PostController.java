@@ -8,6 +8,7 @@ import com.example.indev.service.PostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -16,10 +17,13 @@ public class PostController implements PostsApi {
     @Autowired
     PostService postService;
 
+
     @Override
-    public ResponseEntity<PostResponse> createPost(Long projectId, PostRequest postRequest) {
-        PostResponse response = postService.createPost(postRequest, projectId);
+    public ResponseEntity<PostResponse> createPost(Long projectId, PostRequest data, List<MultipartFile> files) {
+
+        PostResponse response = postService.createPost(data, projectId, files);
         return ResponseEntity.ok(response);
+
     }
 
     @Override

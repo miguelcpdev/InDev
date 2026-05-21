@@ -19,6 +19,7 @@ public class IndevApplication {
 		System.setProperty("SUPABASE_API_KEY", dotenv.get("SUPABASE_API_KEY"));
 		System.setProperty("SUPABASE_URL", dotenv.get("SUPABASE_URL"));
 		System.setProperty("SUPABASE_DEFAULT_AVATAR_URL", dotenv.get("SUPABASE_DEFAULT_AVATAR_URL"));
+		System.setProperty("JWT_SECRET", dotenv.get("JWT_SECRET"));
 		SpringApplication.run(IndevApplication.class, args);
 	}
 

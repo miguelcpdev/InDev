@@ -449,6 +449,53 @@ paths:
           description: Favorite not deleted
 
 
+
+  /project/{userId}/{projectId}:
+    post:
+      tags: [Projects]
+      summary: Update project image
+      description: Updates project image by userId and projectId. Authentication required.
+      operationId: updateProjectImage
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              required:
+                - file
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Project image updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectResponse'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Project image not updated
+
+
   /project/{userId}:
     get:
       tags: [ Projects ]
@@ -624,9 +671,20 @@ paths:
       requestBody:
         required: true
         content:
-          application/json:
+          multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PostRequest'
+              type: object
+              required:
+                - data
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                    description: Post files (optional)
+                data:
+                  $ref: '#/components/schemas/PostRequest'
       responses:
         '200':
           description: Post created
@@ -847,10 +905,7 @@ components:
             - SEARCHING_TESTERS
             - RELEASE
             - NEWS
-        attachedFiles:
-          type: array
-          items:
-            type: string
+
 
     PostResponseList:
       type: array

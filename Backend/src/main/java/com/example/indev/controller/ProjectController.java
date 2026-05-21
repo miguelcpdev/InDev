@@ -34,4 +34,10 @@ public class ProjectController implements ProjectsApi {
         List<ProjectResponse> response = projectService.findProjectsResponseByUserId(userId);
         return ResponseEntity.ok(response);
     }
+
+    @Override
+    public ResponseEntity<ProjectResponse> updateProjectImage(Long userId, Long projectId, MultipartFile file) {
+        ProjectResponse response = projectService.updateProjectImage(projectId, userId, file);
+        return ResponseEntity.ok(response);
+    }
 }

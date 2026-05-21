@@ -11,6 +11,8 @@ import com.example.indev.dto.auth.LoginODTO;
 import com.example.indev.exceptions.RefreshTokenInvalidException;
 import com.example.indev.external.SupabaseStorageService;
 import com.example.indev.service.ProfileService;
+import com.example.indev.utils.FileType;
+import com.example.indev.utils.FileUtils;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -89,14 +91,15 @@ public class AuthServiceImplements implements  AuthService{
 
     @Transactional
     @Override
-    public LoginODTO signup(SignupRequest signupRequest, MultipartFile file) {
+    public LoginODTO signup(SignupRequest signupRequest, MultipartFile file){
         User user = new User();
         user.setName(signupRequest.getName());
         user.setEmail(signupRequest.getEmail());
         user.setPassword(passwordEncoder.encode(signupRequest.getPassword()));
         user.getRoles().add("USER");
         if(file != null ){
-            String fileName = user.getEmail();
+            FileUtils.isValid(file, FileType.AVATAR);
+            String fileName = user.getEmail().trim().toLowerCase().replaceAll("[^a-z0-9]", "");
             String url = supabaseStorageService.uploadFile(file, "PROFILE_AVATARS", fileName);
             user.setAvatarUrl(url);
         }else {

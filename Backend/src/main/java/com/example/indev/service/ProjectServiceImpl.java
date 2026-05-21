@@ -13,6 +13,8 @@ import com.example.indev.exceptions.*;
 import com.example.indev.external.SupabaseStorageService;
 import com.example.indev.repository.ProjectRepository;
 import com.example.indev.service.userAuthServices.UserService;
+import com.example.indev.utils.FileType;
+import com.example.indev.utils.FileUtils;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.PropertySource;
@@ -61,14 +63,15 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     @Transactional
-    public ProjectResponse createProject(ProjectRequest projectRequest, MultipartFile file) throws UserNotFoundException {
+    public ProjectResponse createProject(ProjectRequest projectRequest, MultipartFile file) throws UserNotFoundException{
         User owner = userService.getAuthenticated();
         if(!owner.getId().equals(projectRequest.getOwner())){
             throw new UserMismatchException(projectRequest.getOwner().toString());
         }
         Project newProject = projectTransformer.toProject(projectRequest);
         if(file != null){
-            String fileName = newProject.getProjectName();
+            FileUtils.isValid(file, FileType.PROJECT);
+            String fileName = newProject.getProjectName().trim().toLowerCase().replaceAll("[^a-z0-9]", "");
             String url = supabaseStorageService.uploadFile(file, "PROJECT_IMAGES", fileName);
             newProject.setProjectImageUrl(url);
         }
@@ -150,7 +153,7 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     @Transactional
-    public ProjectResponse updateProjectImage(Long projectId, Long userId, MultipartFile file) {
+    public ProjectResponse updateProjectImage(Long projectId, Long userId, MultipartFile file){
         User user = userService.getAuthenticated();
         if(!user.getId().equals(userId)){
             throw new UserMismatchException(userId.toString());
@@ -159,7 +162,8 @@ public class ProjectServiceImpl implements ProjectService {
         if(!project.getOwner().getId().equals(userId)){
             throw new UserNotOwnerException(userId.toString());
         }
-        String filename = project.getProjectName();
+        FileUtils.isValid(file, FileType.PROJECT);
+        String filename = project.getProjectName().trim().toLowerCase().replaceAll("[^a-z0-9]", "");
         String url = supabaseStorageService.uploadFile(file, "PROJECT_IMAGES", filename);
         project.setProjectImageUrl(url);
         projectRepository.save(project);

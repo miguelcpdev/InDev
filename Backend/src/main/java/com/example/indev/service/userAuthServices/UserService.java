@@ -1,6 +1,5 @@
 package com.example.indev.service.userAuthServices;
 
-import com.example.indev.api.model.UserResponse;
 import com.example.indev.domain.userAuth.User;
 import com.example.indev.dto.UserODTO;
 import org.springframework.web.multipart.MultipartFile;

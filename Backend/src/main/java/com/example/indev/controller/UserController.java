@@ -5,7 +5,6 @@ import com.example.indev.api.UsersApi;
 import com.example.indev.controller.transformer.UserTransformer;
 import com.example.indev.dto.UserODTO;
 import com.example.indev.service.userAuthServices.UserService;
-import com.example.indev.service.userAuthServices.UserServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

@@ -11,5 +11,5 @@ public interface AuthService {
     void  logout(String refreshToken);
     LoginODTO refresh(String  refreshToken);
     void revoke(RefreshDto refreshDto);
-    LoginODTO signup(SignupRequest signupRequest, MultipartFile file);
+    LoginODTO signup(SignupRequest signupRequest, MultipartFile file)  ;
 }
