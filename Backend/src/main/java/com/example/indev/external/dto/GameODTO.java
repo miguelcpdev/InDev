@@ -1,4 +1,4 @@
-package com.example.indev.dto;
+package com.example.indev.external.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;

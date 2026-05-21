@@ -1,4 +1,6 @@
 spring:
+  cache:
+    type: simple
   servlet:
     multipart:
       max-file-size: 25MB

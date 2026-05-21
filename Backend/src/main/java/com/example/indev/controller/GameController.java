@@ -3,7 +3,7 @@ package com.example.indev.controller;
 import com.example.indev.api.GamesApi;
 import com.example.indev.api.model.NewGamesResponse;
 import com.example.indev.controller.transformer.GameTransformer;
-import com.example.indev.dto.GameResponse;
+import com.example.indev.external.dto.GameResponse;
 import com.example.indev.external.GameService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
