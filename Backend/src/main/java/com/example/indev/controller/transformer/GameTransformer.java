@@ -2,8 +2,8 @@ package com.example.indev.controller.transformer;
 
 import com.example.indev.api.model.NewGamesResponse;
 import com.example.indev.controller.transformer.mapper.GameMapper;
-import com.example.indev.dto.GameODTO;
-import com.example.indev.dto.GameResponse;
+import com.example.indev.external.dto.GameODTO;
+import com.example.indev.external.dto.GameResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

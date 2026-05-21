@@ -1,7 +1,7 @@
 package com.example.indev.controller.transformer.mapper;
 
 import com.example.indev.api.model.NewGamesResponse;
-import com.example.indev.dto.GameODTO;
+import com.example.indev.external.dto.GameODTO;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
