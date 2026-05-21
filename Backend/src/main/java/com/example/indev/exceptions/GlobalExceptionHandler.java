@@ -4,7 +4,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.apache.tomcat.util.http.fileupload.impl.FileSizeLimitExceededException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageConversionException;
@@ -12,7 +11,6 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.ResourceAccessException;
-import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
@@ -122,7 +120,12 @@ public class GlobalExceptionHandler {
         ErrorBody error = new ErrorBody(null, HttpStatus.INTERNAL_SERVER_ERROR.value(), "Error parsing external API response", exception.getMessage(),request.getRequestURI());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }
-
+    @ExceptionHandler(RequestsLimitException.class)
+    public ResponseEntity<ErrorBody> handleRequestsLimitException(RequestsLimitException exception, HttpServletRequest request){
+        exception.printStackTrace();
+        ErrorBody error = new ErrorBody(null, HttpStatus.TOO_MANY_REQUESTS.value(), "Too Many Requests", exception.getMessage(),request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(error);
+    }
     @ExceptionHandler(MissingServletRequestPartException.class)
     public ResponseEntity<ErrorBody> handleMissingServletRequestPartException(MissingServletRequestPartException exception, HttpServletRequest request){
         exception.printStackTrace();
