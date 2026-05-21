@@ -24,6 +24,18 @@ public class ProjectController implements ProjectsApi {
     }
 
     @Override
+    public ResponseEntity<Void> deleteProject(Long userId, Long projectId) {
+        projectService.deleteProject(projectId, userId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @Override
+    public ResponseEntity<ProjectResponse> editProject(ProjectRequest projectRequest) {
+        ProjectResponse response = projectService.editProject(projectRequest);
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
     public ResponseEntity<List<ProjectResponse>> getMostRatedProjects() {
         List<ProjectResponse> response = projectService.findMostRatedProjects();
         return ResponseEntity.ok(response);

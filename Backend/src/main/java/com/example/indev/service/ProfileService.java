@@ -7,6 +7,6 @@ import com.example.indev.dto.ProfileODTO;
 
 public interface ProfileService {
     ProfileODTO getProfileByUserIdToDTO(Long userId);
-    ProfileODTO createProfile(User user);
+    void createProfile(User user);
     ProfileODTO updateProfile(Profile profile);
 }
