@@ -529,8 +529,7 @@ paths:
       summary: Get projects by userId
       description: Returns a list of projects by userId. Authentication required.
       operationId: getProjectsByUserId
-      security:
-        - bearerAuth: [ ]
+
 
       parameters:
         - name: userId
@@ -722,9 +721,6 @@ paths:
       summary: Get posts by projectId
       description: Returns a list of posts by projectId. Authentication required.
       operationId: getPostsByProjectId
-      security:
-        - bearerAuth: [ ]
-
       parameters:
         - name: projectId
           in: path
