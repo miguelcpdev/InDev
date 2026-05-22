@@ -3,6 +3,7 @@ package com.example.indev.config;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -67,6 +68,7 @@ public class SecurityConfig {
                     .requestMatchers("/project/*/*").authenticated()
                     .requestMatchers("/project").authenticated()
                     .requestMatchers("/project/*").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/post/**").permitAll()
                     .requestMatchers("/games").permitAll()
                     .requestMatchers("/ranking").permitAll()
                     .requestMatchers("/auth/login").permitAll()
@@ -74,6 +76,7 @@ public class SecurityConfig {
                     .requestMatchers("/auth/signup").permitAll()
                     .requestMatchers("/auth/refresh").permitAll()
                     .requestMatchers("/auth/revoke").hasAuthority("ADMIN")
+                    .requestMatchers(HttpMethod.POST, "/post/**").authenticated()
                     .requestMatchers("/users/{email}").authenticated()
                     .anyRequest().authenticated()
             )
