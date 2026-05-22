@@ -64,7 +64,7 @@ public class PostServiceImpl implements PostService {
         post.setProject(project);
         List<String> uploadedUrls = new ArrayList<>();
         if(files !=null){
-            if(files.size() > 5){
+            if(files.size() > 10){
                 throw new IllegalArgumentException("Max 5 files allowed");
             }
             for(MultipartFile file : files){
@@ -153,7 +153,7 @@ public class PostServiceImpl implements PostService {
         if (files == null || files.isEmpty()) {
             return postTransformer.toPostResponse(post);
         }
-        if(files.size() > 5 || (post.getAttachedFiles().size() + files.size() > 5)){
+        if(files.size() > 10 || (post.getAttachedFiles().size() + files.size() > 10)){
             throw new IllegalArgumentException("Max 5 files allowed");
         }
         List<String> uploadedUrls = new ArrayList<>();
@@ -170,6 +170,20 @@ public class PostServiceImpl implements PostService {
         post.getAttachedFiles().addAll(uploadedUrls);
         postRepository.save(post);
         return postTransformer.toPostResponse(post);
+    }
+
+    @Override
+    public List<PostResponse> getByPostType(String postType) {
+        List<Post> posts = postRepository.findAllByPostType(PostType.fromString(postType));
+        return  postTransformer.toPostResponseList(posts);
+    }
+
+    @Override
+    public List<PostResponse> getRecommendedPosts() {
+        User user = userService.getAuthenticated();
+        PostType postType = PostType.fromUserType(user.getUserType());
+        List<Post> posts = postRepository.findAllByPostType(postType);
+        return postTransformer.toPostResponseList(posts);
     }
 
     private Post findById(Long postId) throws PostNotFoundException {

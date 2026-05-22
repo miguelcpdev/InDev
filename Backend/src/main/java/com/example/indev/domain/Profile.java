@@ -25,6 +25,8 @@ public class Profile {
     @ElementCollection(fetch = FetchType.EAGER)
     private List<ProfileTags> profileTags = new ArrayList<>();
     private String bio;
+    @ElementCollection(fetch = FetchType.EAGER)
+    private List<String> externalUrl = new ArrayList<>();
 
     public List<String> getProfileTagsString() {
         List<String> tags = new ArrayList<>();

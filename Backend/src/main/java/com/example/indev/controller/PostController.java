@@ -31,8 +31,20 @@ public class PostController implements PostsApi {
     }
 
     @Override
+    public ResponseEntity<List<PostResponse>> getPostsByPostType(String postType) {
+        List<PostResponse> responses = postService.getByPostType(postType);
+        return ResponseEntity.ok(responses);
+    }
+
+    @Override
     public ResponseEntity<List<PostResponse>> getPostsByProjectId(Long projectId) {
         List<PostResponse> response = postService.getAllByProject(projectId);
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<List<PostResponse>> getRecommendedPosts() {
+        List<PostResponse> response = postService.getRecommendedPosts();
         return ResponseEntity.ok(response);
     }
 
