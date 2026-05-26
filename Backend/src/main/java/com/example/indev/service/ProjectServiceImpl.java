@@ -75,6 +75,9 @@ public class ProjectServiceImpl implements ProjectService {
             throw new UserMismatchException(projectRequest.getOwner().toString());
         }
         Project newProject = projectTransformer.toProject(projectRequest);
+        if(projectRequest.getProjectStatus() == null || projectRequest.getProjectStatus().toString().isBlank()){
+            newProject.setProjectStatus(ProjectStatus.NEW);
+        }
         if(file != null){
             FileUtils.isValid(file, FileType.PROJECT);
             String fileName = newProject.getProjectName().trim().toLowerCase().replaceAll("[^a-z0-9]", "");
