@@ -17,7 +17,7 @@ public class GameTransformer {
 
     public NewGamesResponse toNewGameResponse(GameODTO gameODTO){
         NewGamesResponse newGamesResponse = gameMapper.toNewGamesResponse(gameODTO);
-        if (!gameODTO.getBackgroundImage().isBlank()){
+        if (gameODTO.getBackgroundImage() != null && !gameODTO.getBackgroundImage().isBlank()){
             newGamesResponse.setBackgroundImage(gameODTO.getBackgroundImage());
         }
         return newGamesResponse;
