@@ -42,8 +42,20 @@ public class ProjectController implements ProjectsApi {
     }
 
     @Override
+    public ResponseEntity<List<ProjectResponse>> getProjects(Integer page, Integer limit, String projectStatus) {
+        List<ProjectResponse> response = projectService.getProjects(page, limit, projectStatus);
+        return  ResponseEntity.ok(response);
+    }
+
+    @Override
     public ResponseEntity<List<ProjectResponse>> getProjectsByUserId(Long userId) {
         List<ProjectResponse> response = projectService.findProjectsResponseByUserId(userId);
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<List<ProjectResponse>> getProjectsByUserInput(Integer page, Integer limit, String userInput) {
+        List<ProjectResponse> response = projectService.getProjectsByUserInput(page, limit, userInput);
         return ResponseEntity.ok(response);
     }
 

@@ -12,6 +12,10 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 
+import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+
 
 @Mapper(componentModel = "spring")
 public interface PostMapper {
@@ -22,10 +26,15 @@ public interface PostMapper {
 
     @Mapping(source = "project", target = "project", qualifiedByName = "toProjectName")
     @Mapping(source = "user", target = "userInfo", qualifiedByName = "toUser")
+    @Mapping(target = "createdAt", expression = "java(mapDate(post.getCreatedAt()))")
     PostResponse toPostResponse(Post post);
 
     ProjectPost toProjectPost(PostResponse postResponse);
 
+
+    default OffsetDateTime mapDate(LocalDateTime date) {
+        return date != null ? date.atOffset(ZoneOffset.UTC) : null;
+    }
     @Named("toProjectName")
     default String toProjectName(Project project) {
         return project.getProjectName();

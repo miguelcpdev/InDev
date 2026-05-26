@@ -18,6 +18,10 @@ import com.example.indev.utils.FileUtils;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.PropertySource;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -40,6 +44,8 @@ public class ProjectServiceImpl implements ProjectService {
     ProjectTransformer projectTransformer;
     @Autowired
     SupabaseStorageService supabaseStorageService;
+
+    private static final int MAX_PAGE_SIZE = 50;
 
 
     @Override
@@ -149,6 +155,32 @@ public class ProjectServiceImpl implements ProjectService {
     public List<ProjectResponse> findMostRatedProjects() {
         List<Project> mostRatedProjects = projectRepository.findTop20ByOrderByPointsDesc();
         return projectTransformer.toProjectResponseList(mostRatedProjects);
+    }
+
+    @Override
+    @Transactional
+    public List<ProjectResponse> getProjects(Integer page, Integer limit, String projectStatus) {
+        int safePage = Math.max(page, 0);
+        int safeLimit = Math.clamp(limit, 1 , MAX_PAGE_SIZE);
+        Pageable pageable = PageRequest.of(safePage, safeLimit, Sort.by("createdAt").descending());
+        Page<Project> projects;
+        if(projectStatus == null || projectStatus.isBlank()){
+            projects = projectRepository.findAll(pageable);
+        }else{
+            ProjectStatus status = ProjectStatus.fromString(projectStatus);
+            projects = projectRepository.findAllByProjectStatus(status, pageable);
+        }
+        return projectTransformer.toProjectResponseList(projects.toList());
+    }
+
+    @Override
+    @Transactional
+    public List<ProjectResponse> getProjectsByUserInput(Integer page, Integer limit, String userInput) {
+        int safePage = Math.max(page, 0);
+        int safeLimit = Math.clamp(limit, 1 , MAX_PAGE_SIZE);
+        Pageable pageable = PageRequest.of(safePage, safeLimit, Sort.by("createdAt").descending());
+        Page<Project> projects = projectRepository.findAllByUserInput(userInput, pageable);
+        return projectTransformer.toProjectResponseList(projects.toList());
     }
 
     @Override
