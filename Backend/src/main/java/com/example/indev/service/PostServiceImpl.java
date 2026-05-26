@@ -22,6 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -43,6 +44,8 @@ public class PostServiceImpl implements PostService {
     ProjectRepository projectRepository;
     @Autowired
     SupabaseStorageService supabaseStorageService;
+
+    private static final int MAX_PAGE_SIZE = 50;
 
     @Transactional
     @Override
@@ -177,7 +180,9 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostResponse> getPosts(String postType, Integer page, Integer limit){
-        Pageable pageable = PageRequest.of(page, limit);
+        int safePage = Math.max(page, 0);
+        int safeLimit = Math.clamp(limit, 1 , MAX_PAGE_SIZE);
+        Pageable pageable = PageRequest.of(safePage, safeLimit, Sort.by("createdAt").descending());
         Page<Post> posts;
         if(postType == null || postType.isBlank()){
             posts = postRepository.findAll(pageable);
@@ -190,7 +195,9 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public List<PostResponse> getRecommendedPosts(Integer page, Integer limit ) {
-        Pageable pageable = PageRequest.of(page, limit);
+        int safePage = Math.max(page, 0);
+        int safeLimit = Math.clamp(limit, 1 , MAX_PAGE_SIZE);
+        Pageable pageable = PageRequest.of(safePage, safeLimit, Sort.by("createdAt").descending());
         User user = userService.getAuthenticated();
         PostType postType = PostType.fromUserType(user.getUserType());
         List<Post> posts = postRepository.findAllByPostType(postType,pageable).toList();

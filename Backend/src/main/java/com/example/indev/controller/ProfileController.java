@@ -21,7 +21,7 @@ public class ProfileController implements ProfileApi{
     public ResponseEntity<ProfileResponse> editUserProfile(Long userId, ProfileRequest profileRequest) {
         ProfileODTO profileODTO = profileService.updateProfile(userId, profileRequest);
         ProfileResponse response = profileTransformer.toProfileResponse(profileODTO);
-        return null;
+        return ResponseEntity.ok(response);
     }
 
     @Override

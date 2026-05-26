@@ -18,7 +18,6 @@ public class PostController implements PostsApi {
 
     @Override
     public ResponseEntity<PostResponse> createPost(Long projectId, PostRequest data, List<MultipartFile> files) {
-
         PostResponse response = postService.createPost(data, projectId, files);
         return ResponseEntity.ok(response);
 

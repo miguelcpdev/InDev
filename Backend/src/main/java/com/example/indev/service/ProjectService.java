@@ -16,5 +16,7 @@ public interface ProjectService {
     void deleteProject(Long projectId, Long userId);
     void addPoints(Project project, Long quantity);
     List<ProjectResponse> findMostRatedProjects();
+    List<ProjectResponse> getProjects(Integer page, Integer limit, String projectStatus);
+    List<ProjectResponse> getProjectsByUserInput(Integer page, Integer limit, String userInput);
     ProjectResponse updateProjectImage(Long projectId, Long userId, MultipartFile file);
 }
