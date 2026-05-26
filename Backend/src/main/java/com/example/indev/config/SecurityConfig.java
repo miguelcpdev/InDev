@@ -65,6 +65,10 @@ public class SecurityConfig {
                 }))
             .authorizeHttpRequests(auth->auth
                     .requestMatchers("/").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/post").permitAll()
+                    .requestMatchers(HttpMethod.PUT, "/post").authenticated()
+                    .requestMatchers("/filtered-posts").authenticated()
+                    .requestMatchers("/filtered-posts/*").permitAll()
                     .requestMatchers("/project/*/*").authenticated()
                     .requestMatchers("/project").authenticated()
                     .requestMatchers("/project/*").permitAll()

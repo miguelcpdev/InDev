@@ -19,6 +19,9 @@ import com.example.indev.utils.FileType;
 import com.example.indev.utils.FileUtils;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -64,7 +67,7 @@ public class PostServiceImpl implements PostService {
         post.setProject(project);
         List<String> uploadedUrls = new ArrayList<>();
         if(files !=null){
-            if(files.size() > 5){
+            if(files.size() > 10){
                 throw new IllegalArgumentException("Max 5 files allowed");
             }
             for(MultipartFile file : files){
@@ -153,7 +156,7 @@ public class PostServiceImpl implements PostService {
         if (files == null || files.isEmpty()) {
             return postTransformer.toPostResponse(post);
         }
-        if(files.size() > 5 || (post.getAttachedFiles().size() + files.size() > 5)){
+        if(files.size() > 10 || (post.getAttachedFiles().size() + files.size() > 10)){
             throw new IllegalArgumentException("Max 5 files allowed");
         }
         List<String> uploadedUrls = new ArrayList<>();
@@ -172,7 +175,33 @@ public class PostServiceImpl implements PostService {
         return postTransformer.toPostResponse(post);
     }
 
+    @Override
+    public List<PostResponse> getPosts(String postType, Integer page, Integer limit){
+        Pageable pageable = PageRequest.of(page, limit);
+        Page<Post> posts;
+        if(postType == null || postType.isBlank()){
+            posts = postRepository.findAll(pageable);
+        }else{
+            posts = getByPostType(postType, pageable);
+        }
+        return  postTransformer.toPostResponseList(posts.toList());
+    }
+
+
+    @Override
+    public List<PostResponse> getRecommendedPosts(Integer page, Integer limit ) {
+        Pageable pageable = PageRequest.of(page, limit);
+        User user = userService.getAuthenticated();
+        PostType postType = PostType.fromUserType(user.getUserType());
+        List<Post> posts = postRepository.findAllByPostType(postType,pageable).toList();
+        return postTransformer.toPostResponseList(posts);
+    }
+
     private Post findById(Long postId) throws PostNotFoundException {
         return postRepository.findById(postId).orElseThrow(()-> new PostNotFoundException(postId));
+    }
+
+    private Page<Post> getByPostType(String postType, Pageable pageable) {
+        return postRepository.findAllByPostType(PostType.fromString(postType), pageable);
     }
 }

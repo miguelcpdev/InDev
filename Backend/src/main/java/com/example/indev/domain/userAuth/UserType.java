@@ -1,7 +1,7 @@
 package com.example.indev.domain.userAuth;
 
 public enum UserType {
-    ARTIST, USER, DEVELOPER;
+    ARTIST, USER, DEVELOPER, OTHER;
 
 
     public static UserType fromString(String value) {

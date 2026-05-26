@@ -17,4 +17,5 @@ public class ProfileODTO {
     private List<String> profileTags = new ArrayList<>();
     private List<ProfileProjects> projects = new ArrayList<>();
     private String bio;
+    private List<String> externalUrl = new ArrayList<>();
 }

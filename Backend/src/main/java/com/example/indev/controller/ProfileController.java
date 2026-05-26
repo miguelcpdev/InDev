@@ -1,5 +1,6 @@
 package com.example.indev.controller;
 
+import com.example.indev.api.model.ProfileRequest;
 import com.example.indev.api.model.ProfileResponse;
 import com.example.indev.api.ProfileApi;
 import com.example.indev.controller.transformer.ProfileTransformer;
@@ -15,6 +16,13 @@ public class ProfileController implements ProfileApi{
     ProfileService profileService;
     @Autowired
     ProfileTransformer profileTransformer;
+
+    @Override
+    public ResponseEntity<ProfileResponse> editUserProfile(Long userId, ProfileRequest profileRequest) {
+        ProfileODTO profileODTO = profileService.updateProfile(userId, profileRequest);
+        ProfileResponse response = profileTransformer.toProfileResponse(profileODTO);
+        return null;
+    }
 
     @Override
     public ResponseEntity<ProfileResponse> getUserProfile(Long userId) {

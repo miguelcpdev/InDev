@@ -264,7 +264,37 @@ paths:
           description: Unauthorized
         '404':
           description: Profile or user not found
-
+    put:
+      tags: [ Profile ]
+      summary: Updates user profile
+      description: Updates user profile by userId. Authentication required.
+      operationId: editUserProfile
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileRequest'
+      responses:
+        '200':
+          description: Profile found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileResponse'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Profile or user not found
   /requests:
     post:
       tags: [ Requests ]
@@ -614,6 +644,49 @@ paths:
           description: Error creating project
 
   /post:
+    get:
+      tags: [ Posts ]
+      summary: Get posts paginated
+      description: Get posts paginated
+      operationId: getPosts
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            example: 0
+          required: true
+          description: Page number
+
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            example: 10
+          required: true
+          description: Number of items per page
+        - in: query
+          name: postType
+          required: false
+          schema:
+            type: string
+            enum:
+              - SEARCHING_TALENT
+              - SEARCHING_TESTERS
+              - RELEASE
+              - NEWS
+              - SEARCHING_ARTIST
+      responses:
+        '200':
+          description: Post updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostResponseList'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Error updating post
     put:
       tags: [ Posts ]
       summary: Update an existing post
@@ -785,6 +858,42 @@ paths:
         '404':
           description: Error creating post
 
+  /filtered-posts:
+    get:
+      tags: [ Posts ]
+      summary: Get recommended posts
+      description: Get recommended posts by userType. Authentication required.
+      operationId: getRecommendedPosts
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            example: 0
+          required: true
+          description: Page number
+
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            example: 10
+          required: true
+          description: Number of items per page
+      responses:
+        '200':
+          description: Posts found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostResponseList'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Posts not found
+
   /ranking:
     get:
       tags: [ Projects ]
@@ -915,6 +1024,7 @@ components:
             - ARTIST
             - USER
             - DEVELOPER
+            - OTHER
           example: [ARTIST]
           default: USER
 
@@ -979,6 +1089,7 @@ components:
             - SEARCHING_TESTERS
             - RELEASE
             - NEWS
+            - SEARCHING_ARTIST
         attachedFiles:
           type: array
           items:
@@ -1011,11 +1122,33 @@ components:
             - SEARCHING_TESTERS
             - RELEASE
             - NEWS
+            - SEARCHING_ARTIST
 
     PostResponseList:
       type: array
       items:
         $ref: '#/components/schemas/PostResponse'
+
+    ProfileRequest:
+      type: object
+      properties:
+        profileTags:
+          type: array
+          items:
+            type: string
+            enum:
+              - PROJECT_LEADER
+              - JUNIOR_DEVELOPER
+              - SENIOR_DEVELOPER
+              - CONCEPT_ARTIST
+              - LEAD_ARTIST
+              - GAME_DESIGNER
+        bio:
+          type: string
+        externalUrl:
+          type: array
+          items:
+            type: string
 
     ProfileResponse:
       type: object
@@ -1028,12 +1161,23 @@ components:
           type: array
           items:
             type: string
+            enum:
+              - PROJECT_LEADER
+              - JUNIOR_DEVELOPER
+              - SENIOR_DEVELOPER
+              - CONCEPT_ARTIST
+              - LEAD_ARTIST
+              - GAME_DESIGNER
         projects:
           type: array
           items:
             $ref: '#/components/schemas/ProfileProjects'
         bio:
           type: string
+        externalUrl:
+          type: array
+          items:
+            type: string
 
     UserResponse:
       type: object
@@ -1079,6 +1223,7 @@ components:
         - ARTIST
         - USER
         - DEVELOPER
+        - OTHER
 
     ProfileProjects:
       type: object
@@ -1269,6 +1414,7 @@ components:
             - SEARCHING_TESTERS
             - RELEASE
             - NEWS
+            - SEARCHING_ARTIST
         attachedFiles:
           type: array
           items:
