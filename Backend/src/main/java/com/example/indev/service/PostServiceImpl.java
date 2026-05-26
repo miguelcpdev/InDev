@@ -19,6 +19,9 @@ import com.example.indev.utils.FileType;
 import com.example.indev.utils.FileUtils;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -173,20 +176,32 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public List<PostResponse> getByPostType(String postType) {
-        List<Post> posts = postRepository.findAllByPostType(PostType.fromString(postType));
-        return  postTransformer.toPostResponseList(posts);
+    public List<PostResponse> getPosts(String postType, Integer page, Integer limit){
+        Pageable pageable = PageRequest.of(page, limit);
+        Page<Post> posts;
+        if(postType == null || postType.isBlank()){
+            posts = postRepository.findAll(pageable);
+        }else{
+            posts = getByPostType(postType, pageable);
+        }
+        return  postTransformer.toPostResponseList(posts.toList());
     }
 
+
     @Override
-    public List<PostResponse> getRecommendedPosts() {
+    public List<PostResponse> getRecommendedPosts(Integer page, Integer limit ) {
+        Pageable pageable = PageRequest.of(page, limit);
         User user = userService.getAuthenticated();
         PostType postType = PostType.fromUserType(user.getUserType());
-        List<Post> posts = postRepository.findAllByPostType(postType);
+        List<Post> posts = postRepository.findAllByPostType(postType,pageable).toList();
         return postTransformer.toPostResponseList(posts);
     }
 
     private Post findById(Long postId) throws PostNotFoundException {
         return postRepository.findById(postId).orElseThrow(()-> new PostNotFoundException(postId));
+    }
+
+    private Page<Post> getByPostType(String postType, Pageable pageable) {
+        return postRepository.findAllByPostType(PostType.fromString(postType), pageable);
     }
 }

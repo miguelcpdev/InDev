@@ -644,6 +644,49 @@ paths:
           description: Error creating project
 
   /post:
+    get:
+      tags: [ Posts ]
+      summary: Get posts paginated
+      description: Get posts paginated
+      operationId: getPosts
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            example: 0
+          required: true
+          description: Page number
+
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            example: 10
+          required: true
+          description: Number of items per page
+        - in: query
+          name: postType
+          required: false
+          schema:
+            type: string
+            enum:
+              - SEARCHING_TALENT
+              - SEARCHING_TESTERS
+              - RELEASE
+              - NEWS
+              - SEARCHING_ARTIST
+      responses:
+        '200':
+          description: Post updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostResponseList'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Error updating post
     put:
       tags: [ Posts ]
       summary: Update an existing post
@@ -823,6 +866,22 @@ paths:
       operationId: getRecommendedPosts
       security:
         - bearerAuth: [ ]
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            example: 0
+          required: true
+          description: Page number
+
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            example: 10
+          required: true
+          description: Number of items per page
       responses:
         '200':
           description: Posts found
@@ -832,36 +891,6 @@ paths:
                 $ref: '#/components/schemas/PostResponseList'
         '401':
           description: Unauthorized
-        '404':
-          description: Posts not found
-
-  /filtered-posts/{postType}:
-    get:
-      tags: [ Posts ]
-      summary: Get posts by postType
-      description: Get posts by postType
-      operationId: getPostsByPostType
-      security:
-        - bearerAuth: [ ]
-      parameters:
-        - name: postType
-          in: path
-          required: true
-          schema:
-            type: string
-            enum:
-              - SEARCHING_TALENT
-              - SEARCHING_TESTERS
-              - RELEASE
-              - NEWS
-              - SEARCHING_ARTIST
-      responses:
-        '200':
-          description: Posts found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PostResponseList'
         '404':
           description: Posts not found
 

@@ -31,10 +31,11 @@ public class PostController implements PostsApi {
     }
 
     @Override
-    public ResponseEntity<List<PostResponse>> getPostsByPostType(String postType) {
-        List<PostResponse> responses = postService.getByPostType(postType);
+    public ResponseEntity<List<PostResponse>> getPosts(Integer page, Integer limit, String postType) {
+        List<PostResponse> responses = postService.getPosts(postType, page, limit);
         return ResponseEntity.ok(responses);
     }
+
 
     @Override
     public ResponseEntity<List<PostResponse>> getPostsByProjectId(Long projectId) {
@@ -43,8 +44,8 @@ public class PostController implements PostsApi {
     }
 
     @Override
-    public ResponseEntity<List<PostResponse>> getRecommendedPosts() {
-        List<PostResponse> response = postService.getRecommendedPosts();
+    public ResponseEntity<List<PostResponse>> getRecommendedPosts(Integer page, Integer limit) {
+        List<PostResponse> response = postService.getRecommendedPosts(page, limit);
         return ResponseEntity.ok(response);
     }
 
