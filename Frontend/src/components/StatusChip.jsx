@@ -1,4 +1,4 @@
-import { getStatusMeta } from "../data/mockProjects";
+import { getStatusMeta } from "../data/constants";
 
 export default function StatusChip({ statusId, size = "md" }) {
   const meta = getStatusMeta(statusId);

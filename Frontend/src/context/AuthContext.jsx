@@ -17,8 +17,8 @@ export function AuthProvider({ children }) {
     return data;
   }, []);
 
-  const register = useCallback(async (payload) => {
-    const data = await authService.register(payload);
+  const register = useCallback(async (payload, file) => {
+    const data = await authService.register(payload, file);
     setUser(data.user);
     setToken(data.token);
     storage.set("user", data.user);

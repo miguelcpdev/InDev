@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(npx --yes vite build --mode development)",
-      "Bash(npx vite *)"
+      "Bash(npx vite *)",
+      "Read(//c/c/TFC/**)",
+      "Read(//c/c/TFC/Proyecto_FireLink/**)",
+      "Bash(cd /c/TFC/Proyecto_FireLink/Frontend && rm src/data/mockProjects.js && echo deleted)",
+      "Bash(npx eslint *)"
     ]
   }
 }

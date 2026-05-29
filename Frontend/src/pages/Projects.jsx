@@ -1,39 +1,69 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ProjectCard from "../components/ProjectCard";
-import { PROJECT_STATUS, mockProjects } from "../data/mockProjects";
+import { getProjects, searchProjects } from "../api/projectsService";
+import { PROJECT_STATUS_LIST } from "../data/constants";
 
-const SORT_OPTIONS = [
-  { id: "trending", label: "Top semanal" },
-  { id: "recent", label: "Recientes" },
-  { id: "followers", label: "Más seguidos" },
-];
+const PAGE_SIZE = 12;
 
 const STATUS_FILTERS = [
   { id: "all", label: "Todos" },
-  ...Object.values(PROJECT_STATUS).map((s) => ({ id: s.id, label: s.label })),
+  ...PROJECT_STATUS_LIST.map((s) => ({ id: s.id, label: s.label })),
 ];
 
 export default function Projects() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [sort, setSort] = useState("trending");
+  const [items, setItems] = useState([]);
+  const [page, setPage] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [hasMore, setHasMore] = useState(true);
+  const debounceRef = useRef(null);
 
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    let list = mockProjects.filter((p) => {
-      if (statusFilter !== "all" && p.status !== statusFilter) return false;
-      if (!q) return true;
-      return (
-        p.title.toLowerCase().includes(q) ||
-        p.studio.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q))
-      );
-    });
-    if (sort === "trending") list = list.sort((a, b) => b.weeklyVotes - a.weeklyVotes);
-    if (sort === "recent") list = list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-    if (sort === "followers") list = list.sort((a, b) => b.followers - a.followers);
-    return list;
-  }, [query, statusFilter, sort]);
+  const fetchPage = useCallback(
+    async (pageToLoad, { append }) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const q = query.trim();
+        let result;
+        if (q) {
+          result = await searchProjects({ page: pageToLoad, limit: PAGE_SIZE, userInput: q });
+        } else {
+          result = await getProjects({
+            page: pageToLoad,
+            limit: PAGE_SIZE,
+            projectStatus: statusFilter === "all" ? undefined : statusFilter,
+          });
+        }
+        const list = Array.isArray(result) ? result : [];
+        setHasMore(list.length === PAGE_SIZE);
+        setItems((prev) => (append ? [...prev, ...list] : list));
+      } catch (err) {
+        setError(err);
+        if (!append) setItems([]);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [query, statusFilter],
+  );
+
+  // Recarga desde la página 0 cuando cambian filtros o búsqueda (con debounce).
+  useEffect(() => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => {
+      setPage(0);
+      fetchPage(0, { append: false });
+    }, 300);
+    return () => clearTimeout(debounceRef.current);
+  }, [fetchPage]);
+
+  const loadMore = () => {
+    const next = page + 1;
+    setPage(next);
+    fetchPage(next, { append: true });
+  };
 
   return (
     <main className="projects-page">
@@ -42,7 +72,7 @@ export default function Projects() {
           <p className="eyebrow">Descubrimiento</p>
           <h1 className="page-title">Proyectos indie en desarrollo</h1>
           <p className="page-sub">
-            Filtra por estado, etiqueta o palabra clave. Cada proyecto vive aquí mientras se cocina.
+            Filtra por estado o busca por nombre y descripción. Cada proyecto vive aquí mientras se cocina.
           </p>
         </div>
       </header>
@@ -51,7 +81,7 @@ export default function Projects() {
         <div className="filter-bar-inner">
           <input
             type="search"
-            placeholder="Buscar por título, estudio o tag…"
+            placeholder="Buscar por nombre o descripción…"
             className="filter-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -65,45 +95,47 @@ export default function Projects() {
                 role="tab"
                 aria-selected={statusFilter === s.id}
                 className={`filter-chip${statusFilter === s.id ? " filter-chip--active" : ""}`}
+                disabled={Boolean(query.trim())}
                 onClick={() => setStatusFilter(s.id)}>
                 {s.label}
               </button>
             ))}
-          </div>
-
-          <div className="filter-sort">
-            <label className="filter-sort-label" htmlFor="sort">
-              Orden
-            </label>
-            <select
-              id="sort"
-              className="filter-sort-select"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}>
-              {SORT_OPTIONS.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
           </div>
         </div>
       </section>
 
       <section className="projects-results">
         <div className="projects-results-meta">
-          <span className="pixel-tag">{visible.length} resultados</span>
+          <span className="pixel-tag">{items.length} resultados</span>
         </div>
-        {visible.length === 0 ? (
+
+        {error && (
+          <div className="empty-state">
+            <p className="empty-state-title">No se pudieron cargar los proyectos.</p>
+            <p className="empty-state-sub">Verifica que el backend esté arriba en :8080.</p>
+          </div>
+        )}
+
+        {!error && items.length === 0 && !loading ? (
           <div className="empty-state">
             <p className="empty-state-title">No hay proyectos con esos filtros.</p>
             <p className="empty-state-sub">Prueba a ampliar el estado o limpiar la búsqueda.</p>
           </div>
         ) : (
           <div className="project-grid">
-            {visible.map((p) => (
+            {items.map((p) => (
               <ProjectCard key={p.id} project={p} />
             ))}
+          </div>
+        )}
+
+        {loading && <p className="page-sub" style={{ marginTop: "1rem" }}>Cargando…</p>}
+
+        {!loading && hasMore && items.length > 0 && (
+          <div className="spotlight-footer">
+            <button type="button" className="btn-pixel" onClick={loadMore}>
+              Cargar más
+            </button>
           </div>
         )}
       </section>

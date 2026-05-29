@@ -1,28 +1,29 @@
-import { Link } from "react-router-dom";
-import { getProjectById } from "../data/mockProjects";
+import { getPostTypeMeta } from "../data/constants";
 import { formatDate } from "../utils/formatDate";
 
+// request = PostResponse de tipo SEARCHING_* (una "llamada abierta").
 export default function CollabRequestItem({ request, showProject = true }) {
   if (!request) return null;
-  const project = getProjectById(request.projectId);
+  const type = getPostTypeMeta(request.postType);
+  const summary = request.description || request.textContent;
 
   return (
     <article className="collab-item">
       <div className="collab-item-head">
-        <span className="collab-role">{request.role}</span>
-        {showProject && project && (
-          <Link to={`/projects/${project.id}`} className="collab-project">
-            {project.title}
-          </Link>
+        <span className="collab-role">{type.label}</span>
+        {showProject && request.project && (
+          <span className="collab-project">{request.project}</span>
         )}
       </div>
-      <p className="collab-summary">{request.summary}</p>
+      <h4 className="pub-title">{request.subject}</h4>
+      {summary && <p className="collab-summary">{summary}</p>}
       <div className="collab-meta">
-        <span className="collab-meta-pixel">{request.applicants} postulaciones</span>
-        <span className="collab-meta-dim">cierra {formatDate(request.deadline)}</span>
-        <button className="collab-apply" type="button">
-          Postular →
-        </button>
+        {request.userInfo?.name && (
+          <span className="collab-meta-pixel">{request.userInfo.name}</span>
+        )}
+        {request.createdAt && (
+          <span className="collab-meta-dim">{formatDate(request.createdAt)}</span>
+        )}
       </div>
     </article>
   );

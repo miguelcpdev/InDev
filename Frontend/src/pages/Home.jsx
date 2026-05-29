@@ -2,19 +2,37 @@ import { Link } from "react-router-dom";
 import ProjectCard from "../components/ProjectCard";
 import PublicationItem from "../components/PublicationItem";
 import CollabRequestItem from "../components/CollabRequestItem";
-import { mockProjects, mockPublications, mockCollabRequests } from "../data/mockProjects";
+import { useFetch } from "../hooks/useFetch";
+import { getProjects, getMostRatedProjects } from "../api/projectsService";
+import { getPosts } from "../api/publicationsService";
+import { SEARCHING_POST_TYPES } from "../data/constants";
+
+const PLACEHOLDER_COVER = "/homeBackground.webp";
+
+async function loadHome() {
+  const [projects, ranked, posts] = await Promise.all([
+    getProjects({ page: 0, limit: 12 }).catch(() => []),
+    getMostRatedProjects().catch(() => []),
+    getPosts({ page: 0, limit: 20 }).catch(() => []),
+  ]);
+  return { projects, ranked, posts };
+}
 
 export default function Home() {
-  const spotlight = [...mockProjects].slice(0, 6);
-  const trending = [...mockProjects].sort((a, b) => b.weeklyVotes - a.weeklyVotes).slice(0, 5);
-  const recentDevlogs = [...mockPublications].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 5);
-  const openCollabs = mockCollabRequests.slice(0, 3);
+  const { data, loading } = useFetch(loadHome, []);
+
+  const projects = data?.projects ?? [];
+  const ranked = data?.ranked ?? [];
+  const posts = data?.posts ?? [];
+
+  const spotlight = projects.slice(0, 6);
+  const trending = ranked.slice(0, 5);
+  const recentDevlogs = posts.slice(0, 5);
+  const openCollabs = posts.filter((p) => SEARCHING_POST_TYPES.includes(p.postType)).slice(0, 3);
 
   return (
     <main className="home">
-      {/* ════════════════════════════════════════
-          1. HERO
-          ════════════════════════════════════════ */}
+      {/* 1. HERO */}
       <section className="hero">
         <div className="hero-bg">
           <img src="/homeBackground.webp" alt="" className="hero-img" />
@@ -42,9 +60,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ════════════════════════════════════════
-          2. PILARES (cómo funciona)
-          ════════════════════════════════════════ */}
+      {/* 2. PILARES */}
       <section className="pillars-section">
         <div className="pillars-header">
           <p className="eyebrow">Cómo funciona InDev</p>
@@ -55,63 +71,69 @@ export default function Home() {
             <span className="pillar-index">01</span>
             <h3 className="pillar-title">Descubrimiento continuo</h3>
             <p className="pillar-text">
-              Sigue proyectos desde su prototipo. Tags, estado de desarrollo y un ranking semanal te ayudan a encontrar
-              lo nuevo sin ahogarte en feeds genéricos.
+              Sigue proyectos desde su prototipo. Estado de desarrollo y un ranking por puntos te ayudan a
+              encontrar lo nuevo sin ahogarte en feeds genéricos.
             </p>
           </article>
           <article className="pillar-card">
             <span className="pillar-index">02</span>
             <h3 className="pillar-title">Publicaciones tipadas</h3>
             <p className="pillar-text">
-              Devlogs, hitos, anuncios o llamadas de ayuda. Cada publicación está clasificada y vinculada al proyecto al
-              que pertenece.
+              Novedades, lanzamientos o llamadas de ayuda. Cada publicación está clasificada y vinculada al
+              proyecto al que pertenece.
             </p>
           </article>
           <article className="pillar-card">
             <span className="pillar-index">03</span>
             <h3 className="pillar-title">Interacción contextual</h3>
             <p className="pillar-text">
-              Feedback estructurado en torno a hitos reales del desarrollo. Nada de métricas vanidosas: prioridad a la
-              conversación útil.
+              Feedback estructurado en torno a hitos reales del desarrollo. Nada de métricas vanidosas: prioridad
+              a la conversación útil.
             </p>
           </article>
           <article className="pillar-card">
             <span className="pillar-index">04</span>
             <h3 className="pillar-title">Postulación a equipos</h3>
             <p className="pillar-text">
-              Programadores, artistas, músicos o testers responden a solicitudes abiertas y se integran a proyectos
-              vivos.
+              Programadores, artistas, músicos o testers responden a solicitudes abiertas y se integran a
+              proyectos vivos.
             </p>
           </article>
         </div>
       </section>
 
-      {/* ════════════════════════════════════════
-          3. TIRA HORIZONTAL DE PORTADAS
-          ════════════════════════════════════════ */}
-      <div className="covers-strip" aria-label="Proyectos activos">
-        <div className="covers-track">
-          {[...mockProjects, ...mockProjects].map((p, i) => (
-            <Link to={`/projects/${p.id}`} key={`${p.id}-${i}`} className="cover-item">
-              <img src={p.cover} alt={p.title} />
-            </Link>
-          ))}
+      {/* 3. TIRA HORIZONTAL DE PORTADAS */}
+      {projects.length > 0 && (
+        <div className="covers-strip" aria-label="Proyectos activos">
+          <div className="covers-track">
+            {[...projects, ...projects].map((p, i) => (
+              <Link to={`/projects/${p.id}`} state={{ project: p }} key={`${p.id}-${i}`} className="cover-item">
+                <img src={p.projectImageUrl || PLACEHOLDER_COVER} alt={p.projectName} />
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* ════════════════════════════════════════
-          4. PROYECTOS EN FOCO (grid)
-          ════════════════════════════════════════ */}
+      {/* 4. PROYECTOS EN FOCO */}
       <section className="spotlight-section">
         <div className="spotlight-header">
-          <p className="spotlight-counter">{mockProjects.length} proyectos abiertos</p>
+          <p className="spotlight-counter">{projects.length} proyectos abiertos</p>
           <p className="spotlight-label">Proyectos en foco</p>
         </div>
-        <div className="project-grid">
-          {spotlight.map((p) => (
-            <ProjectCard key={p.id} project={p} />
-          ))}
-        </div>
+        {loading ? (
+          <p className="page-sub">Cargando proyectos…</p>
+        ) : spotlight.length === 0 ? (
+          <div className="empty-state">
+            <p className="empty-state-title">Todavía no hay proyectos publicados.</p>
+          </div>
+        ) : (
+          <div className="project-grid">
+            {spotlight.map((p) => (
+              <ProjectCard key={p.id} project={p} />
+            ))}
+          </div>
+        )}
         <div className="spotlight-footer">
           <Link to="/projects" className="text-link">
             Ver todos los proyectos →
@@ -119,53 +141,51 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ════════════════════════════════════════
-          5. RANKING SEMANAL + DEVLOGS — dos columnas
-          ════════════════════════════════════════ */}
+      {/* 5. RANKING + DEVLOGS */}
       <section className="dual-section">
         <div className="dual-col">
           <div className="dual-header">
-            <p className="eyebrow">Top semanal</p>
-            <h2 className="section-heading">Más votados esta semana</h2>
+            <p className="eyebrow">Top por puntos</p>
+            <h2 className="section-heading">Proyectos más votados</h2>
           </div>
           <ol className="ranking-list" reversed={false}>
             {trending.map((p, i) => (
               <li key={p.id} className="ranking-row">
                 <span className="ranking-pos">#{String(i + 1).padStart(2, "0")}</span>
                 <div className="ranking-cover">
-                  <img src={p.cover} alt={p.title} />
+                  <img src={p.projectImageUrl || PLACEHOLDER_COVER} alt={p.projectName} />
                 </div>
                 <div className="ranking-info">
-                  <Link to={`/projects/${p.id}`} className="ranking-title">
-                    {p.title}
+                  <Link to={`/projects/${p.id}`} state={{ project: p }} className="ranking-title">
+                    {p.projectName}
                   </Link>
-                  <span className="ranking-studio">{p.studio}</span>
+                  <span className="ranking-studio">{p.owner}</span>
                 </div>
-                <span className="ranking-votes">★ {p.weeklyVotes}</span>
+                <span className="ranking-votes">★ {p.points ?? 0}</span>
               </li>
             ))}
           </ol>
           <Link to="/ranking" className="text-link">
-            Ver histórico →
+            Ver ranking completo →
           </Link>
         </div>
 
         <div className="dual-col">
           <div className="dual-header">
             <p className="eyebrow">Actualidad</p>
-            <h2 className="section-heading">Devlogs recientes</h2>
+            <h2 className="section-heading">Publicaciones recientes</h2>
           </div>
           <div className="publication-list">
-            {recentDevlogs.map((pub) => (
-              <PublicationItem key={pub.id} publication={pub} />
-            ))}
+            {recentDevlogs.length === 0 ? (
+              <p className="page-sub">Aún no hay publicaciones.</p>
+            ) : (
+              recentDevlogs.map((pub) => <PublicationItem key={pub.id} publication={pub} />)
+            )}
           </div>
         </div>
       </section>
 
-      {/* ════════════════════════════════════════
-          6. FEATURE — colaboración a sangre
-          ════════════════════════════════════════ */}
+      {/* 6. FEATURE */}
       <section className="feature-section">
         <div className="feature-img-wrap">
           <img src="/homeBackground.webp" alt="" />
@@ -177,8 +197,8 @@ export default function Home() {
             proyectos vivos
           </h2>
           <p>
-            ¿Animas, compones, modelas o testeas? Los equipos publican sus necesidades concretas y tú decides en qué
-            historia quieres entrar.
+            ¿Animas, compones, modelas o testeas? Los equipos publican sus necesidades concretas y tú decides en
+            qué historia quieres entrar.
           </p>
           <Link to="/projects" className="hero-cta">
             Ver llamadas abiertas →
@@ -186,26 +206,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ════════════════════════════════════════
-          7. COLABORACIONES ABIERTAS
-          ════════════════════════════════════════ */}
+      {/* 7. COLABORACIONES ABIERTAS */}
       <section className="collab-section">
         <div className="collab-header">
           <h2 className="section-heading">Llamadas abiertas</h2>
           <Link to="/projects" className="text-link">
-            Todas las solicitudes →
+            Todas las publicaciones →
           </Link>
         </div>
-        <div className="collab-grid">
-          {openCollabs.map((req) => (
-            <CollabRequestItem key={req.id} request={req} />
-          ))}
-        </div>
+        {openCollabs.length === 0 ? (
+          <p className="page-sub">No hay llamadas de colaboración activas ahora mismo.</p>
+        ) : (
+          <div className="collab-grid">
+            {openCollabs.map((req) => (
+              <CollabRequestItem key={req.id} request={req} />
+            ))}
+          </div>
+        )}
       </section>
 
-      {/* ════════════════════════════════════════
-          8. FOOTER HERO
-          ════════════════════════════════════════ */}
+      {/* 8. FOOTER HERO */}
       <section className="footer-hero">
         <img src="/homeBackground.webp" alt="" className="footer-hero-img" />
         <div className="footer-hero-overlay" />

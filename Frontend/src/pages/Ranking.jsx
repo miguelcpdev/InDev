@@ -1,78 +1,94 @@
 import { Link } from "react-router-dom";
 import StatusChip from "../components/StatusChip";
-import { mockProjects } from "../data/mockProjects";
+import { useFetch } from "../hooks/useFetch";
+import { getMostRatedProjects, getProjects } from "../api/projectsService";
+
+const PLACEHOLDER_COVER = "/homeBackground.webp";
+
+async function loadRanking() {
+  const [ranked, recent] = await Promise.all([
+    getMostRatedProjects().catch(() => []),
+    getProjects({ page: 0, limit: 10 }).catch(() => []),
+  ]);
+  return { ranked, recent };
+}
 
 export default function Ranking() {
-  const current = [...mockProjects].sort((a, b) => b.weeklyVotes - a.weeklyVotes);
-  const historic = [...mockProjects].sort((a, b) => b.followers - a.followers);
+  const { data, loading } = useFetch(loadRanking, []);
+  const ranked = data?.ranked ?? [];
+  const recent = data?.recent ?? [];
 
   return (
     <main className="ranking-page">
       <header className="projects-header">
         <div className="projects-header-inner">
           <p className="eyebrow">Visibilidad comunitaria</p>
-          <h1 className="page-title">Ranking semanal</h1>
+          <h1 className="page-title">Ranking por puntos</h1>
           <p className="page-sub">
-            Cada semana, la comunidad reparte sus puntos entre proyectos abiertos a testing. Aquí
-            está el resultado actual y el histórico acumulado.
+            La comunidad reparte sus puntos entre los proyectos abiertos. Aquí están los más votados y los
+            últimos en llegar.
           </p>
         </div>
       </header>
 
       <section className="ranking-board">
         <div className="ranking-board-inner">
-          <div className="dual-section dual-section--ranking">
-            <div className="dual-col">
-              <div className="dual-header">
-                <p className="eyebrow">Esta semana</p>
-                <h2 className="section-heading">Top actual</h2>
-              </div>
-              <ol className="ranking-list">
-                {current.map((p, i) => (
-                  <li key={p.id} className="ranking-row ranking-row--full">
-                    <span className="ranking-pos">#{String(i + 1).padStart(2, "0")}</span>
-                    <div className="ranking-cover">
-                      <img src={p.cover} alt={p.title} />
-                    </div>
-                    <div className="ranking-info">
-                      <Link to={`/projects/${p.id}`} className="ranking-title">
-                        {p.title}
-                      </Link>
-                      <span className="ranking-studio">{p.studio}</span>
-                      <div className="ranking-status">
-                        <StatusChip statusId={p.status} size="sm" />
+          {loading ? (
+            <p className="page-sub">Cargando ranking…</p>
+          ) : (
+            <div className="dual-section dual-section--ranking">
+              <div className="dual-col">
+                <div className="dual-header">
+                  <p className="eyebrow">Top global</p>
+                  <h2 className="section-heading">Más votados</h2>
+                </div>
+                <ol className="ranking-list">
+                  {ranked.map((p, i) => (
+                    <li key={p.id} className="ranking-row ranking-row--full">
+                      <span className="ranking-pos">#{String(i + 1).padStart(2, "0")}</span>
+                      <div className="ranking-cover">
+                        <img src={p.projectImageUrl || PLACEHOLDER_COVER} alt={p.projectName} />
                       </div>
-                    </div>
-                    <span className="ranking-votes">★ {p.weeklyVotes}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="dual-col">
-              <div className="dual-header">
-                <p className="eyebrow">Histórico</p>
-                <h2 className="section-heading">Acumulado por seguidores</h2>
+                      <div className="ranking-info">
+                        <Link to={`/projects/${p.id}`} state={{ project: p }} className="ranking-title">
+                          {p.projectName}
+                        </Link>
+                        <span className="ranking-studio">{p.owner}</span>
+                        <div className="ranking-status">
+                          <StatusChip statusId={p.projectStatus} size="sm" />
+                        </div>
+                      </div>
+                      <span className="ranking-votes">★ {p.points ?? 0}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <ol className="ranking-list">
-                {historic.map((p, i) => (
-                  <li key={p.id} className="ranking-row ranking-row--full">
-                    <span className="ranking-pos">#{String(i + 1).padStart(2, "0")}</span>
-                    <div className="ranking-cover">
-                      <img src={p.cover} alt={p.title} />
-                    </div>
-                    <div className="ranking-info">
-                      <Link to={`/projects/${p.id}`} className="ranking-title">
-                        {p.title}
-                      </Link>
-                      <span className="ranking-studio">{p.studio}</span>
-                    </div>
-                    <span className="ranking-votes ranking-votes--dim">{p.followers} ★</span>
-                  </li>
-                ))}
-              </ol>
+
+              <div className="dual-col">
+                <div className="dual-header">
+                  <p className="eyebrow">Novedades</p>
+                  <h2 className="section-heading">Últimos proyectos</h2>
+                </div>
+                <ol className="ranking-list">
+                  {recent.map((p, i) => (
+                    <li key={p.id} className="ranking-row ranking-row--full">
+                      <span className="ranking-pos">#{String(i + 1).padStart(2, "0")}</span>
+                      <div className="ranking-cover">
+                        <img src={p.projectImageUrl || PLACEHOLDER_COVER} alt={p.projectName} />
+                      </div>
+                      <div className="ranking-info">
+                        <Link to={`/projects/${p.id}`} state={{ project: p }} className="ranking-title">
+                          {p.projectName}
+                        </Link>
+                        <span className="ranking-studio">{p.owner}</span>
+                      </div>
+                      <span className="ranking-votes ranking-votes--dim">{p.points ?? 0} ★</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
@@ -80,10 +96,10 @@ export default function Ranking() {
         <div className="ranking-rules-inner">
           <h2 className="section-heading">Cómo funcionan los puntos</h2>
           <ul className="rules-list">
-            <li>Cada semana recibes una bolsa fija de puntos para repartir.</li>
-            <li>Solo puedes votar proyectos abiertos a testing —no los tuyos.</li>
-            <li>Los puntos se renuevan cada lunes; el ranking prioriza relevancia, no popularidad acumulada.</li>
-            <li>Interactuar con un proyecto te devuelve parte de los puntos invertidos.</li>
+            <li>Los usuarios reparten puntos entre los proyectos de la comunidad.</li>
+            <li>No puedes dar puntos a tus propios proyectos.</li>
+            <li>El ranking ordena los proyectos por el total de puntos acumulados.</li>
+            <li>Cuantos más puntos, más visibilidad gana el proyecto.</li>
           </ul>
         </div>
       </section>

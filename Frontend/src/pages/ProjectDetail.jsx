@@ -1,13 +1,18 @@
-import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import CollabRequestItem from "../components/CollabRequestItem";
 import PublicationItem from "../components/PublicationItem";
 import StatusChip from "../components/StatusChip";
-import {
-  getCollabRequestsForProject,
-  getProjectById,
-  getPublicationsForProject,
-} from "../data/mockProjects";
+import { useAuth } from "../hooks/useAuth";
+import { getProjects } from "../api/projectsService";
+import { getPostsByProjectId } from "../api/publicationsService";
+import { addFavorite, getFavorites, removeFavorite } from "../api/favoritesService";
+import { addPoints } from "../api/pointsService";
+import { createJoinRequest, getRequests, handleRequest } from "../api/collabService";
+import { SEARCHING_POST_TYPES } from "../data/constants";
+import { formatDate } from "../utils/formatDate";
+
+const PLACEHOLDER_COVER = "/homeBackground.webp";
 
 const TABS = [
   { id: "devlogs", label: "Publicaciones" },
@@ -16,12 +21,148 @@ const TABS = [
   { id: "about", label: "Sobre el proyecto" },
 ];
 
+// No existe endpoint "get project by id"; intentamos varias páginas públicas.
+async function findProjectById(id) {
+  for (let page = 0; page < 3; page += 1) {
+    const list = await getProjects({ page, limit: 50 }).catch(() => []);
+    const found = list.find((p) => String(p.id) === String(id));
+    if (found) return found;
+    if (list.length < 50) break;
+  }
+  return null;
+}
+
 export default function ProjectDetail() {
   const { id } = useParams();
+  const location = useLocation();
+  const { user, isAuthenticated } = useAuth();
+
+  const [project, setProject] = useState(location.state?.project ?? null);
+  const [posts, setPosts] = useState([]);
+  const [requests, setRequests] = useState([]);
   const [tab, setTab] = useState("devlogs");
   const [following, setFollowing] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [loading, setLoading] = useState(!location.state?.project);
 
-  const project = useMemo(() => getProjectById(id), [id]);
+  const isOwner = useMemo(
+    () => Boolean(project && user?.name && project.owner === user.name),
+    [project, user?.name],
+  );
+
+  // Carga el proyecto (si llegamos por URL directa) y sus publicaciones.
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      let current = location.state?.project ?? null;
+      if (!current) {
+        setLoading(true);
+        current = await findProjectById(id);
+        if (alive) setProject(current);
+      }
+      const projectId = current?.id ?? id;
+      const list = await getPostsByProjectId(projectId).catch(() => []);
+      if (alive) {
+        setPosts(Array.isArray(list) ? list : []);
+        setLoading(false);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [id, location.state]);
+
+  // Comprueba si el proyecto está en favoritos del usuario.
+  useEffect(() => {
+    if (!isAuthenticated || !user?.id || !project?.id) return;
+    let alive = true;
+    getFavorites(user.id)
+      .then((favs) => {
+        if (alive) setFollowing(favs.some((f) => String(f.id) === String(project.id)));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [isAuthenticated, user?.id, project?.id]);
+
+  // El dueño carga las solicitudes pendientes.
+  useEffect(() => {
+    if (!isOwner || !user?.id || !project?.id) return;
+    let alive = true;
+    getRequests(user.id, project.id)
+      .then((reqs) => {
+        if (alive) setRequests(Array.isArray(reqs) ? reqs : []);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [isOwner, user?.id, project?.id]);
+
+  const toggleFavorite = async () => {
+    if (!isAuthenticated || !user?.id || !project?.id) {
+      setNotice("Inicia sesión para seguir proyectos.");
+      return;
+    }
+    try {
+      if (following) {
+        await removeFavorite(user.id, project.id);
+        setFollowing(false);
+      } else {
+        await addFavorite(user.id, project.id);
+        setFollowing(true);
+      }
+    } catch {
+      setNotice("No se pudo actualizar favoritos.");
+    }
+  };
+
+  const vote = async () => {
+    if (!isAuthenticated || !user?.id || !project?.id) {
+      setNotice("Inicia sesión para votar.");
+      return;
+    }
+    try {
+      await addPoints({ quantity: 1, userId: user.id, projectId: project.id });
+      setProject((p) => ({ ...p, points: (p.points ?? 0) + 1 }));
+      setNotice("¡Punto añadido!");
+    } catch {
+      setNotice("No puedes dar puntos a este proyecto.");
+    }
+  };
+
+  const requestJoin = async () => {
+    if (!isAuthenticated || !user?.id || !project?.id) {
+      setNotice("Inicia sesión para solicitar unirte.");
+      return;
+    }
+    try {
+      await createJoinRequest(user.id, project.id);
+      setNotice("Solicitud enviada al equipo.");
+    } catch (err) {
+      setNotice(err?.response?.status === 400 ? "Ya enviaste una solicitud o ya eres miembro." : "No se pudo enviar la solicitud.");
+    }
+  };
+
+  const resolveRequest = async (requestId, operation) => {
+    try {
+      await handleRequest({ id: requestId, userId: user.id, operation });
+      setRequests((prev) => prev.filter((r) => r.id !== requestId));
+    } catch {
+      setNotice("No se pudo procesar la solicitud.");
+    }
+  };
+
+  if (loading) {
+    return (
+      <main className="project-detail">
+        <div className="empty-state empty-state--page">
+          <p className="empty-state-title">Cargando proyecto…</p>
+        </div>
+      </main>
+    );
+  }
 
   if (!project) {
     return (
@@ -36,76 +177,75 @@ export default function ProjectDetail() {
     );
   }
 
-  const publications = getPublicationsForProject(project.id);
-  const collabs = getCollabRequestsForProject(project.id);
+  const cover = project.projectImageUrl || PLACEHOLDER_COVER;
+  const members = project.members ?? [];
+  const externalUrls = project.externalUrl ?? [];
+  const collabPosts = posts.filter((p) => SEARCHING_POST_TYPES.includes(p.postType));
 
   return (
     <main className="project-detail">
-      {/* ── Banner ── */}
       <header className="project-banner">
         <div className="project-banner-bg">
-          <img src={project.cover} alt="" />
+          <img src={cover} alt="" />
           <div className="project-banner-overlay" />
         </div>
         <div className="project-banner-content">
           <div className="project-banner-cover">
-            <img src={project.cover} alt={project.title} />
+            <img src={cover} alt={project.projectName} />
           </div>
           <div className="project-banner-info">
             <div className="project-banner-meta">
-              <StatusChip statusId={project.status} />
-              <span className="pixel-tag">{project.studio}</span>
+              <StatusChip statusId={project.projectStatus} />
+              <span className="pixel-tag">{project.owner}</span>
             </div>
-            <h1 className="project-banner-title">{project.title}</h1>
-            <p className="project-banner-tagline">{project.tagline}</p>
-            <div className="project-banner-tags">
-              {project.tags.map((t) => (
-                <span key={t} className="project-tag">
-                  #{t}
-                </span>
-              ))}
-            </div>
+            <h1 className="project-banner-title">{project.projectName}</h1>
+            <p className="project-banner-tagline">{project.projectDescription}</p>
           </div>
           <div className="project-banner-actions">
             <button
               type="button"
               className={`btn-pixel${following ? " btn-pixel--active" : ""}`}
-              onClick={() => setFollowing((v) => !v)}>
+              onClick={toggleFavorite}>
               {following ? "Siguiendo ✓" : "Seguir +"}
             </button>
-            <button type="button" className="btn-pixel btn-pixel--vote">
+            <button type="button" className="btn-pixel btn-pixel--vote" onClick={vote}>
               ★ Votar
             </button>
+            {isAuthenticated && !isOwner && (
+              <button type="button" className="btn-pixel" onClick={requestJoin}>
+                Solicitar unirse
+              </button>
+            )}
           </div>
         </div>
       </header>
 
-      {/* ── Stats bar ── */}
+      {notice && <p className="auth-error" style={{ textAlign: "center" }}>{notice}</p>}
+
       <div className="project-stats-bar">
         <div className="project-stats-inner">
           <div className="profile-stat">
-            <span className="profile-stat-value">★ {project.weeklyVotes}</span>
-            <span className="profile-stat-label">Votos esta semana</span>
+            <span className="profile-stat-value">★ {project.points ?? 0}</span>
+            <span className="profile-stat-label">Puntos</span>
           </div>
           <div className="profile-stat-sep" aria-hidden="true" />
           <div className="profile-stat">
-            <span className="profile-stat-value">{project.followers}</span>
-            <span className="profile-stat-label">Seguidores</span>
+            <span className="profile-stat-value">{members.length}</span>
+            <span className="profile-stat-label">Miembros</span>
           </div>
           <div className="profile-stat-sep" aria-hidden="true" />
           <div className="profile-stat">
-            <span className="profile-stat-value">{publications.length}</span>
+            <span className="profile-stat-value">{posts.length}</span>
             <span className="profile-stat-label">Publicaciones</span>
           </div>
           <div className="profile-stat-sep" aria-hidden="true" />
           <div className="profile-stat">
-            <span className="profile-stat-value">{collabs.length}</span>
+            <span className="profile-stat-value">{collabPosts.length}</span>
             <span className="profile-stat-label">Llamadas activas</span>
           </div>
         </div>
       </div>
 
-      {/* ── Tabs ── */}
       <nav className="project-tabs" aria-label="Secciones del proyecto">
         <div className="project-tabs-inner">
           {TABS.map((t) => (
@@ -120,76 +260,126 @@ export default function ProjectDetail() {
         </div>
       </nav>
 
-      {/* ── Contenido por tab ── */}
       <section className="project-tab-content">
         {tab === "devlogs" && (
           <div className="publication-list publication-list--detail">
-            {publications.length === 0 ? (
+            {posts.length === 0 ? (
               <div className="empty-state">
                 <p className="empty-state-title">Aún no hay publicaciones.</p>
                 <p className="empty-state-sub">El equipo todavía está preparando su primer devlog.</p>
               </div>
             ) : (
-              publications.map((p) => <PublicationItem key={p.id} publication={p} showProject={false} />)
+              posts.map((p) => <PublicationItem key={p.id} publication={p} showProject={false} />)
             )}
           </div>
         )}
 
         {tab === "collab" && (
-          <div className="collab-grid">
-            {collabs.length === 0 ? (
-              <div className="empty-state">
-                <p className="empty-state-title">No hay llamadas abiertas.</p>
-                <p className="empty-state-sub">Sigue el proyecto para enterarte cuando publiquen una.</p>
+          <>
+            {isOwner && (
+              <div className="profile-section-head">
+                <h2 className="section-heading">Solicitudes pendientes</h2>
               </div>
-            ) : (
-              collabs.map((c) => <CollabRequestItem key={c.id} request={c} showProject={false} />)
             )}
-          </div>
+            {isOwner && (
+              <div className="collab-grid" style={{ marginBottom: "2rem" }}>
+                {requests.length === 0 ? (
+                  <p className="page-sub">No hay solicitudes pendientes.</p>
+                ) : (
+                  requests.map((r) => (
+                    <article key={r.id} className="collab-item">
+                      <div className="collab-item-head">
+                        <span className="collab-role">{r.userInfo?.name}</span>
+                      </div>
+                      <p className="collab-summary">{r.userInfo?.email}</p>
+                      <div className="collab-meta">
+                        <button
+                          type="button"
+                          className="collab-apply"
+                          onClick={() => resolveRequest(r.id, "ACCEPT")}>
+                          Aceptar
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-ghost"
+                          onClick={() => resolveRequest(r.id, "REJECT")}>
+                          Rechazar
+                        </button>
+                      </div>
+                    </article>
+                  ))
+                )}
+              </div>
+            )}
+
+            <div className="collab-grid">
+              {collabPosts.length === 0 ? (
+                <div className="empty-state">
+                  <p className="empty-state-title">No hay llamadas abiertas.</p>
+                  <p className="empty-state-sub">Sigue el proyecto para enterarte cuando publiquen una.</p>
+                </div>
+              ) : (
+                collabPosts.map((c) => <CollabRequestItem key={c.id} request={c} showProject={false} />)
+              )}
+            </div>
+          </>
         )}
 
         {tab === "team" && (
           <div className="team-grid">
-            {project.team.map((member, i) => (
-              <article key={i} className="team-card">
-                <div className="team-avatar">
-                  <span>{member.name[0]}</span>
-                </div>
-                <div className="team-card-body">
-                  <p className="team-name">{member.name}</p>
-                  <p className="team-role">{member.role}</p>
-                </div>
-              </article>
-            ))}
+            {members.length === 0 ? (
+              <p className="page-sub">Este proyecto todavía no tiene miembros listados.</p>
+            ) : (
+              members.map((name, i) => (
+                <article key={i} className="team-card">
+                  <div className="team-avatar">
+                    <span>{name?.[0]?.toUpperCase() ?? "?"}</span>
+                  </div>
+                  <div className="team-card-body">
+                    <p className="team-name">{name}</p>
+                    <p className="team-role">Miembro</p>
+                  </div>
+                </article>
+              ))
+            )}
           </div>
         )}
 
         {tab === "about" && (
           <article className="about-block">
             <p>
-              <strong className="about-strong">{project.title}</strong> es un proyecto independiente
+              <strong className="about-strong">{project.projectName}</strong> es un proyecto independiente
               actualmente en fase{" "}
-              <span className="about-strong">{project.status.replace(/_/g, " ")}</span>. El equipo
-              publica devlogs, hitos y solicitudes de colaboración de forma regular para construir
-              la comunidad alrededor del proceso creativo.
-            </p>
-            <p>
-              Síguelo para recibir cada nueva publicación y, si tienes puntos semanales disponibles,
-              úsalos para impulsar su visibilidad en el ranking.
+              <span className="about-strong">{project.projectStatus}</span>. El equipo publica
+              novedades y solicitudes de colaboración para construir comunidad alrededor del proceso creativo.
             </p>
             <dl className="about-facts">
               <div className="about-fact">
-                <dt>Estudio</dt>
-                <dd>{project.studio}</dd>
+                <dt>Responsable</dt>
+                <dd>{project.owner}</dd>
               </div>
               <div className="about-fact">
-                <dt>Etiquetas</dt>
-                <dd>{project.tags.join(", ")}</dd>
+                <dt>Miembros</dt>
+                <dd>{members.length > 0 ? members.join(", ") : "—"}</dd>
               </div>
-              <div className="about-fact">
-                <dt>Activo desde</dt>
-                <dd>{project.createdAt}</dd>
-              </div>
+              {project.createdAt && (
+                <div className="about-fact">
+                  <dt>Activo desde</dt>
+                  <dd>{formatDate(project.createdAt)}</dd>
+                </div>
+              )}
+              {externalUrls.length > 0 && (
+                <div className="about-fact">
+                  <dt>Enlaces</dt>
+                  <dd>
+                    {externalUrls.map((url, i) => (
+                      <a key={i} href={url} target="_blank" rel="noreferrer" className="text-link" style={{ display: "block" }}>
+                        {url}
+                      </a>
+                    ))}
+                  </dd>
+                </div>
+              )}
             </dl>
           </article>
         )}

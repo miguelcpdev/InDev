@@ -2,47 +2,105 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import PointsBadge from "../components/PointsBadge";
 import ProjectCard from "../components/ProjectCard";
-import CollabRequestItem from "../components/CollabRequestItem";
-import { getProfile } from "../api/authService";
-import { mockCollabRequests, mockProjects } from "../data/mockProjects";
+import { getProfile, updateProfile } from "../api/profileService";
+import { uploadAvatar } from "../api/usersService";
+import { getFavorites } from "../api/favoritesService";
+import { PROFILE_TAGS, PROFILE_TAG_LABEL } from "../data/constants";
 import { useAuth } from "../hooks/useAuth";
 
 const TABS = [
   { id: "owned", label: "Mis proyectos" },
-  { id: "followed", label: "Siguiendo" },
-  { id: "applications", label: "Postulaciones" },
+  { id: "favorites", label: "Favoritos" },
   { id: "settings", label: "Ajustes" },
 ];
 
 export default function Profile() {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
-  const [profileData, setProfileData] = useState(null);
+  const [profile, setProfile] = useState(null);
+  const [favorites, setFavorites] = useState([]);
   const [activeTab, setActiveTab] = useState("owned");
+  const [form, setForm] = useState({ bio: "", profileTags: [], externalUrl: "" });
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     if (!isAuthenticated) {
       navigate("/login");
       return;
     }
-    if (!user?.email) return;
-    getProfile(user.email)
-      .then(setProfileData)
-      .catch(() => setProfileData(null));
-  }, [isAuthenticated, navigate, user?.email]);
+    if (!user?.id) return;
+    getProfile(user.id)
+      .then((data) => {
+        setProfile(data);
+        setForm({
+          bio: data.bio ?? "",
+          profileTags: data.profileTags ?? [],
+          externalUrl: (data.externalUrl ?? []).join(", "),
+        });
+      })
+      .catch(() => setProfile(null));
+    getFavorites(user.id)
+      .then((favs) => setFavorites(Array.isArray(favs) ? favs : []))
+      .catch(() => setFavorites([]));
+  }, [isAuthenticated, navigate, user?.id]);
 
-  const displayUser = profileData || user;
-  const ownedProjects = mockProjects.slice(0, 2);
-  const followedProjects = mockProjects.slice(2, 5);
-  const sentApplications = mockCollabRequests.slice(0, 2);
+  const displayUser = profile?.user ?? user;
+  const ownedProjects = profile?.projects ?? [];
+  const points = displayUser?.points ?? 0;
+  const initial = displayUser?.name?.[0]?.toUpperCase() ?? "?";
+  const displayName = displayUser?.name || "Usuario";
 
-  const initial =
-    displayUser?.username?.[0]?.toUpperCase() ?? displayUser?.name?.[0]?.toUpperCase() ?? "?";
-  const displayName = displayUser?.username || displayUser?.name || "Usuario";
+  const toggleTag = (tag) => {
+    setForm((f) => ({
+      ...f,
+      profileTags: f.profileTags.includes(tag)
+        ? f.profileTags.filter((t) => t !== tag)
+        : [...f.profileTags, tag],
+    }));
+  };
+
+  const handleSave = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    setNotice("");
+    try {
+      const body = {
+        bio: form.bio,
+        profileTags: form.profileTags,
+        externalUrl: form.externalUrl
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      };
+      const updated = await updateProfile(user.id, body);
+      setProfile(updated);
+      setNotice("Perfil actualizado.");
+    } catch {
+      setNotice("No se pudo guardar el perfil.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleAvatar = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setNotice("");
+    try {
+      await uploadAvatar(user.id, file);
+      const refreshed = await getProfile(user.id);
+      setProfile(refreshed);
+      setNotice("Avatar actualizado.");
+    } catch {
+      setNotice("No se pudo subir el avatar.");
+    }
+  };
+
+  const avatarUrl = displayUser?.avatarUrl;
 
   return (
     <main className="profile-page">
-      {/* ── Banner ── */}
       <div className="profile-banner">
         <div className="profile-banner-bg">
           <img src="/homeBackground.webp" alt="" />
@@ -50,17 +108,30 @@ export default function Profile() {
         </div>
         <div className="profile-banner-content">
           <div className="profile-avatar">
-            <span className="profile-avatar-initial">{initial}</span>
+            {avatarUrl ? (
+              <img src={avatarUrl} alt={displayName} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            ) : (
+              <span className="profile-avatar-initial">{initial}</span>
+            )}
           </div>
           <div className="profile-banner-info">
             <p className="profile-eyebrow">Perfil</p>
             <h1 className="profile-username">{displayName}</h1>
             <p className="profile-email">{displayUser?.email ?? ""}</p>
+            {profile?.bio && <p className="page-sub">{profile.bio}</p>}
+            {profile?.profileTags?.length > 0 && (
+              <div className="project-banner-tags">
+                {profile.profileTags.map((t) => (
+                  <span key={t} className="project-tag">
+                    #{PROFILE_TAG_LABEL[t] ?? t}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
 
-      {/* ── Stats bar ── */}
       <div className="profile-stats-bar">
         <div className="profile-stats-inner">
           <div className="profile-stat">
@@ -69,22 +140,16 @@ export default function Profile() {
           </div>
           <div className="profile-stat-sep" aria-hidden="true" />
           <div className="profile-stat">
-            <span className="profile-stat-value">{followedProjects.length}</span>
-            <span className="profile-stat-label">Siguiendo</span>
-          </div>
-          <div className="profile-stat-sep" aria-hidden="true" />
-          <div className="profile-stat">
-            <span className="profile-stat-value">{sentApplications.length}</span>
-            <span className="profile-stat-label">Postulaciones</span>
+            <span className="profile-stat-value">{favorites.length}</span>
+            <span className="profile-stat-label">Favoritos</span>
           </div>
           <div className="profile-stat-sep" aria-hidden="true" />
           <div className="profile-stat profile-stat--points">
-            <PointsBadge value={7} max={10} />
+            <PointsBadge value={points} max={points} label="Puntos" />
           </div>
         </div>
       </div>
 
-      {/* ── Tabs ── */}
       <nav className="project-tabs" aria-label="Secciones del perfil">
         <div className="project-tabs-inner">
           {TABS.map((t) => (
@@ -104,16 +169,10 @@ export default function Profile() {
           <>
             <div className="profile-section-head">
               <h2 className="section-heading">Tus proyectos</h2>
-              <button type="button" className="btn-pixel">
-                + Nuevo proyecto
-              </button>
             </div>
             {ownedProjects.length === 0 ? (
               <div className="empty-state">
-                <p className="empty-state-title">Aún no has lanzado ningún proyecto.</p>
-                <p className="empty-state-sub">
-                  Recuerda: el proyecto solo se vuelve público cuando publicas tu primer devlog.
-                </p>
+                <p className="empty-state-title">Aún no has creado ningún proyecto.</p>
               </div>
             ) : (
               <div className="project-grid">
@@ -125,35 +184,25 @@ export default function Profile() {
           </>
         )}
 
-        {activeTab === "followed" && (
+        {activeTab === "favorites" && (
           <>
             <div className="profile-section-head">
-              <h2 className="section-heading">Proyectos que sigues</h2>
+              <h2 className="section-heading">Proyectos favoritos</h2>
               <Link to="/projects" className="text-link">
                 Descubrir más →
               </Link>
             </div>
-            <div className="project-grid">
-              {followedProjects.map((p) => (
-                <ProjectCard key={p.id} project={p} />
-              ))}
-            </div>
-          </>
-        )}
-
-        {activeTab === "applications" && (
-          <>
-            <div className="profile-section-head">
-              <h2 className="section-heading">Tus postulaciones</h2>
-              <Link to="/projects" className="text-link">
-                Ver llamadas abiertas →
-              </Link>
-            </div>
-            <div className="collab-grid">
-              {sentApplications.map((c) => (
-                <CollabRequestItem key={c.id} request={c} />
-              ))}
-            </div>
+            {favorites.length === 0 ? (
+              <div className="empty-state">
+                <p className="empty-state-title">No tienes proyectos en favoritos.</p>
+              </div>
+            ) : (
+              <div className="project-grid">
+                {favorites.map((p) => (
+                  <ProjectCard key={p.id} project={p} />
+                ))}
+              </div>
+            )}
           </>
         )}
 
@@ -162,46 +211,58 @@ export default function Profile() {
             <div className="profile-section-head">
               <h2 className="section-heading">Ajustes</h2>
             </div>
-            <form className="settings-form" onSubmit={(e) => e.preventDefault()}>
+            {notice && <p className="auth-error">{notice}</p>}
+            <form className="settings-form" onSubmit={handleSave}>
               <div className="settings-field">
-                <label className="auth-label">Nombre visible</label>
+                <label className="auth-label">Avatar</label>
+                <input className="auth-input" type="file" accept="image/*" onChange={handleAvatar} />
+              </div>
+              <div className="settings-field">
+                <label className="auth-label">Biografía</label>
+                <textarea
+                  className="auth-input"
+                  rows={4}
+                  value={form.bio}
+                  onChange={(e) => setForm({ ...form, bio: e.target.value })}
+                  placeholder="Cuenta algo sobre ti…"
+                />
+              </div>
+              <div className="settings-field">
+                <label className="auth-label">Etiquetas de perfil</label>
+                <div className="filter-chips">
+                  {PROFILE_TAGS.map((tag) => (
+                    <button
+                      key={tag}
+                      type="button"
+                      className={`filter-chip${form.profileTags.includes(tag) ? " filter-chip--active" : ""}`}
+                      onClick={() => toggleTag(tag)}>
+                      {PROFILE_TAG_LABEL[tag]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="settings-field">
+                <label className="auth-label">Enlaces externos</label>
                 <input
                   className="auth-input"
                   type="text"
-                  defaultValue={displayName}
-                  placeholder="Tu nombre de creador"
+                  value={form.externalUrl}
+                  onChange={(e) => setForm({ ...form, externalUrl: e.target.value })}
+                  placeholder="https://github.com/… , https://portfolio.…"
                 />
+                <p className="settings-hint">Separa varios enlaces con comas.</p>
               </div>
               <div className="settings-field">
                 <label className="auth-label">Correo electrónico</label>
-                <input
-                  className="auth-input"
-                  type="email"
-                  defaultValue={displayUser?.email ?? ""}
-                  readOnly
-                />
+                <input className="auth-input" type="email" defaultValue={displayUser?.email ?? ""} readOnly />
                 <p className="settings-hint">El correo no se puede modificar.</p>
-              </div>
-              <div className="settings-field">
-                <label className="auth-label">Rol principal</label>
-                <select className="auth-input" defaultValue="player">
-                  <option value="player">Jugador / seguidor</option>
-                  <option value="developer">Desarrollador/a indie</option>
-                  <option value="artist">Artista / músico / tester</option>
-                </select>
-              </div>
-              <div className="settings-toggle">
-                <label className="settings-toggle-label">
-                  <input type="checkbox" defaultChecked />
-                  <span>Disponible para colaborar en otros proyectos</span>
-                </label>
               </div>
               <div className="settings-actions">
                 <button type="button" className="btn-ghost" onClick={() => setActiveTab("owned")}>
                   Cancelar
                 </button>
-                <button type="submit" className="auth-submit">
-                  Guardar cambios
+                <button type="submit" className="auth-submit" disabled={saving}>
+                  {saving ? "Guardando…" : "Guardar cambios"}
                 </button>
               </div>
             </form>

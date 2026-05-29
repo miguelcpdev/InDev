@@ -1,24 +1,30 @@
 import axiosConfig from "./axiosConfig";
 
-// POST /auth/login  →  { email, accessToken, isAdmin }
+// LoginResponse: { id, name, email, avatarUrl, accessToken, isAdmin }
+function toAuthResult(data, fallbackName) {
+  return {
+    user: {
+      id: data.id,
+      name: data.name ?? fallbackName,
+      email: data.email,
+      avatarUrl: data.avatarUrl ?? null,
+      isAdmin: Boolean(data.isAdmin),
+    },
+    token: data.accessToken,
+  };
+}
+
+// POST /auth/login
 export const login = async (credentials) => {
   const { data } = await axiosConfig.post("/auth/login", {
     email: credentials.email,
     password: credentials.password,
   });
-  return {
-    user: {
-      email: data.email,
-      name: data.name,
-      isAdmin: Boolean(data.isAdmin),
-    },
-    token: data.accessToken,
-  };
+  return toAuthResult(data);
 };
 
-// POST /auth/signup  →  { email, accessToken, isAdmin }
-// El back exige: { name, email, password, userType? }
-export const register = async (payload) => {
+// POST /auth/signup (multipart/form-data: data + file opcional)
+export const register = async (payload, file) => {
   const body = {
     name: payload.name ?? payload.username,
     email: payload.email,
@@ -26,15 +32,12 @@ export const register = async (payload) => {
   };
   if (payload.userType) body.userType = payload.userType;
 
-  const { data } = await axiosConfig.post("/auth/signup", body);
-  return {
-    user: {
-      email: data.email,
-      name: body.name,
-      isAdmin: Boolean(data.isAdmin),
-    },
-    token: data.accessToken,
-  };
+  const formData = new FormData();
+  formData.append("data", new Blob([JSON.stringify(body)], { type: "application/json" }));
+  if (file) formData.append("file", file);
+
+  const { data } = await axiosConfig.post("/auth/signup", formData);
+  return toAuthResult(data, body.name);
 };
 
 // POST /auth/logout — revoca el refresh token (la cookie viaja sola)
@@ -45,16 +48,5 @@ export const logout = async () => {
 // POST /auth/refresh — emite un nuevo accessToken usando la cookie
 export const refresh = async () => {
   const { data } = await axiosConfig.post("/auth/refresh");
-  return {
-    token: data.accessToken,
-    email: data.email,
-    isAdmin: Boolean(data.isAdmin),
-  };
-};
-
-// GET /users/{email}  →  { email, name, roles, points, avatarUrl, userType }
-export const getProfile = async (email) => {
-  if (!email) throw new Error("getProfile necesita un email");
-  const { data } = await axiosConfig.get(`/users/${encodeURIComponent(email)}`);
-  return data;
+  return toAuthResult(data);
 };
