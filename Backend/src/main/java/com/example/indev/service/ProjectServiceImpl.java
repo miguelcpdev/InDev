@@ -132,6 +132,12 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
+    public ProjectResponse getProjectById(Long projectId) {
+        Project project = findByProjectId(projectId);
+        return  projectTransformer.toProjectResponse(project);
+    }
+
+    @Override
     public void deleteProject(Long projectId, Long userId) {
         User user = userService.getAuthenticated();
         Project project = findByProjectId(projectId);

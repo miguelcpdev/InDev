@@ -48,6 +48,12 @@ public class ProjectController implements ProjectsApi {
     }
 
     @Override
+    public ResponseEntity<ProjectResponse> getProjectByProjectId(Long projectId) {
+        ProjectResponse response = projectService.getProjectById(projectId);
+        return  ResponseEntity.ok(response);
+    }
+
+    @Override
     public ResponseEntity<List<ProjectResponse>> getProjectsByUserId(Long userId) {
         List<ProjectResponse> response = projectService.findProjectsResponseByUserId(userId);
         return ResponseEntity.ok(response);

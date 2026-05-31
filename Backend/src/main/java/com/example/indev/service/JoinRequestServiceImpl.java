@@ -70,6 +70,16 @@ public class JoinRequestServiceImpl implements JoinRequestService {
     }
 
     @Override
+    public List<JoinResponse> getRequestsByUserId(Long userId) {
+        User user = userService.getAuthenticated();
+        if(!user.getId().equals(userId)){
+            throw new UserMismatchException(userId.toString());
+        }
+        List<ProjectJoinRequest> requests = joinRequestRepository.findAllByRequester(user);
+        return joinRequestTransformer.toJoinResponseList(requests);
+    }
+
+    @Override
     @Transactional
     public void handleJoinRequest(RequestOperation operation) {
         switch (operation.getOperation()){
