@@ -82,7 +82,7 @@ public class SecurityConfig {
                     .requestMatchers("/auth/refresh").permitAll()
                     .requestMatchers("/auth/revoke").hasAuthority("ADMIN")
                     .requestMatchers(HttpMethod.POST, "/post/**").authenticated()
-                    .requestMatchers("/users/{email}").authenticated()
+                    .requestMatchers("/users/{userId}").authenticated()
                     .anyRequest().authenticated()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
