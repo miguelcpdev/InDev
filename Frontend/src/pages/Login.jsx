@@ -28,7 +28,7 @@ export default function Login() {
         status === 401
           ? "Credenciales inválidas."
           : "No se pudo conectar.";
-      setError(err?.response?.data?.message || fallback);
+      setError(fallback);
     } finally {
       setLoading(false);
     }

@@ -67,7 +67,7 @@ export default function Navbar() {
           ) : (
             <>
               <NavLink to="/login" className="nav-link" onClick={closeMenu}>
-                Iniciar sesión
+                INICIAR SESIÓN
               </NavLink>
               <NavLink to="/register" className="nav-cta" onClick={closeMenu}>
                 Crear cuenta <span aria-hidden="true">↗</span>
@@ -121,7 +121,7 @@ export default function Navbar() {
           ) : (
             <>
               <NavLink to="/login" className={getLinkClass} onClick={closeMenu}>
-                Iniciar sesión
+                INICIAR SESIÓN
               </NavLink>
               <NavLink
                 to="/register"

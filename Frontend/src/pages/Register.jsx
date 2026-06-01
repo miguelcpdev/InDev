@@ -32,7 +32,6 @@ export default function Register() {
         password: form.password,
         userType: form.userType,
       };
-      console.log(request);
       
       await register(request);
       navigate("/");
@@ -44,7 +43,7 @@ export default function Register() {
           : status === 400
             ? "Revisa los campos: el nombre admite 25 caracteres y la contraseña entre 6 y 25."
             : "Error al registrarse. Inténtalo de nuevo.";
-      setError(err?.response?.data?.message || fallback);
+      setError(fallback);
     } finally {
       setLoading(false);
     }

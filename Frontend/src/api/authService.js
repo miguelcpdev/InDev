@@ -2,7 +2,6 @@ import axiosConfig from "./axiosConfig";
 
 // LoginResponse: { id, name, email, avatarUrl, accessToken, isAdmin }
 function toAuthResult(data, fallbackName) {
-  console.log(data.accessToken);
   
   return {
     user: {
