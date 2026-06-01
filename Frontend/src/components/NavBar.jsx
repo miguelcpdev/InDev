@@ -43,7 +43,6 @@ export default function Navbar() {
               </NavLink>
             </li>
           ))}
-          
         </ul>
 
         <div className="nav-right">
@@ -66,9 +65,11 @@ export default function Navbar() {
             </div>
           ) : (
             <>
-              <NavLink to="/login" className="nav-link" onClick={closeMenu}>
-                INICIAR SESIÓN
-              </NavLink>
+              {!isMenuOpen && (
+                <NavLink to="/login" className="nav-link" onClick={closeMenu}>
+                  INICIAR SESIÓN
+                </NavLink>
+              )}
               <NavLink to="/register" className="nav-cta" onClick={closeMenu}>
                 Crear cuenta <span aria-hidden="true">↗</span>
               </NavLink>
