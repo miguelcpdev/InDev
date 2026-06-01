@@ -29,7 +29,7 @@
   --r-sm:   6px;
   --r-md:   12px;
   --r-lg:   20px;
-  --r-pill: 999px;
+  --r-pill: 6px;
 
   --ease: cubic-bezier(.4,0,.2,1);
   --t:    0.22s var(--ease);
@@ -70,13 +70,13 @@ h1, h2, h3 {
    UTILITY CLASSES
 ───────────────────────────────────────── */
 .btn-ghost {
+  font-family: var(--font-sans);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.8rem 1.8rem;
   border: 1.5px solid rgba(255,255,255,0.22);
   border-radius: var(--r-pill);
-  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -90,18 +90,20 @@ h1, h2, h3 {
 }
 
 .section-heading {
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-size: clamp(3.4rem, 3vw, 2.2rem);
+  font-weight: 400;
   color: var(--text);
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .text-link {
+  font-family: var(--font-pixel);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 400;
   letter-spacing: 0.06em;
   color: var(--gold);
   border-bottom: 1px solid transparent;

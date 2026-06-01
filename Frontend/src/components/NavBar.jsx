@@ -3,9 +3,9 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
 const NAV_LINKS = [
-  { to: "/", label: "Inicio", end: true },
-  { to: "/projects", label: "Proyectos" },
-  { to: "/ranking", label: "Ranking" },
+  { to: "/", label: "INICIO", end: true },
+  { to: "/projects", label: "PROYECTOS" },
+  { to: "/ranking", label: "RANKING" },
 ];
 
 export default function Navbar() {
@@ -33,25 +33,34 @@ export default function Navbar() {
         <ul className="nav-links" role="list">
           {NAV_LINKS.map((l) => (
             <li key={l.to}>
-              <NavLink to={l.to} end={l.end} className={getLinkClass} onClick={closeMenu}>
+              <NavLink
+                to={l.to}
+                end={l.end}
+                className={getLinkClass}
+                onClick={closeMenu}
+              >
                 {l.label}
               </NavLink>
             </li>
           ))}
-          {isAuthenticated && (
-            <li>
-              <NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>
-                Perfil
-              </NavLink>
-            </li>
-          )}
+          
         </ul>
 
         <div className="nav-right">
           {isAuthenticated ? (
-            <div className="nav-user-menu">
-              <span className="nav-user-name">{user?.name}</span>
-              <button className="nav-logout" onClick={handleLogout} type="button">
+            <div className="nav-user-name">
+              <NavLink
+                to="/profile"
+                className={getLinkClass}
+                onClick={closeMenu}
+              >
+                {user?.name}
+              </NavLink>
+              <button
+                className="nav-logout"
+                onClick={handleLogout}
+                type="button"
+              >
                 Salir
               </button>
             </div>
@@ -70,7 +79,8 @@ export default function Navbar() {
             type="button"
             aria-label="Menú"
             aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen((p) => !p)}>
+            onClick={() => setIsMenuOpen((p) => !p)}
+          >
             <span className={`bar${isMenuOpen ? " open" : ""}`} />
             <span className={`bar${isMenuOpen ? " open" : ""}`} />
             <span className={`bar${isMenuOpen ? " open" : ""}`} />
@@ -81,16 +91,30 @@ export default function Navbar() {
       {isMenuOpen && (
         <div className="nav-drawer">
           {NAV_LINKS.map((l) => (
-            <NavLink key={l.to} to={l.to} end={l.end} className={getLinkClass} onClick={closeMenu}>
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.end}
+              className={getLinkClass}
+              onClick={closeMenu}
+            >
               {l.label}
             </NavLink>
           ))}
           {isAuthenticated ? (
             <>
-              <NavLink to="/profile" className={getLinkClass} onClick={closeMenu}>
+              <NavLink
+                to="/profile"
+                className={getLinkClass}
+                onClick={closeMenu}
+              >
                 Perfil
               </NavLink>
-              <button className="nav-cta nav-cta--drawer" onClick={handleLogout} type="button">
+              <button
+                className="nav-cta nav-cta--drawer"
+                onClick={handleLogout}
+                type="button"
+              >
                 Salir
               </button>
             </>
@@ -99,7 +123,11 @@ export default function Navbar() {
               <NavLink to="/login" className={getLinkClass} onClick={closeMenu}>
                 Iniciar sesión
               </NavLink>
-              <NavLink to="/register" className="nav-cta nav-cta--drawer" onClick={closeMenu}>
+              <NavLink
+                to="/register"
+                className="nav-cta nav-cta--drawer"
+                onClick={closeMenu}
+              >
                 Crear cuenta ↗
               </NavLink>
             </>

@@ -6,8 +6,8 @@ export default function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
   const [form, setForm] = useState({
-    email: import.meta.env.VITE_TEST_USER_EMAIL || "",
-    password: import.meta.env.VITE_TEST_USER_PASSWORD || "",
+    email: "",
+    password: "",
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -27,7 +27,7 @@ export default function Login() {
       const fallback =
         status === 401
           ? "Credenciales inválidas."
-          : "No se pudo conectar. Verifica que el backend esté arriba en :8080.";
+          : "No se pudo conectar.";
       setError(err?.response?.data?.message || fallback);
     } finally {
       setLoading(false);

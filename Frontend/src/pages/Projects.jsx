@@ -112,7 +112,6 @@ export default function Projects() {
         {error && (
           <div className="empty-state">
             <p className="empty-state-title">No se pudieron cargar los proyectos.</p>
-            <p className="empty-state-sub">Verifica que el backend esté arriba en :8080.</p>
           </div>
         )}
 

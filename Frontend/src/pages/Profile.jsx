@@ -109,13 +109,17 @@ export default function Profile() {
         <div className="profile-banner-content">
           <div className="profile-avatar">
             {avatarUrl ? (
-              <img src={avatarUrl} alt={displayName} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <img
+                src={avatarUrl}
+                alt={displayName}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
             ) : (
               <span className="profile-avatar-initial">{initial}</span>
             )}
           </div>
           <div className="profile-banner-info">
-            <p className="profile-eyebrow">Perfil</p>
+            <p className="profile-eyebrow">{displayUser?.userType}</p>
             <h1 className="profile-username">{displayName}</h1>
             <p className="profile-email">{displayUser?.email ?? ""}</p>
             {profile?.bio && <p className="page-sub">{profile.bio}</p>}
@@ -145,7 +149,7 @@ export default function Profile() {
           </div>
           <div className="profile-stat-sep" aria-hidden="true" />
           <div className="profile-stat profile-stat--points">
-            <PointsBadge value={points} max={points} label="Puntos" />
+            <PointsBadge value={points} label="Puntos" />
           </div>
         </div>
       </div>
@@ -157,7 +161,8 @@ export default function Profile() {
               key={t.id}
               type="button"
               className={`project-tab${activeTab === t.id ? " project-tab--active" : ""}`}
-              onClick={() => setActiveTab(t.id)}>
+              onClick={() => setActiveTab(t.id)}
+            >
               {t.label}
             </button>
           ))}
@@ -172,7 +177,9 @@ export default function Profile() {
             </div>
             {ownedProjects.length === 0 ? (
               <div className="empty-state">
-                <p className="empty-state-title">Aún no has creado ningún proyecto.</p>
+                <p className="empty-state-title">
+                  Aún no has creado ningún proyecto.
+                </p>
               </div>
             ) : (
               <div className="project-grid">
@@ -194,7 +201,9 @@ export default function Profile() {
             </div>
             {favorites.length === 0 ? (
               <div className="empty-state">
-                <p className="empty-state-title">No tienes proyectos en favoritos.</p>
+                <p className="empty-state-title">
+                  No tienes proyectos en favoritos.
+                </p>
               </div>
             ) : (
               <div className="project-grid">
@@ -215,7 +224,12 @@ export default function Profile() {
             <form className="settings-form" onSubmit={handleSave}>
               <div className="settings-field">
                 <label className="auth-label">Avatar</label>
-                <input className="auth-input" type="file" accept="image/*" onChange={handleAvatar} />
+                <input
+                  className="auth-input"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleAvatar}
+                />
               </div>
               <div className="settings-field">
                 <label className="auth-label">Biografía</label>
@@ -235,7 +249,8 @@ export default function Profile() {
                       key={tag}
                       type="button"
                       className={`filter-chip${form.profileTags.includes(tag) ? " filter-chip--active" : ""}`}
-                      onClick={() => toggleTag(tag)}>
+                      onClick={() => toggleTag(tag)}
+                    >
                       {PROFILE_TAG_LABEL[tag]}
                     </button>
                   ))}
@@ -247,18 +262,33 @@ export default function Profile() {
                   className="auth-input"
                   type="text"
                   value={form.externalUrl}
-                  onChange={(e) => setForm({ ...form, externalUrl: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, externalUrl: e.target.value })
+                  }
                   placeholder="https://github.com/… , https://portfolio.…"
                 />
-                <p className="settings-hint">Separa varios enlaces con comas.</p>
+                <p className="settings-hint">
+                  Separa varios enlaces con comas.
+                </p>
               </div>
               <div className="settings-field">
                 <label className="auth-label">Correo electrónico</label>
-                <input className="auth-input" type="email" defaultValue={displayUser?.email ?? ""} readOnly />
-                <p className="settings-hint">El correo no se puede modificar.</p>
+                <input
+                  className="auth-input"
+                  type="email"
+                  defaultValue={displayUser?.email ?? ""}
+                  readOnly
+                />
+                <p className="settings-hint">
+                  El correo no se puede modificar.
+                </p>
               </div>
               <div className="settings-actions">
-                <button type="button" className="btn-ghost" onClick={() => setActiveTab("owned")}>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => setActiveTab("owned")}
+                >
                   Cancelar
                 </button>
                 <button type="submit" className="auth-submit" disabled={saving}>

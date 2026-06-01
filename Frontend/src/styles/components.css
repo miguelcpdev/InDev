@@ -26,10 +26,10 @@
 }
 
 .page-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-family: var(--font-pixel);
+  font-size: clamp(4.5rem, 6vw, 4rem);
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.03em;
   color: var(--text);
   line-height: 1;
@@ -138,15 +138,15 @@
   max-width: 480px;
 }
 .empty-state-title {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-family: var(--font-pixel);
+  font-size: 1.35rem;
   font-style: normal;
   color: var(--text);
   margin-bottom: 0.4rem;
 }
 .empty-state-sub {
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
   color: var(--muted);
 }
 
@@ -247,7 +247,7 @@
   padding: 0.4rem 0.85rem;
   border-radius: var(--r-pill);
   font-family: "Segoe UI", sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.845rem;
   font-weight: 500;
   letter-spacing: 0.03em;
   color: var(--muted);
@@ -294,6 +294,7 @@
 
 /* User menu when authenticated */
 .nav-user-menu {
+  font-family: "Segoe UI", sans-serif;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -437,10 +438,10 @@
 }
 .hero-line {
   display: inline-block;
-  font-family: "VT323", serif;
-  font-size: clamp(5.5rem, 14vw, 13rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-family: var(--font-pixel);
+  font-size: clamp(10rem, 18vw, 10rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 .hero-line + .hero-line {
@@ -538,6 +539,42 @@
   animation-play-state: paused;
 }
 
+
+.cover-wrapper {
+  position: relative;
+  width: 80px;
+  height: 106px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.cover-overlay {
+  font-family: var(--font-pixel);
+  color: var(--text);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  padding: 10px;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.6) 50%,
+    rgba(0, 0, 0, 0.3) 75%,
+    rgba(0, 0, 0, 0) 100%
+  );
+
+  font-size: 14px;
+  font-weight: 500;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
 .cover-item {
   flex-shrink: 0;
   width: 80px;
@@ -557,6 +594,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 @keyframes scroll-strip {
@@ -688,9 +726,10 @@
   gap: 1.25rem;
 }
 .feature-heading {
-  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-family: var(--font-pixel);
+  font-size: clamp(3rem, 8vw, 6rem);
   font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text);
   max-width: 12ch;
 }
@@ -717,6 +756,8 @@
   align-items: baseline;
   gap: 1.5rem;
   margin-bottom: 3rem;
+  margin-inline-start: auto;
+  text-align: center;
 }
 .spotlight-counter {
   font-family: "Segoe UI", sans-serif;
@@ -727,7 +768,7 @@
   text-transform: uppercase;
 }
 .spotlight-label {
-  font-family: "Georgia", serif;
+  font-family: var(--font-pixel);
   font-size: clamp(2rem, 5vw, 4rem);
   font-weight: 700;
   color: var(--dim);
@@ -880,10 +921,18 @@
   text-align: center;
 }
 .footer-hero-text {
-  font-family: "Georgia", serif;
-  font-size: clamp(2rem, 6vw, 5rem);
+  font-family: var(--font-pixel);
+  font-size: clamp(4.5rem, 7vw, 4rem);
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+.footer-hero-sub {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2vw, 1rem);
+  font-style: normal;
+  font-weight: 100;
   color: var(--text);
   letter-spacing: -0.03em;
 }
@@ -1211,11 +1260,11 @@
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: var(--bg-3);
   border: 2px solid var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
 }
 .profile-avatar-initial {
@@ -1242,17 +1291,17 @@
   color: var(--ember);
 }
 .profile-username {
-  font-family: "Georgia", serif;
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  letter-spacing: 0.02rem;
+  font-weight: 400;
   font-style: normal;
-  letter-spacing: -0.03em;
   color: var(--text);
   line-height: 1;
 }
 .profile-email {
-  font-family: "Segoe UI", sans-serif;
-  font-size: 0.88rem;
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
   color: var(--muted);
 }
 
@@ -1298,7 +1347,7 @@
   padding: 0 2.5rem;
 }
 .profile-stat-value {
-  font-family: "Georgia", serif;
+  font-family: var(--font-pixel);
   font-size: 1.5rem;
   font-weight: 700;
   font-style: normal;
@@ -1561,15 +1610,17 @@
 .pillar-index {
   display: inline-block;
   font-family: var(--font-pixel);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   letter-spacing: 0.15em;
   color: var(--ember);
   margin-bottom: 1rem;
 }
 .pillar-title {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  letter-spacing: 0.08rem;
   font-style: normal;
+  font-weight: 400;
   color: var(--text);
   margin-bottom: 0.6rem;
 }
@@ -1638,8 +1689,9 @@
   text-transform: uppercase;
 }
 .project-card-title {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-family: var(--font-pixel);
+  font-size: 2rem;
+  letter-spacing: 0.03rem;
   font-weight: 700;
   color: var(--text);
 }
@@ -1680,9 +1732,9 @@
 }
 .pub-item {
   display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 1.25rem;
-  padding: 1.25rem 0;
+  grid-template-columns: 110px 1fr auto;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
   border-bottom: 1px solid var(--border);
 }
 .pub-item:first-child {
@@ -1744,9 +1796,9 @@
   gap: 0.4rem;
 }
 .pub-title {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-family: var(--font-pixel);
+  font-size: 2rem;
+  font-weight: 400;
   color: var(--text);
 }
 .pub-excerpt {
@@ -1961,8 +2013,9 @@
   gap: 0.15rem;
 }
 .ranking-title {
-  font-family: var(--font-serif);
-  font-size: 1rem;
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  letter-spacing: 0.02rem;
   font-weight: 700;
   color: var(--text);
   transition: color var(--t);
@@ -2013,7 +2066,7 @@
 .projects-header-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 5rem 2.5rem 3rem;
+  padding: 3rem 2.5rem 3rem;
 }
 
 .filter-bar {
@@ -2271,6 +2324,7 @@
   display: flex;
   gap: 0.25rem;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 .project-tab {
   font-family: var(--font-pixel);
