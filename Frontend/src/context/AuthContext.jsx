@@ -13,7 +13,6 @@ export const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => storage.get("user"));
   const [token, setToken] = useState(() => storage.get("token"));
-  const [ready, setReady] = useState(false);
 
   const login = useCallback(async (credentials) => {
     const data = await authService.login(credentials);
@@ -74,14 +73,11 @@ export function AuthProvider({ children }) {
         storage.remove("user");
         storage.remove("token");
       } finally {
-        setReady(true);
       }
     };
 
     initAuth();
   }, []);
 
-  if (!ready) return null;
-  
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
