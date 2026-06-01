@@ -8,7 +8,15 @@ import { getPosts } from "../api/publicationsService";
 import { SEARCHING_POST_TYPES } from "../data/constants";
 import { getLastGames } from "../api/gamesService";
 
-const PLACEHOLDER_COVER = "/homeBackground.webp";
+const COVERS = [
+  "/projectPlaceHolder1.webp",
+  "/projectPlaceHolder2.webp",
+  "/projectPlaceHolder3.webp",
+  "/projectPlaceHolder4.webp",
+  "/projectPlaceHolder5.webp",
+];
+
+const PLACEHOLDER_COVER = COVERS[Math.floor(Math.random() * COVERS.length)];
 
 async function loadHome() {
   const [projects, games, ranked, posts] = await Promise.all([
@@ -118,7 +126,7 @@ export default function Home() {
             {[...games, ...games].map((g, i) => (
               <div className="cover-wrapper" key={i}>
                 <img
-                  src={g.background_image || PLACEHOLDER_COVER}
+                  src={g.background_image || COVERS[Math.floor(Math.random() * COVERS.length)]}
                   alt={g.name}
                   className="cover-item"
                 />

@@ -532,7 +532,7 @@
 .covers-track {
   display: flex;
   gap: 12px;
-  animation: scroll-strip 28s linear infinite;
+  animation: scroll-strip 32s linear infinite;
   width: max-content;
 }
 .covers-track:hover {

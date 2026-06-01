@@ -2,8 +2,14 @@ import { Link } from "react-router-dom";
 import StatusChip from "../components/StatusChip";
 import { useFetch } from "../hooks/useFetch";
 import { getMostRatedProjects, getProjects } from "../api/projectsService";
+const COVERS = [
+  "/projectPlaceHolder1.webp",
+  "/projectPlaceHolder2.webp",
+  "/projectPlaceHolder3.webp",
+  "/projectPlaceHolder4.webp",
+  "/projectPlaceHolder5.webp",
+];
 
-const PLACEHOLDER_COVER = "/homeBackground.webp";
 
 async function loadRanking() {
   const [ranked, recent] = await Promise.all([
@@ -25,8 +31,8 @@ export default function Ranking() {
           <p className="eyebrow">Visibilidad comunitaria</p>
           <h1 className="page-title">Ranking por puntos</h1>
           <p className="page-sub">
-            La comunidad reparte sus puntos entre los proyectos abiertos. Aquí están los más votados y los
-            últimos en llegar.
+            La comunidad reparte sus puntos entre los proyectos abiertos. Aquí
+            están los más votados y los últimos en llegar.
           </p>
         </div>
       </header>
@@ -45,12 +51,24 @@ export default function Ranking() {
                 <ol className="ranking-list">
                   {ranked.map((p, i) => (
                     <li key={p.id} className="ranking-row ranking-row--full">
-                      <span className="ranking-pos">#{String(i + 1).padStart(2, "0")}</span>
+                      <span className="ranking-pos">
+                        #{String(i + 1).padStart(2, "0")}
+                      </span>
                       <div className="ranking-cover">
-                        <img src={p.projectImageUrl || PLACEHOLDER_COVER} alt={p.projectName} />
+                        <img
+                          src={
+                            p.projectImageUrl ||
+                            COVERS[Math.floor(Math.random() * COVERS.length)]
+                          }
+                          alt={p.projectName}
+                        />
                       </div>
                       <div className="ranking-info">
-                        <Link to={`/projects/${p.id}`} state={{ project: p }} className="ranking-title">
+                        <Link
+                          to={`/projects/${p.id}`}
+                          state={{ project: p }}
+                          className="ranking-title"
+                        >
                           {p.projectName}
                         </Link>
                         <span className="ranking-studio">{p.owner}</span>
@@ -72,17 +90,31 @@ export default function Ranking() {
                 <ol className="ranking-list">
                   {recent.map((p, i) => (
                     <li key={p.id} className="ranking-row ranking-row--full">
-                      <span className="ranking-pos">#{String(i + 1).padStart(2, "0")}</span>
+                      <span className="ranking-pos">
+                        #{String(i + 1).padStart(2, "0")}
+                      </span>
                       <div className="ranking-cover">
-                        <img src={p.projectImageUrl || PLACEHOLDER_COVER} alt={p.projectName} />
+                        <img
+                          src={
+                            p.projectImageUrl ||
+                            COVERS[Math.floor(Math.random() * COVERS.length)]
+                          }
+                          alt={p.projectName}
+                        />
                       </div>
                       <div className="ranking-info">
-                        <Link to={`/projects/${p.id}`} state={{ project: p }} className="ranking-title">
+                        <Link
+                          to={`/projects/${p.id}`}
+                          state={{ project: p }}
+                          className="ranking-title"
+                        >
                           {p.projectName}
                         </Link>
                         <span className="ranking-studio">{p.owner}</span>
                       </div>
-                      <span className="ranking-votes ranking-votes--dim">{p.points ?? 0} ★</span>
+                      <span className="ranking-votes ranking-votes--dim">
+                        {p.points ?? 0} ★
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -96,9 +128,13 @@ export default function Ranking() {
         <div className="ranking-rules-inner">
           <h2 className="section-heading">Cómo funcionan los puntos</h2>
           <ul className="rules-list">
-            <li>Los usuarios reparten puntos entre los proyectos de la comunidad.</li>
+            <li>
+              Los usuarios reparten puntos entre los proyectos de la comunidad.
+            </li>
             <li>No puedes dar puntos a tus propios proyectos.</li>
-            <li>El ranking ordena los proyectos por el total de puntos acumulados.</li>
+            <li>
+              El ranking ordena los proyectos por el total de puntos acumulados.
+            </li>
             <li>Cuantos más puntos, más visibilidad gana el proyecto.</li>
           </ul>
         </div>
