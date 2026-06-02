@@ -29,7 +29,7 @@ export default function Ranking() {
       <header className="projects-header">
         <div className="projects-header-inner">
           <p className="eyebrow">Visibilidad comunitaria</p>
-          <h1 className="page-title">Ranking por puntos</h1>
+          <h1 className="page-title">Ranking</h1>
           <p className="page-sub">
             La comunidad reparte sus puntos entre los proyectos abiertos. Aquí
             están los más votados y los últimos en llegar.

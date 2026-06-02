@@ -75,9 +75,7 @@ export default function Projects() {
         <div className="projects-header-inner">
           <p className="eyebrow">Descubrimiento</p>
           <h1 className="page-title">Proyectos indie en desarrollo</h1>
-          <p className="page-sub">
-            Cada proyecto vive aquí mientras se cocina...
-          </p>
+          
         </div>
       </header>
 

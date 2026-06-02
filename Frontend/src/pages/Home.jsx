@@ -7,6 +7,7 @@ import { getProjects, getMostRatedProjects } from "../api/projectsService";
 import { getPosts } from "../api/publicationsService";
 import { SEARCHING_POST_TYPES } from "../data/constants";
 import { getLastGames } from "../api/gamesService";
+import { useAuth } from "../hooks/useAuth";
 
 const COVERS = [
   "/projectPlaceHolder1.webp",
@@ -30,12 +31,11 @@ async function loadHome() {
 
 export default function Home() {
   const { data, loading } = useFetch(loadHome, []);
-
+  const { isAuthenticated } = useAuth();
   const projects = data?.projects ?? [];
   const games = data?.games ?? [];
   const ranked = data?.ranked ?? [];
   const posts = data?.posts ?? [];
-
   const spotlight = projects.slice(0, 6);
   const trending = ranked.slice(0, 5);
   const recentDevlogs = posts.slice(0, 5);
@@ -69,9 +69,11 @@ export default function Home() {
             <Link to="/projects" className="hero-cta hero-cta--primary">
               Explorar proyectos →
             </Link>
-            <Link to="/register" className="hero-cta">
-              Crear cuenta ↗
-            </Link>
+            {!isAuthenticated && (
+              <Link to="/register" className="hero-cta">
+                Crear cuenta ↗
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -126,7 +128,10 @@ export default function Home() {
             {[...games, ...games].map((g, i) => (
               <div className="cover-wrapper" key={i}>
                 <img
-                  src={g.background_image || COVERS[Math.floor(Math.random() * COVERS.length)]}
+                  src={
+                    g.background_image ||
+                    COVERS[Math.floor(Math.random() * COVERS.length)]
+                  }
                   alt={g.name}
                   className="cover-item"
                 />
@@ -273,9 +278,15 @@ export default function Home() {
           <p className="footer-hero-sub">
             Únete a InDev y enciende la hoguera del indie.
           </p>
-          <Link to="/register" className="btn-ghost">
-            Crear cuenta ↗
-          </Link>
+          {isAuthenticated ? (
+            <Link to="/profile" className="btn-ghost">
+              Ver perfil ↗
+            </Link>
+          ) : (
+            <Link to="/register" className="btn-ghost">
+              Crear cuenta ↗
+            </Link>
+          )}
         </div>
       </section>
     </main>

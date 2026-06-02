@@ -96,6 +96,8 @@ h3 {
    UTILITY CLASSES
 ───────────────────────────────────────── */
 .btn-ghost {
+  text-align: center;
+  justify-content: center;
   font-family: var(--font-sans);
   display: inline-flex;
   align-items: center;
@@ -243,6 +245,8 @@ h3 {
     .btn-ghost {
       font-family: var(--font-sans);
       display: inline-flex;
+      text-align: center;
+      justify-content: center;
       align-items: center;
       gap: 0.3rem;
       padding: 0.55rem 1.2rem;

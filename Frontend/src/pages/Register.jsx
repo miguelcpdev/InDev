@@ -15,7 +15,8 @@ export default function Register() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,7 +33,7 @@ export default function Register() {
         password: form.password,
         userType: form.userType,
       };
-      
+
       await register(request);
       navigate("/");
     } catch (err) {
@@ -77,9 +78,15 @@ export default function Register() {
       {/* Panel derecho — formulario */}
       <div className="auth-panel">
         <div className="auth-form-wrap">
+          <Link to="/" className="auth-back-home">
+            ← Volver
+          </Link>
+
           <p className="auth-eyebrow">Crear cuenta</p>
           <h1 className="auth-title">Bienvenido</h1>
-          <p className="auth-subtitle">Completa los campos para unirte a InDev.</p>
+          <p className="auth-subtitle">
+            Completa los campos para unirte a InDev.
+          </p>
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <div className="auth-field">
@@ -127,7 +134,8 @@ export default function Register() {
                 name="userType"
                 className="auth-input"
                 value={form.userType}
-                onChange={handleChange}>
+                onChange={handleChange}
+              >
                 <option value="USER">Jugador / seguidor</option>
                 <option value="DEVELOPER">Desarrollador/a indie</option>
                 <option value="ARTIST">Artista / músico / tester</option>
@@ -175,7 +183,7 @@ export default function Register() {
             {error && <p className="auth-error">{error}</p>}
 
             <button type="submit" className="auth-submit" disabled={loading}>
-              {loading ? "Creando cuenta…" : "Crear cuenta →"}
+              {loading ? "Creando cuenta…" : "Crear cuenta"}
             </button>
           </form>
 
