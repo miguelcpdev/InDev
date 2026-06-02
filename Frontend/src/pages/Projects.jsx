@@ -76,8 +76,7 @@ export default function Projects() {
           <p className="eyebrow">Descubrimiento</p>
           <h1 className="page-title">Proyectos indie en desarrollo</h1>
           <p className="page-sub">
-            Filtra por estado o busca por nombre y descripción. Cada proyecto
-            vive aquí mientras se cocina.
+            Cada proyecto vive aquí mientras se cocina...
           </p>
         </div>
       </header>

@@ -109,7 +109,7 @@ export default function Navbar() {
                 className={getLinkClass}
                 onClick={closeMenu}
               >
-                Perfil
+                {user?.name}
               </NavLink>
               <button
                 className="nav-cta nav-cta--drawer"

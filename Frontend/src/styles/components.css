@@ -10,6 +10,18 @@
   margin-bottom: 0.5rem;
 }
 
+ .profile-stats-inner {
+  max-width: 1320px;
+  gap: 1rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  height: 72px;
+  overflow-x: auto;
+  margin: auto;
+  justify-content: center;
+  }
+
 .pixel-tag {
   display: inline-flex;
   align-items: center;
@@ -605,10 +617,7 @@
     display: inline-flex;
   }
 
-  .profile-stats-inner {
-    padding: 0 1.5rem;
-    overflow-x: auto;
-  }
+ 
 
   .profile-stat {
     padding: 0 1.5rem;
@@ -1572,8 +1581,8 @@
   }
 
   .profile-stat-label {
-    font-size: 0.7rem !important;
-    letter-spacing: 0.03em;
+    font-size: 0.6rem !important;
+    letter-spacing: 0.02em;
     white-space: nowrap;
   }
 
@@ -1630,7 +1639,7 @@
   }
   .profile-stats-inner {
     padding: 0 1.25rem;
-    overflow-x: auto;
+    overflow-x: hidden;
   }
   .profile-stat {
     padding: 0 1.25rem;
@@ -1832,7 +1841,7 @@
 /* Banner */
 .profile-banner {
   position: relative;
-  height: clamp(280px, 38vh, 420px);
+  height: clamp(250px, 25vh, 350px);
   overflow: hidden;
 }
 .profile-banner-bg {
@@ -2408,9 +2417,16 @@
   .pub-item {
     grid-template-columns: 1fr;
   }
+  .project-tab{
+    font-size: 0.9rem !important;
+  }
+  .project-tab-content{
+    padding: 0.8rem  2rem !important;
+  }
   /* PROJECT TABS */
   .project-tabs-inner {
-    padding: 0.8rem 0.75rem 0.8rem 0 !important;
+    max-width: 100vw !important;
+    padding: 0rem 0rem 0.1rem 0 !important;
     display: flex;
     gap: 0.5rem;
     overflow-x: auto;
@@ -2512,7 +2528,9 @@
 
   .profile-stats-inner {
     padding: 0 0.9rem;
-    overflow-x: auto;
+    overflow-x: hidden;
+    gap: 0.5rem !important;
+
   }
 
   .profile-reviews-inner {
@@ -2644,6 +2662,9 @@
     flex: 1;
     border-left: none;
     background: var(--bg);
+  }
+  .empty-state{
+    padding: 2rem;
   }
 }
 
@@ -2876,7 +2897,7 @@
 .projects-header-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 3rem 2.5rem 3rem;
+  padding: 2rem 2.5rem 1rem;
 }
 
 .filter-bar {
@@ -2979,6 +3000,7 @@
 
 @media (min-width: 601px) and (max-width: 640px) {
   .project-tabs-inner {
+    max-width: 100vw !important;
     padding: 0.9rem 1rem 0.9rem 0 !important;
     display: flex;
     gap: 0.6rem;
@@ -2987,6 +3009,9 @@
     justify-content: center;
     margin-left: auto !important;
     margin-right: auto !important;
+  }
+  .project-tab{
+    font-size: 0.5rem !important;
   }
   .project-stats-inner {
     padding: 0.9rem 1rem 0.9rem 0 !important;
@@ -3080,7 +3105,8 @@
 
   .profile-stats-inner {
     padding: 0 1rem;
-    overflow-x: auto;
+    overflow-x: hidden;
+    gap: 0.5rem !important;
   }
 
   .profile-reviews-inner {
@@ -3399,13 +3425,15 @@
 }
 
 .project-tab-content {
+  flex-direction: column;
   max-width: 1320px;
-  margin: 0 auto;
-  padding: 3rem 2.5rem;
+  margin: auto auto;
+  padding: 3rem 3rem;
   justify-content: center;
   margin-left: auto;
   margin-right: auto;
   display: flex;
+  align-items: center;
 }
 
 .publication-list--detail {
