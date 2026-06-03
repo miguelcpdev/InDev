@@ -37,7 +37,7 @@ export default function Login() {
       {/* Panel izquierdo — imagen de fondo + branding */}
       <div className="auth-brand">
         <div className="auth-brand-bg">
-          <img src="/homeBackground.webp" alt="" />
+          <img src="/background3.webp" alt="" />
           <div className="auth-brand-overlay" />
         </div>
         <div className="auth-brand-content">
