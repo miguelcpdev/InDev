@@ -230,7 +230,7 @@ export default function Home() {
       {/* 6. FEATURE */}
       <section className="feature-section">
         <div className="feature-img-wrap">
-          <img src="/homeBackground.webp" alt="" />
+          <img src="/background1.webp" alt="" />
           <div className="feature-overlay" />
         </div>
         <div className="feature-caption">
@@ -271,7 +271,7 @@ export default function Home() {
 
       {/* 8. FOOTER HERO */}
       <section className="footer-hero">
-        <img src="/homeBackground.webp" alt="" className="footer-hero-img" />
+        <img src="/background2.webp" alt="" className="footer-hero-img" />
         <div className="footer-hero-overlay" />
         <div className="footer-hero-content">
           <p className="footer-hero-text">Press start.</p>

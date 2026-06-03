@@ -103,7 +103,7 @@ export default function Profile() {
     <main className="profile-page">
       <div className="profile-banner">
         <div className="profile-banner-bg">
-          <img src="/homeBackground.webp" alt="" />
+          <img src="/background5.webp" alt="" />
           <div className="profile-banner-overlay" />
         </div>
         <div className="profile-banner-content">

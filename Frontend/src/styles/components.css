@@ -3467,11 +3467,10 @@ body {
 .quote-section::before,
 .ranking-board::before {
   content: "";
-  position: absolute;
-  top: 1.5rem;
-  left: 2.5rem;
+  display: block;
   width: 325px;
   height: 32px;
+  margin-bottom: 1.25rem;
   background-size:   320px 8px, 260px 8px, 200px 8px;
   background-position: 0 0,    0 12px,   0 24px;
   background-repeat: no-repeat;
@@ -3520,6 +3519,14 @@ body {
     linear-gradient(var(--ember), var(--ember)),
     linear-gradient(var(--ash),   var(--ash));
 }
+/* dual-section dentro de ranking-board no necesita su propio separador */
+.ranking-board .dual-section::before { display: none; }
+
+/* ranking-board: el padding está en el div hijo, aquí lo añadimos para alinear el separador */
+.ranking-board { padding: 0 2.5rem; }
+/* el dual-section dentro ya tiene padding-top: 6rem, lo suprimimos para no duplicar el hueco */
+.ranking-board .dual-section { padding-top: 0; }
+
 @media (max-width: 640px) {
   .pillars-section::before,
   .spotlight-section::before,
