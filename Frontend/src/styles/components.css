@@ -3483,7 +3483,6 @@ body {
 /* base común: geometría compartida */
 .pillars-section::before,
 .spotlight-section::before,
-.dual-section::before,
 .collab-section::before,
 .events-section::before,
 .quote-section::before,
