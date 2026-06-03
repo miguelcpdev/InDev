@@ -10,7 +10,6 @@ const COVERS = [
   "/projectPlaceHolder5.webp",
 ];
 
-
 async function loadRanking() {
   const [ranked, recent] = await Promise.all([
     getMostRatedProjects().catch(() => []),
