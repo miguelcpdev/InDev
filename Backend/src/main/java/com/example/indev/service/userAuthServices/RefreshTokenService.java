@@ -34,15 +34,13 @@ public class RefreshTokenService {
     @Transactional
     public void revokeAllTokens(User user){
         List<RefreshToken> tokens = refreshTokenRepository.findAllByUserAndRevokedFalse(user);
-
         if (tokens == null || tokens.isEmpty()) {
             return;
         }
-        tokens.stream()
-                .filter(Objects::nonNull)
-                .forEach(token -> token.setRevoked(true));
-
-        refreshTokenRepository.saveAll(tokens);
+        tokens.sort((a, b) -> b.getCreatedAt().compareTo(a.getCreatedAt()));
+        List<RefreshToken> toRevoke = tokens.size() > 3 ? tokens.subList(3, tokens.size()) : List.of();
+        toRevoke.forEach(t -> t.setRevoked(true));
+        refreshTokenRepository.saveAll(toRevoke);
     }
      public void revokeToken(String tokenValue) {
         RefreshToken token = refreshTokenRepository.findByToken(tokenValue)
