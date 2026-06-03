@@ -4,7 +4,7 @@
 @import url("https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap");
 
 /* ─────────────────────────────────────────
-   DESIGN TOKENS
+   DESIGN TOKENS — tema oscuro original
 ───────────────────────────────────────── */
 :root {
   --font-pixel: "VT323", "Press Start 2P", "Courier New", monospace;
@@ -35,6 +35,19 @@
   --t:    0.22s var(--ease);
 
   --shadow: 0 8px 32px rgba(0,0,0,.6);
+
+  /* ── Arcoíris analógico ──
+     Referencia: franjas polaroid · glitch CRT
+     rojo óxido → naranja quemado → mostaza → verde → teal → lila */
+  --rainbow: linear-gradient(
+    90deg,
+    #c0392b  0%,
+    #d34a24 18%,
+    #f1bf50 38%,
+    #4a9058 62%,
+    #4c7d8b 82%,
+    #7b5ea7 100%
+  );
 }
 
 /* ─────────────────────────────────────────

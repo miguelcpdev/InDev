@@ -223,7 +223,7 @@
   filter: drop-shadow(0 0 6px rgba(241, 191, 80, 0.35));
 }
 .logo-text {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: 1.4rem;
   font-weight: 700;
   font-style: normal;
@@ -246,7 +246,7 @@
 .nav-link {
   padding: 0.4rem 0.85rem;
   border-radius: var(--r-pill);
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -277,7 +277,7 @@
   padding: 0.45rem 1rem;
   border: 1.5px solid rgba(255, 255, 255, 0.15);
   border-radius: var(--r-pill);
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -307,7 +307,7 @@
   padding: 0.45rem 1rem;
   border: 1.5px solid rgba(255, 255, 255, 0.15);
   border-radius: var(--r-pill);
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -457,14 +457,14 @@
   font-size: 1.05rem;
   line-height: 1.7;
   color: rgba(232, 221, 200, 0.75);
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
 }
 .hero-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   margin-top: 2.5rem;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -496,7 +496,7 @@
 }
 
 .about-text p {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.75;
   color: var(--muted);
@@ -585,7 +585,7 @@
   margin-bottom: 3rem;
 }
 .events-year {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: clamp(3rem, 6vw, 5rem);
   font-style: normal;
   font-weight: 700;
@@ -612,7 +612,7 @@
 }
 
 .event-date {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -629,19 +629,19 @@
   gap: 0.3rem;
 }
 .event-title {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1rem, 2vw, 1.25rem);
   font-weight: 700;
   color: var(--text);
 }
 .event-detail {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   color: var(--muted);
   letter-spacing: 0.02em;
 }
 .event-link {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -695,7 +695,7 @@
   max-width: 12ch;
 }
 .feature-caption p {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.7;
   color: var(--muted);
@@ -719,7 +719,7 @@
   margin-bottom: 3rem;
 }
 .spotlight-counter {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -727,7 +727,7 @@
   text-transform: uppercase;
 }
 .spotlight-label {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: clamp(2rem, 5vw, 4rem);
   font-weight: 700;
   color: var(--dim);
@@ -771,7 +771,7 @@
   gap: 0.25rem;
 }
 .spotlight-genre {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -779,7 +779,7 @@
   color: var(--ember);
 }
 .spotlight-title {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--text);
@@ -788,7 +788,7 @@
   text-overflow: ellipsis;
 }
 .spotlight-score {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--gold);
@@ -814,7 +814,7 @@
   margin: 0;
 }
 .quote-text {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.2rem, 3vw, 1.85rem);
   font-style: normal;
   font-weight: 400;
@@ -827,7 +827,7 @@
   align-items: center;
   gap: 0.6rem;
   flex-wrap: wrap;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   letter-spacing: 0.05em;
 }
@@ -880,7 +880,7 @@
   text-align: center;
 }
 .footer-hero-text {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: clamp(2rem, 6vw, 5rem);
   font-style: normal;
   font-weight: 700;
@@ -990,7 +990,7 @@
   filter: drop-shadow(0 0 6px rgba(241, 191, 80, 0.4));
 }
 .auth-logo-text {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 700;
   font-style: normal;
@@ -1010,7 +1010,7 @@
 }
 .auth-brand-line {
   display: block;
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: clamp(2.8rem, 6vw, 4.5rem);
   font-weight: 700;
   font-style: normal;
@@ -1022,7 +1022,7 @@
 }
 
 .auth-brand-sub {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   line-height: 1.7;
   color: var(--muted);
@@ -1048,7 +1048,7 @@
 }
 
 .auth-eyebrow {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1063,7 +1063,7 @@
   margin-bottom: 0.5rem;
 }
 .auth-subtitle {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   color: var(--muted);
   line-height: 1.6;
@@ -1082,7 +1082,7 @@
   gap: 0.45rem;
 }
 .auth-label {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -1094,7 +1094,7 @@
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   padding: 0.75rem 1rem;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   color: var(--text);
   outline: none;
@@ -1111,7 +1111,7 @@
 }
 
 .auth-error {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.83rem;
   color: var(--ember);
   background: rgba(211, 74, 36, 0.1);
@@ -1125,7 +1125,7 @@
   padding: 0.85rem 1.5rem;
   background: var(--gold);
   border-radius: var(--r-pill);
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1146,7 +1146,7 @@
 
 .auth-switch {
   margin-top: 1.75rem;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.88rem;
   color: var(--muted);
   text-align: center;
@@ -1219,7 +1219,7 @@
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
 }
 .profile-avatar-initial {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: 2.2rem;
   font-style: normal;
   font-weight: 700;
@@ -1234,7 +1234,7 @@
   gap: 0.3rem;
 }
 .profile-eyebrow {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -1242,7 +1242,7 @@
   color: var(--ember);
 }
 .profile-username {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 700;
   font-style: normal;
@@ -1251,7 +1251,7 @@
   line-height: 1;
 }
 .profile-email {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.88rem;
   color: var(--muted);
 }
@@ -1261,7 +1261,7 @@
   padding: 0.55rem 1.1rem;
   border: 1.5px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--r-pill);
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -1298,7 +1298,7 @@
   padding: 0 2.5rem;
 }
 .profile-stat-value {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: 1.5rem;
   font-weight: 700;
   font-style: normal;
@@ -1306,7 +1306,7 @@
   line-height: 1;
 }
 .profile-stat-label {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1373,13 +1373,13 @@
   gap: 0.35rem;
 }
 .prc-game {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--text);
 }
 .prc-text {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.88rem;
   line-height: 1.55;
   color: var(--muted);
@@ -1393,13 +1393,13 @@
   margin-top: 0.2rem;
 }
 .prc-score {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--gold);
 }
 .prc-date {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   color: var(--dim);
   letter-spacing: 0.04em;
@@ -1432,7 +1432,7 @@
   gap: 2rem;
 }
 .profile-cta-text {
-  font-family: "Georgia", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.3rem, 3vw, 2rem);
   font-style: normal;
   font-weight: 700;
@@ -2532,4 +2532,118 @@
 }
 .profile-stat--points {
   padding: 0 1.5rem !important;
+}
+
+/* ══════════════════════════════════════════════
+   ▓▓ ANALOG RETRO — Líneas de color + CRT ▓▓
+   Ref: ondas retro planas · color sólido por línea
+══════════════════════════════════════════════ */
+
+/* 1 · Sin separador bajo la navbar */
+
+/* 2 · Scanlines CRT — sobre el hero solamente (ver .hero-scanlines más abajo) */
+
+/* 3 · Separadores de sección — un color por línea, rotando la paleta
+       ember → gold → teal → gold → ember → ash → teal */
+.pillars-section   { border-top: 4px solid var(--ember); }
+.spotlight-section { border-top: 4px solid var(--gold);  }
+.dual-section      { border-top: 4px solid var(--teal);  }
+.collab-section    { border-top: 4px solid var(--gold);  }
+.events-section    { border-top: 4px solid var(--ember); }
+.quote-section     { border-top: 4px solid var(--ash);   }
+.ranking-board     { border-top: 4px solid var(--teal);  }
+
+/* 4 · Tira de portadas — gold arriba y abajo */
+.covers-strip {
+  border-top:    4px solid var(--gold);
+  border-bottom: 4px solid var(--gold);
+  border-image:  none;
+}
+
+/* 5 · Franja vertical sólida en panel auth — teal */
+.auth-brand::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 100%;
+  background: var(--teal);
+  z-index: 4;
+}
+
+/* 6 · Footer hero — línea ember en el borde superior */
+.footer-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--ember);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 7 · Scanlines del hero — densas, analógicas */
+.hero-scanlines {
+  opacity: 0.7;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0)    0,
+    rgba(0, 0, 0, 0)    1px,
+    rgba(0, 0, 0, 0.18) 1px,
+    rgba(0, 0, 0, 0.18) 2px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* 8 · Glow analógico en el título hero */
+.hero-line:first-child {
+  text-shadow:
+    0 0 40px rgba(211, 74, 36, 0.45),
+    0 0 80px rgba(211, 74, 36, 0.18);
+}
+.hero-line:last-child {
+  text-shadow:
+    0 0 40px rgba(241, 191, 80, 0.55),
+    0 0 90px rgba(241, 191, 80, 0.22);
+}
+
+/* 9 · Regla de cita — ash (terracota oscuro) */
+.quote-rule {
+  width: 64px;
+  height: 4px;
+  background: var(--ash);
+  border-radius: 0;
+}
+
+/* 10 · Logo — glow dorado-ámbar */
+.logo-img,
+.auth-logo-img {
+  filter:
+    drop-shadow(0 0 8px rgba(241, 191, 80, 0.45))
+    drop-shadow(0 0 18px rgba(211, 74, 36, 0.2));
+}
+
+/* 11 · Cards — línea de color arriba al hacer hover */
+.project-card:hover {
+  box-shadow:
+    0 -3px 0 0 var(--ember),
+    0 8px 32px rgba(0, 0, 0, 0.6);
+}
+.pillar-card:hover {
+  box-shadow:
+    0 -3px 0 0 var(--gold),
+    0 0 0 1px rgba(241, 191, 80, 0.2),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* 12 · Collab item — teal en reposo, gold al pasar */
+.collab-item {
+  border-left-color: var(--teal);
+}
+.collab-item:hover {
+  border-left-color: var(--gold);
+  box-shadow: -3px 0 10px rgba(76, 125, 139, 0.2);
 }

@@ -6,7 +6,11 @@
       "Read(//c/c/TFC/**)",
       "Read(//c/c/TFC/Proyecto_FireLink/**)",
       "Bash(cd /c/TFC/Proyecto_FireLink/Frontend && rm src/data/mockProjects.js && echo deleted)",
-      "Bash(npx eslint *)"
+      "Bash(npx eslint *)",
+      "PowerShell(docker compose ps --format \"table {{.Service}}\\\\t{{.Status}}\\\\t{{.Ports}}\")",
+      "PowerShell(npm --prefix Frontend run dev 2>&1 | Tee-Object -FilePath \"$env:TEMP\\\\firelink_vite.log\")",
+      "PowerShell(Get-NetTCPConnection -LocalPort 4200 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalPort,OwningProcess; $p = \\(Get-NetTCPConnection -LocalPort 4200 -State Listen -ErrorAction SilentlyContinue\\).OwningProcess; if \\($p\\) { Get-Process -Id $p | Select-Object Id,ProcessName })",
+      "mcp__Claude_Preview__preview_start"
     ]
   }
 }
