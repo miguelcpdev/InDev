@@ -28,7 +28,11 @@ export default function Projects() {
         const q = query.trim();
         let result;
         if (q) {
-          result = await searchProjects({ page: pageToLoad, limit: PAGE_SIZE, userInput: q });
+          result = await searchProjects({
+            page: pageToLoad,
+            limit: PAGE_SIZE,
+            userInput: q,
+          });
         } else {
           result = await getProjects({
             page: pageToLoad,
@@ -71,9 +75,7 @@ export default function Projects() {
         <div className="projects-header-inner">
           <p className="eyebrow">Descubrimiento</p>
           <h1 className="page-title">Proyectos indie en desarrollo</h1>
-          <p className="page-sub">
-            Filtra por estado o busca por nombre y descripción. Cada proyecto vive aquí mientras se cocina.
-          </p>
+          
         </div>
       </header>
 
@@ -87,7 +89,11 @@ export default function Projects() {
             onChange={(e) => setQuery(e.target.value)}
           />
 
-          <div className="filter-chips" role="tablist" aria-label="Estado del proyecto">
+          <div
+            className="filter-chips"
+            role="tablist"
+            aria-label="Estado del proyecto"
+          >
             {STATUS_FILTERS.map((s) => (
               <button
                 key={s.id}
@@ -96,7 +102,8 @@ export default function Projects() {
                 aria-selected={statusFilter === s.id}
                 className={`filter-chip${statusFilter === s.id ? " filter-chip--active" : ""}`}
                 disabled={Boolean(query.trim())}
-                onClick={() => setStatusFilter(s.id)}>
+                onClick={() => setStatusFilter(s.id)}
+              >
                 {s.label}
               </button>
             ))}
@@ -111,15 +118,20 @@ export default function Projects() {
 
         {error && (
           <div className="empty-state">
-            <p className="empty-state-title">No se pudieron cargar los proyectos.</p>
-            <p className="empty-state-sub">Verifica que el backend esté arriba en :8080.</p>
+            <p className="empty-state-title">
+              No se pudieron cargar los proyectos.
+            </p>
           </div>
         )}
 
         {!error && items.length === 0 && !loading ? (
           <div className="empty-state">
-            <p className="empty-state-title">No hay proyectos con esos filtros.</p>
-            <p className="empty-state-sub">Prueba a ampliar el estado o limpiar la búsqueda.</p>
+            <p className="empty-state-title">
+              No hay proyectos con esos filtros.
+            </p>
+            <p className="empty-state-sub">
+              Prueba a ampliar el estado o limpiar la búsqueda.
+            </p>
           </div>
         ) : (
           <div className="project-grid">
@@ -129,7 +141,11 @@ export default function Projects() {
           </div>
         )}
 
-        {loading && <p className="page-sub" style={{ marginTop: "1rem" }}>Cargando…</p>}
+        {loading && (
+          <p className="page-sub" style={{ marginTop: "1rem" }}>
+            Cargando…
+          </p>
+        )}
 
         {!loading && hasMore && items.length > 0 && (
           <div className="spotlight-footer">

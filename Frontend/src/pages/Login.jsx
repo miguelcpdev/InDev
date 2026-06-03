@@ -6,15 +6,15 @@ export default function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
   const [form, setForm] = useState({
-    email: import.meta.env.VITE_TEST_USER_EMAIL || "",
-    password: import.meta.env.VITE_TEST_USER_PASSWORD || "",
+    email: "",
+    password: "",
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
-  }
+  };
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -25,10 +25,8 @@ export default function Login() {
     } catch (err) {
       const status = err?.response?.status;
       const fallback =
-        status === 401
-          ? "Credenciales inválidas."
-          : "No se pudo conectar. Verifica que el backend esté arriba en :8080.";
-      setError(err?.response?.data?.message || fallback);
+        status === 401 ? "Credenciales inválidas." : "No se pudo conectar.";
+      setError(fallback);
     } finally {
       setLoading(false);
     }
@@ -62,9 +60,15 @@ export default function Login() {
       {/* Panel derecho — formulario */}
       <div className="auth-panel">
         <div className="auth-form-wrap">
+          <Link to="/" className="auth-back-home">
+            ← Volver
+          </Link>
+
           <p className="auth-eyebrow">Iniciar sesión</p>
           <h1 className="auth-title">Bienvenido de vuelta</h1>
-          <p className="auth-subtitle">Inicia sesión para continuar con tu viaje.</p>
+          <p className="auth-subtitle">
+            Inicia sesión para continuar con tu viaje.
+          </p>
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <div className="auth-field">
@@ -104,7 +108,7 @@ export default function Login() {
             {error && <p className="auth-error">{error}</p>}
 
             <button type="submit" className="auth-submit" disabled={loading}>
-              {loading ? "Iniciando sesión…" : "Iniciar sesión →"}
+              {loading ? "Iniciando sesión…" : "Iniciar sesión"}
             </button>
           </form>
 

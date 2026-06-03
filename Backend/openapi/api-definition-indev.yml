@@ -105,7 +105,7 @@ paths:
       parameters:
         - name: refreshToken
           in: cookie
-          required: true
+          required: false
           schema:
             type: string
       responses:
@@ -317,6 +317,34 @@ paths:
         '404':
           description: Error handling request
 
+  /requests/{userId}:
+    get:
+      tags: [ Requests ]
+      summary: Get all requests by userId
+      description: Return a list of requests by userId. Authentication required.
+      operationId: getRequestsByUser
+      security:
+        - bearerAuth: [ ]
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          description: User id
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Requests found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinResponseList'
+        '401':
+          description: Unauthorized
+
+        '404':
+          description: Requests not found
 
   /requests/{userId}/{projectId}:
     get:
@@ -327,14 +355,14 @@ paths:
       security:
         - bearerAuth: [ ]
       parameters:
-        - name: projectId
+        - name: userId
           in: path
           required: true
           description: Project id
           schema:
             type: integer
             format: int64
-        - name: userId
+        - name: projectId
           in: path
           required: true
           description: User id
@@ -576,6 +604,34 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProjectResponseList'
+        '401':
+          description: Unauthorized
+
+        '404':
+          description: Projects not found
+
+
+  /project/{projectId}:
+    get:
+      tags: [ Projects ]
+      summary: Get projects by projectId
+      description: Returns a list of projects by projectId. Authentication required.
+      operationId: getProjectByProjectId
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          description: User id
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Projects found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectResponse'
         '401':
           description: Unauthorized
 

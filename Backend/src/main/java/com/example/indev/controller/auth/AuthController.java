@@ -31,7 +31,8 @@ public class AuthController implements AuthApi {
         ResponseCookie refreshCookie = ResponseCookie.from("refreshToken",
                         loginODTO.getRefreshToken().getToken())
                 .httpOnly(true)
-                .secure(false)
+                .secure(true)
+                .sameSite("None")
                 .maxAge(7 * 24 * 60 * 60L)
                 .path("/")
                 .build();
@@ -43,7 +44,8 @@ public class AuthController implements AuthApi {
         authService.logout(refreshToken);
         ResponseCookie clearCookie = ResponseCookie.from("refreshToken", null)
                 .httpOnly(true)
-                .secure(false)
+                .secure(true)
+                .sameSite("None")
                 .path("/")
                 .maxAge(0)
                 .sameSite("Lax")
@@ -58,7 +60,8 @@ public class AuthController implements AuthApi {
         ResponseCookie refreshCookie = ResponseCookie.from("refreshToken",
                         loginODTO.getRefreshToken().getToken())
                 .httpOnly(true)
-                .secure(false)
+                .secure(true)
+                .sameSite("None")
                 .maxAge(7 * 24 * 60 * 60L)
                 .path("/")
                 .build();
@@ -78,7 +81,8 @@ public class AuthController implements AuthApi {
         ResponseCookie refreshCookie = ResponseCookie.from("refreshToken",
                         loginODTO.getRefreshToken().getToken())
                 .httpOnly(true)
-                .secure(false)
+                .secure(true)
+                .sameSite("None")
                 .maxAge(7 * 24 * 60 * 60L)
                 .path("/")
                 .build();

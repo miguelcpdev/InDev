@@ -2,6 +2,7 @@ import axiosConfig from "./axiosConfig";
 
 // LoginResponse: { id, name, email, avatarUrl, accessToken, isAdmin }
 function toAuthResult(data, fallbackName) {
+  
   return {
     user: {
       id: data.id,
@@ -33,10 +34,17 @@ export const register = async (payload, file) => {
   if (payload.userType) body.userType = payload.userType;
 
   const formData = new FormData();
-  formData.append("data", new Blob([JSON.stringify(body)], { type: "application/json" }));
+  formData.append(
+    "data",
+    new Blob([JSON.stringify(body)], { type: "application/json" }),
+  );
   if (file) formData.append("file", file);
 
-  const { data } = await axiosConfig.post("/auth/signup", formData);
+  const { data } = await axiosConfig.post("/auth/signup", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
   return toAuthResult(data, body.name);
 };
 

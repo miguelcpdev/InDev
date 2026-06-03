@@ -6,29 +6,42 @@ import { useFetch } from "../hooks/useFetch";
 import { getProjects, getMostRatedProjects } from "../api/projectsService";
 import { getPosts } from "../api/publicationsService";
 import { SEARCHING_POST_TYPES } from "../data/constants";
+import { getLastGames } from "../api/gamesService";
+import { useAuth } from "../hooks/useAuth";
 
-const PLACEHOLDER_COVER = "/homeBackground.webp";
+const COVERS = [
+  "/projectPlaceHolder1.webp",
+  "/projectPlaceHolder2.webp",
+  "/projectPlaceHolder3.webp",
+  "/projectPlaceHolder4.webp",
+  "/projectPlaceHolder5.webp",
+];
+
+const PLACEHOLDER_COVER = COVERS[Math.floor(Math.random() * COVERS.length)];
 
 async function loadHome() {
-  const [projects, ranked, posts] = await Promise.all([
+  const [projects, games, ranked, posts] = await Promise.all([
     getProjects({ page: 0, limit: 12 }).catch(() => []),
+    getLastGames().catch(() => []),
     getMostRatedProjects().catch(() => []),
     getPosts({ page: 0, limit: 20 }).catch(() => []),
   ]);
-  return { projects, ranked, posts };
+  return { projects, games, ranked, posts };
 }
 
 export default function Home() {
   const { data, loading } = useFetch(loadHome, []);
-
+  const { isAuthenticated } = useAuth();
   const projects = data?.projects ?? [];
+  const games = data?.games ?? [];
   const ranked = data?.ranked ?? [];
   const posts = data?.posts ?? [];
-
   const spotlight = projects.slice(0, 6);
   const trending = ranked.slice(0, 5);
   const recentDevlogs = posts.slice(0, 5);
-  const openCollabs = posts.filter((p) => SEARCHING_POST_TYPES.includes(p.postType)).slice(0, 3);
+  const openCollabs = posts
+    .filter((p) => SEARCHING_POST_TYPES.includes(p.postType))
+    .slice(0, 3);
 
   return (
     <main className="home">
@@ -40,22 +53,27 @@ export default function Home() {
           <div className="hero-scanlines" aria-hidden="true" />
         </div>
         <div className="hero-content">
-          <p className="hero-eyebrow">Plataforma social · Indie en desarrollo</p>
+          <p className="hero-eyebrow">
+            Plataforma social · Indie en desarrollo
+          </p>
           <h1 className="hero-h1">
             <span className="hero-line">In</span>
             <span className="hero-line">Dev</span>
           </h1>
           <p className="hero-sub">
-            Descubre, sigue y participa en videojuegos indie mientras se crean. Devlogs, hitos y llamadas de
-            colaboración —todo girando alrededor del proyecto, no del feed.
+            Descubre, sigue y participa en videojuegos indie mientras se crean.
+            Devlogs, hitos y llamadas de colaboración —todo girando alrededor
+            del proyecto, no del feed.
           </p>
           <div className="hero-actions">
             <Link to="/projects" className="hero-cta hero-cta--primary">
               Explorar proyectos →
             </Link>
-            <Link to="/register" className="hero-cta">
-              Crear cuenta ↗
-            </Link>
+            {!isAuthenticated && (
+              <Link to="/register" className="hero-cta">
+                Crear cuenta ↗
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -71,45 +89,54 @@ export default function Home() {
             <span className="pillar-index">01</span>
             <h3 className="pillar-title">Descubrimiento continuo</h3>
             <p className="pillar-text">
-              Sigue proyectos desde su prototipo. Estado de desarrollo y un ranking por puntos te ayudan a
-              encontrar lo nuevo sin ahogarte en feeds genéricos.
+              Sigue proyectos desde su prototipo. Estado de desarrollo y un
+              ranking por puntos te ayudan a encontrar lo nuevo sin ahogarte en
+              feeds genéricos.
             </p>
           </article>
           <article className="pillar-card">
             <span className="pillar-index">02</span>
             <h3 className="pillar-title">Publicaciones tipadas</h3>
             <p className="pillar-text">
-              Novedades, lanzamientos o llamadas de ayuda. Cada publicación está clasificada y vinculada al
-              proyecto al que pertenece.
+              Novedades, lanzamientos o llamadas de ayuda. Cada publicación está
+              clasificada y vinculada al proyecto al que pertenece.
             </p>
           </article>
           <article className="pillar-card">
             <span className="pillar-index">03</span>
             <h3 className="pillar-title">Interacción contextual</h3>
             <p className="pillar-text">
-              Feedback estructurado en torno a hitos reales del desarrollo. Nada de métricas vanidosas: prioridad
-              a la conversación útil.
+              Feedback estructurado en torno a hitos reales del desarrollo. Nada
+              de métricas vanidosas: prioridad a la conversación útil.
             </p>
           </article>
           <article className="pillar-card">
             <span className="pillar-index">04</span>
             <h3 className="pillar-title">Postulación a equipos</h3>
             <p className="pillar-text">
-              Programadores, artistas, músicos o testers responden a solicitudes abiertas y se integran a
-              proyectos vivos.
+              Programadores, artistas, músicos o testers responden a solicitudes
+              abiertas y se integran a proyectos vivos.
             </p>
           </article>
         </div>
       </section>
 
       {/* 3. TIRA HORIZONTAL DE PORTADAS */}
-      {projects.length > 0 && (
+      {games.length > 0 && (
         <div className="covers-strip" aria-label="Proyectos activos">
           <div className="covers-track">
-            {[...projects, ...projects].map((p, i) => (
-              <Link to={`/projects/${p.id}`} state={{ project: p }} key={`${p.id}-${i}`} className="cover-item">
-                <img src={p.projectImageUrl || PLACEHOLDER_COVER} alt={p.projectName} />
-              </Link>
+            {[...games, ...games].map((g, i) => (
+              <div className="cover-wrapper" key={i}>
+                <img
+                  src={
+                    g.background_image ||
+                    COVERS[Math.floor(Math.random() * COVERS.length)]
+                  }
+                  alt={g.name}
+                  className="cover-item"
+                />
+                <div className="cover-overlay">{g.name}</div>
+              </div>
             ))}
           </div>
         </div>
@@ -118,14 +145,18 @@ export default function Home() {
       {/* 4. PROYECTOS EN FOCO */}
       <section className="spotlight-section">
         <div className="spotlight-header">
-          <p className="spotlight-counter">{projects.length} proyectos abiertos</p>
+          <p className="spotlight-counter">
+            {projects.length} proyectos abiertos
+          </p>
           <p className="spotlight-label">Proyectos en foco</p>
         </div>
         {loading ? (
           <p className="page-sub">Cargando proyectos…</p>
         ) : spotlight.length === 0 ? (
           <div className="empty-state">
-            <p className="empty-state-title">Todavía no hay proyectos publicados.</p>
+            <p className="empty-state-title">
+              Todavía no hay proyectos publicados.
+            </p>
           </div>
         ) : (
           <div className="project-grid">
@@ -151,12 +182,21 @@ export default function Home() {
           <ol className="ranking-list" reversed={false}>
             {trending.map((p, i) => (
               <li key={p.id} className="ranking-row">
-                <span className="ranking-pos">#{String(i + 1).padStart(2, "0")}</span>
+                <span className="ranking-pos">
+                  #{String(i + 1).padStart(2, "0")}
+                </span>
                 <div className="ranking-cover">
-                  <img src={p.projectImageUrl || PLACEHOLDER_COVER} alt={p.projectName} />
+                  <img
+                    src={p.projectImageUrl || PLACEHOLDER_COVER}
+                    alt={p.projectName}
+                  />
                 </div>
                 <div className="ranking-info">
-                  <Link to={`/projects/${p.id}`} state={{ project: p }} className="ranking-title">
+                  <Link
+                    to={`/projects/${p.id}`}
+                    state={{ project: p }}
+                    className="ranking-title"
+                  >
                     {p.projectName}
                   </Link>
                   <span className="ranking-studio">{p.owner}</span>
@@ -179,7 +219,9 @@ export default function Home() {
             {recentDevlogs.length === 0 ? (
               <p className="page-sub">Aún no hay publicaciones.</p>
             ) : (
-              recentDevlogs.map((pub) => <PublicationItem key={pub.id} publication={pub} />)
+              recentDevlogs.map((pub) => (
+                <PublicationItem key={pub.id} publication={pub} />
+              ))
             )}
           </div>
         </div>
@@ -197,8 +239,8 @@ export default function Home() {
             proyectos vivos
           </h2>
           <p>
-            ¿Animas, compones, modelas o testeas? Los equipos publican sus necesidades concretas y tú decides en
-            qué historia quieres entrar.
+            ¿Animas, compones, modelas o testeas? Los equipos publican sus
+            necesidades concretas y tú decides en qué historia quieres entrar.
           </p>
           <Link to="/projects" className="hero-cta">
             Ver llamadas abiertas →
@@ -215,7 +257,9 @@ export default function Home() {
           </Link>
         </div>
         {openCollabs.length === 0 ? (
-          <p className="page-sub">No hay llamadas de colaboración activas ahora mismo.</p>
+          <p className="page-sub">
+            No hay llamadas de colaboración activas ahora mismo.
+          </p>
         ) : (
           <div className="collab-grid">
             {openCollabs.map((req) => (
@@ -231,10 +275,18 @@ export default function Home() {
         <div className="footer-hero-overlay" />
         <div className="footer-hero-content">
           <p className="footer-hero-text">Press start.</p>
-          <p className="footer-hero-sub">Únete a InDev y enciende la hoguera del indie.</p>
-          <Link to="/register" className="btn-ghost">
-            Crear cuenta ↗
-          </Link>
+          <p className="footer-hero-sub">
+            Únete a InDev y enciende la hoguera del indie.
+          </p>
+          {isAuthenticated ? (
+            <Link to="/profile" className="btn-ghost">
+              Ver perfil ↗
+            </Link>
+          ) : (
+            <Link to="/register" className="btn-ghost">
+              Crear cuenta ↗
+            </Link>
+          )}
         </div>
       </section>
     </main>

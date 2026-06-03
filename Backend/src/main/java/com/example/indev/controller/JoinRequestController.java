@@ -15,7 +15,7 @@ public class JoinRequestController implements RequestsApi{
     @Autowired
     JoinRequestService joinRequestService;
     @Override
-    public ResponseEntity<JoinResponse> createJoinRequest(Long projectId, Long userId) {
+    public ResponseEntity<JoinResponse> createJoinRequest(Long userId, Long projectId) {
         JoinResponse response = joinRequestService.requestToJoin(projectId,userId);
         return ResponseEntity.ok(response);
     }
@@ -23,6 +23,12 @@ public class JoinRequestController implements RequestsApi{
     @Override
     public ResponseEntity<List<JoinResponse>> getRequests(Long projectId, Long userId) {
         List<JoinResponse> response = joinRequestService.getRequests(projectId,userId);
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<List<JoinResponse>> getRequestsByUser(Long userId) {
+        List<JoinResponse> response = joinRequestService.getRequestsByUserId(userId);
         return ResponseEntity.ok(response);
     }
 

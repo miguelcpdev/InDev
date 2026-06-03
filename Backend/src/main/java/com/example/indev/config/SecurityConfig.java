@@ -40,7 +40,7 @@ public class SecurityConfig {
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(List.of("http://localhost:4200"));  // Frontend
+        config.setAllowedOriginPatterns(List.of("http://localhost:4200", "https://indev-platform.vercel.app", "https://indev-platform-production.vercel.app"));  // Frontend
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
@@ -76,13 +76,10 @@ public class SecurityConfig {
                     .requestMatchers(HttpMethod.GET, "/post/**").permitAll()
                     .requestMatchers("/games").permitAll()
                     .requestMatchers("/ranking").permitAll()
-                    .requestMatchers("/auth/login").permitAll()
-                    .requestMatchers("/auth/logout").permitAll()
-                    .requestMatchers("/auth/signup").permitAll()
-                    .requestMatchers("/auth/refresh").permitAll()
                     .requestMatchers("/auth/revoke").hasAuthority("ADMIN")
+                    .requestMatchers("/auth/**").permitAll()
                     .requestMatchers(HttpMethod.POST, "/post/**").authenticated()
-                    .requestMatchers("/users/{email}").authenticated()
+                    .requestMatchers("/users/{userId}").authenticated()
                     .anyRequest().authenticated()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

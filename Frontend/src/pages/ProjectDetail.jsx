@@ -6,13 +6,29 @@ import StatusChip from "../components/StatusChip";
 import { useAuth } from "../hooks/useAuth";
 import { getProjects } from "../api/projectsService";
 import { getPostsByProjectId } from "../api/publicationsService";
-import { addFavorite, getFavorites, removeFavorite } from "../api/favoritesService";
+import {
+  addFavorite,
+  getFavorites,
+  removeFavorite,
+} from "../api/favoritesService";
 import { addPoints } from "../api/pointsService";
-import { createJoinRequest, getRequests, handleRequest } from "../api/collabService";
+import {
+  createJoinRequest,
+  getRequests,
+  handleRequest,
+} from "../api/collabService";
 import { SEARCHING_POST_TYPES } from "../data/constants";
 import { formatDate } from "../utils/formatDate";
 
-const PLACEHOLDER_COVER = "/homeBackground.webp";
+const COVERS = [
+  "/projectPlaceHolder1.webp",
+  "/projectPlaceHolder2.webp",
+  "/projectPlaceHolder3.webp",
+  "/projectPlaceHolder4.webp",
+  "/projectPlaceHolder5.webp",
+];
+
+const PLACEHOLDER_COVER = COVERS[Math.floor(Math.random() * COVERS.length)];
 
 const TABS = [
   { id: "devlogs", label: "Publicaciones" },
@@ -78,7 +94,8 @@ export default function ProjectDetail() {
     let alive = true;
     getFavorites(user.id)
       .then((favs) => {
-        if (alive) setFollowing(favs.some((f) => String(f.id) === String(project.id)));
+        if (alive)
+          setFollowing(favs.some((f) => String(f.id) === String(project.id)));
       })
       .catch(() => {});
     return () => {
@@ -141,7 +158,11 @@ export default function ProjectDetail() {
       await createJoinRequest(user.id, project.id);
       setNotice("Solicitud enviada al equipo.");
     } catch (err) {
-      setNotice(err?.response?.status === 400 ? "Ya enviaste una solicitud o ya eres miembro." : "No se pudo enviar la solicitud.");
+      setNotice(
+        err?.response?.status === 400
+          ? "Ya enviaste una solicitud o ya eres miembro."
+          : "No se pudo enviar la solicitud.",
+      );
     }
   };
 
@@ -180,7 +201,9 @@ export default function ProjectDetail() {
   const cover = project.projectImageUrl || PLACEHOLDER_COVER;
   const members = project.members ?? [];
   const externalUrls = project.externalUrl ?? [];
-  const collabPosts = posts.filter((p) => SEARCHING_POST_TYPES.includes(p.postType));
+  const collabPosts = posts.filter((p) =>
+    SEARCHING_POST_TYPES.includes(p.postType),
+  );
 
   return (
     <main className="project-detail">
@@ -199,16 +222,23 @@ export default function ProjectDetail() {
               <span className="pixel-tag">{project.owner}</span>
             </div>
             <h1 className="project-banner-title">{project.projectName}</h1>
-            <p className="project-banner-tagline">{project.projectDescription}</p>
+            <p className="project-banner-tagline">
+              {project.projectDescription}
+            </p>
           </div>
           <div className="project-banner-actions">
             <button
               type="button"
               className={`btn-pixel${following ? " btn-pixel--active" : ""}`}
-              onClick={toggleFavorite}>
+              onClick={toggleFavorite}
+            >
               {following ? "Siguiendo ✓" : "Seguir +"}
             </button>
-            <button type="button" className="btn-pixel btn-pixel--vote" onClick={vote}>
+            <button
+              type="button"
+              className="btn-pixel btn-pixel--vote"
+              onClick={vote}
+            >
               ★ Votar
             </button>
             {isAuthenticated && !isOwner && (
@@ -220,7 +250,11 @@ export default function ProjectDetail() {
         </div>
       </header>
 
-      {notice && <p className="auth-error" style={{ textAlign: "center" }}>{notice}</p>}
+      {notice && (
+        <p className="auth-error" style={{ textAlign: "center" }}>
+          {notice}
+        </p>
+      )}
 
       <div className="project-stats-bar">
         <div className="project-stats-inner">
@@ -253,7 +287,8 @@ export default function ProjectDetail() {
               key={t.id}
               type="button"
               className={`project-tab${tab === t.id ? " project-tab--active" : ""}`}
-              onClick={() => setTab(t.id)}>
+              onClick={() => setTab(t.id)}
+            >
               {t.label}
             </button>
           ))}
@@ -266,10 +301,18 @@ export default function ProjectDetail() {
             {posts.length === 0 ? (
               <div className="empty-state">
                 <p className="empty-state-title">Aún no hay publicaciones.</p>
-                <p className="empty-state-sub">El equipo todavía está preparando su primer devlog.</p>
+                <p className="empty-state-sub">
+                  El equipo todavía está preparando su primer devlog.
+                </p>
               </div>
             ) : (
-              posts.map((p) => <PublicationItem key={p.id} publication={p} showProject={false} />)
+              posts.map((p) => (
+                <PublicationItem
+                  key={p.id}
+                  publication={p}
+                  showProject={false}
+                />
+              ))
             )}
           </div>
         )}
@@ -296,13 +339,15 @@ export default function ProjectDetail() {
                         <button
                           type="button"
                           className="collab-apply"
-                          onClick={() => resolveRequest(r.id, "ACCEPT")}>
+                          onClick={() => resolveRequest(r.id, "ACCEPT")}
+                        >
                           Aceptar
                         </button>
                         <button
                           type="button"
                           className="btn-ghost"
-                          onClick={() => resolveRequest(r.id, "REJECT")}>
+                          onClick={() => resolveRequest(r.id, "REJECT")}
+                        >
                           Rechazar
                         </button>
                       </div>
@@ -316,10 +361,18 @@ export default function ProjectDetail() {
               {collabPosts.length === 0 ? (
                 <div className="empty-state">
                   <p className="empty-state-title">No hay llamadas abiertas.</p>
-                  <p className="empty-state-sub">Sigue el proyecto para enterarte cuando publiquen una.</p>
+                  <p className="empty-state-sub">
+                    Sigue el proyecto para enterarte cuando publiquen una.
+                  </p>
                 </div>
               ) : (
-                collabPosts.map((c) => <CollabRequestItem key={c.id} request={c} showProject={false} />)
+                collabPosts.map((c) => (
+                  <CollabRequestItem
+                    key={c.id}
+                    request={c}
+                    showProject={false}
+                  />
+                ))
               )}
             </div>
           </>
@@ -328,7 +381,9 @@ export default function ProjectDetail() {
         {tab === "team" && (
           <div className="team-grid">
             {members.length === 0 ? (
-              <p className="page-sub">Este proyecto todavía no tiene miembros listados.</p>
+              <p className="page-sub">
+                Este proyecto todavía no tiene miembros listados.
+              </p>
             ) : (
               members.map((name, i) => (
                 <article key={i} className="team-card">
@@ -348,10 +403,11 @@ export default function ProjectDetail() {
         {tab === "about" && (
           <article className="about-block">
             <p>
-              <strong className="about-strong">{project.projectName}</strong> es un proyecto independiente
-              actualmente en fase{" "}
-              <span className="about-strong">{project.projectStatus}</span>. El equipo publica
-              novedades y solicitudes de colaboración para construir comunidad alrededor del proceso creativo.
+              <strong className="about-strong">{project.projectName}</strong> es
+              un proyecto independiente actualmente en fase{" "}
+              <span className="about-strong">{project.projectStatus}</span>. El
+              equipo publica novedades y solicitudes de colaboración para
+              construir comunidad alrededor del proceso creativo.
             </p>
             <dl className="about-facts">
               <div className="about-fact">
@@ -373,7 +429,14 @@ export default function ProjectDetail() {
                   <dt>Enlaces</dt>
                   <dd>
                     {externalUrls.map((url, i) => (
-                      <a key={i} href={url} target="_blank" rel="noreferrer" className="text-link" style={{ display: "block" }}>
+                      <a
+                        key={i}
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-link"
+                        style={{ display: "block" }}
+                      >
                         {url}
                       </a>
                     ))}

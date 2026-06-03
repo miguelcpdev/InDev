@@ -13,4 +13,5 @@ public interface JoinRequestRepository extends JpaRepository<ProjectJoinRequest,
     boolean existsByRequesterAndProjectAndStatus(User user, Project project, RequestStatus status);
     List<ProjectJoinRequest> findByProjectAndStatus(Project project, RequestStatus status);
     Optional<ProjectJoinRequest> findByIdAndStatus(Long id, RequestStatus status);
+    List<ProjectJoinRequest> findAllByRequester(User user);
 }
