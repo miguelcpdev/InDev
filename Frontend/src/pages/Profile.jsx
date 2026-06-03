@@ -31,6 +31,11 @@ export default function Profile() {
   const [avatarFile, setAvatarFile] = useState(null);
 
   useEffect(() => {
+    if (notice) {
+      setTimeout(() => {
+        setNotice("");
+      }, 5000);
+    }
     if (!isAuthenticated) {
       navigate("/login");
       return;
@@ -49,7 +54,7 @@ export default function Profile() {
     getFavorites(user.id)
       .then((favs) => setFavorites(Array.isArray(favs) ? favs : []))
       .catch(() => setFavorites([]));
-  }, [isAuthenticated, navigate, user?.id]);
+  }, [isAuthenticated, navigate, user?.id, notice]);
 
   const displayUser = profile?.user ?? user;
   const ownedProjects = profile?.projects ?? [];
@@ -95,8 +100,9 @@ export default function Profile() {
     try {
       await uploadAvatar(user.id, file);
       const refreshed = await getProfile(user.id);
-      setProfile(refreshed);
+      setProfile(() => refreshed);
       setNotice("Avatar actualizado.");
+      window.location.reload();
     } catch {
       setNotice("No se pudo subir el avatar.");
     }
@@ -314,7 +320,14 @@ export default function Profile() {
               {avatarFile ? (
                 <p>{avatarFile.name}</p>
               ) : (
-                <p className="modal-text">Arrastra una imagen o haz click</p>
+                <p className="modal-text">
+                  Arrastra una imagen o haz{" "}
+                  <span
+                    style={{ textDecoration: "underline", cursor: "pointer" }}
+                  >
+                    click
+                  </span>
+                </p>
               )}
 
               <input
@@ -323,11 +336,14 @@ export default function Profile() {
                 onChange={(e) => setAvatarFile(e.target.files?.[0])}
               />
             </div>
-
+            {notice && <p className="auth-error">{notice}</p>}
             {/* BOTONES */}
             <div className="modal-actions">
               <button
-                onClick={() => setAvatarModal(false)}
+                onClick={() => {
+                  setAvatarFile(null);
+                  setAvatarModal(false);
+                }}
                 className="modal-btn-cancel"
               >
                 Cancelar

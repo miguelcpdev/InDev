@@ -955,7 +955,7 @@ paths:
 
         '404':
           description: Post not found
-  /post/{projectId}:
+  /post-project/{projectId}:
     get:
       tags: [ Posts ]
       summary: Get posts by projectId

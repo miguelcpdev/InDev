@@ -56,7 +56,13 @@ export default function Ranking() {
                 </div>
                 <ol className="ranking-list">
                   {ranked.map((p, i) => (
-                    <li key={p.id} className="ranking-row ranking-row--full">
+                    <Link
+                      key={p.id}
+                      ink
+                      to={`/projects/${p.id}`}
+                      state={{ project: p }}
+                      className="ranking-row ranking-row--full"
+                    >
                       <span className="ranking-pos">
                         #{String(i + 1).padStart(2, "0")}
                       </span>
@@ -83,7 +89,7 @@ export default function Ranking() {
                         </div>
                       </div>
                       <span className="ranking-votes">★ {p.points ?? 0}</span>
-                    </li>
+                    </Link>
                   ))}
                 </ol>
               </div>
@@ -97,7 +103,13 @@ export default function Ranking() {
                   </div>
                   <ol className="ranking-list">
                     {recent.map((p, i) => (
-                      <li key={p.id} className="ranking-row ranking-row--full">
+                      <Link
+                        key={p.id}
+                        ink
+                        to={`/projects/${p.id}`}
+                        state={{ project: p }}
+                        className="ranking-row ranking-row--full"
+                      >
                         <span className="ranking-pos">
                           #{String(i + 1).padStart(2, "0")}
                         </span>
@@ -123,7 +135,7 @@ export default function Ranking() {
                         <span className="ranking-votes ranking-votes--dim">
                           {p.points ?? 0} ★
                         </span>
-                      </li>
+                      </Link>
                     ))}
                   </ol>
                 </div>
