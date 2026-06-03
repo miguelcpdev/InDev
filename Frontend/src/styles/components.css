@@ -2296,7 +2296,7 @@ body {
   font-weight: 500;
   color: var(--text);
   transition: color var(--t);
-  text-wrap-mode: nowrap;
+  text-wrap-mode: wrap;
 }
 
 .ranking-title:hover {
