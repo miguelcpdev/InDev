@@ -3447,15 +3447,88 @@ body {
 
 /* 2 · Scanlines CRT — sobre el hero solamente (ver .hero-scanlines más abajo) */
 
-/* 3 · Separadores de sección — un color por línea, rotando la paleta
-       ember → gold → teal → gold → ember → ash → teal */
-.pillars-section   { border-top: 4px solid var(--ember); }
-.spotlight-section { border-top: 4px solid var(--gold);  }
-.dual-section      { border-top: 4px solid var(--teal);  }
-.collab-section    { border-top: 4px solid var(--gold);  }
-.events-section    { border-top: 4px solid var(--ember); }
-.quote-section     { border-top: 4px solid var(--ash);   }
-.ranking-board     { border-top: 4px solid var(--teal);  }
+/* 3 · Separadores — 3 franjas gruesas, combinación de colores distinta por sección */
+.pillars-section,
+.spotlight-section,
+.dual-section,
+.collab-section,
+.events-section,
+.quote-section,
+.ranking-board {
+  position: relative;
+  border-top: none;
+}
+/* base común: geometría compartida */
+.pillars-section::before,
+.spotlight-section::before,
+.dual-section::before,
+.collab-section::before,
+.events-section::before,
+.quote-section::before,
+.ranking-board::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  left: 2.5rem;
+  width: 325px;
+  height: 32px;
+  background-size:   320px 8px, 260px 8px, 200px 8px;
+  background-position: 0 0,    0 12px,   0 24px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+/* 3 colores distintos, rotando combinación por sección */
+.pillars-section::before {
+  background-image:
+    linear-gradient(var(--teal),  var(--teal)),
+    linear-gradient(var(--ember), var(--ember)),
+    linear-gradient(var(--gold),  var(--gold));
+}
+.spotlight-section::before {
+  background-image:
+    linear-gradient(var(--ember), var(--ember)),
+    linear-gradient(var(--gold),  var(--gold)),
+    linear-gradient(var(--teal),  var(--teal));
+}
+.dual-section::before {
+  background-image:
+    linear-gradient(var(--gold),  var(--gold)),
+    linear-gradient(var(--teal),  var(--teal)),
+    linear-gradient(var(--ash),   var(--ash));
+}
+.collab-section::before {
+  background-image:
+    linear-gradient(var(--ash),   var(--ash)),
+    linear-gradient(var(--ember), var(--ember)),
+    linear-gradient(var(--teal),  var(--teal));
+}
+.events-section::before {
+  background-image:
+    linear-gradient(var(--teal),  var(--teal)),
+    linear-gradient(var(--ash),   var(--ash)),
+    linear-gradient(var(--gold),  var(--gold));
+}
+.quote-section::before {
+  background-image:
+    linear-gradient(var(--ember), var(--ember)),
+    linear-gradient(var(--teal),  var(--teal)),
+    linear-gradient(var(--ash),   var(--ash));
+}
+.ranking-board::before {
+  background-image:
+    linear-gradient(var(--gold),  var(--gold)),
+    linear-gradient(var(--ember), var(--ember)),
+    linear-gradient(var(--ash),   var(--ash));
+}
+@media (max-width: 640px) {
+  .pillars-section::before,
+  .spotlight-section::before,
+  .dual-section::before,
+  .collab-section::before,
+  .events-section::before,
+  .quote-section::before,
+  .ranking-board::before { left: 1.25rem; }
+}
 
 /* 4 · Tira de portadas — gold arriba y abajo */
 .covers-strip {
@@ -3476,18 +3549,7 @@ body {
   z-index: 4;
 }
 
-/* 6 · Footer hero — línea ember en el borde superior */
-.footer-hero::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: var(--ember);
-  z-index: 3;
-  pointer-events: none;
-}
+/* 6 · Footer hero — sin separador */
 
 /* 7 · Scanlines del hero — densas, analógicas */
 .hero-scanlines {
