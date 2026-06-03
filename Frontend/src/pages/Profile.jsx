@@ -20,9 +20,15 @@ export default function Profile() {
   const [profile, setProfile] = useState(null);
   const [favorites, setFavorites] = useState([]);
   const [activeTab, setActiveTab] = useState("owned");
-  const [form, setForm] = useState({ bio: "", profileTags: [], externalUrl: "" });
+  const [form, setForm] = useState({
+    bio: "",
+    profileTags: [],
+    externalUrl: "",
+  });
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
+  const [avatarModal, setAvatarModal] = useState(false);
+  const [avatarFile, setAvatarFile] = useState(null);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -83,8 +89,7 @@ export default function Profile() {
     }
   };
 
-  const handleAvatar = async (e) => {
-    const file = e.target.files?.[0];
+  const handleAvatar = async (file) => {
     if (!file) return;
     setNotice("");
     try {
@@ -107,7 +112,7 @@ export default function Profile() {
           <div className="profile-banner-overlay" />
         </div>
         <div className="profile-banner-content">
-          <div className="profile-avatar">
+          <div className="profile-avatar" onClick={() => setAvatarModal(true)}>
             {avatarUrl ? (
               <img
                 src={avatarUrl}
@@ -223,15 +228,6 @@ export default function Profile() {
             {notice && <p className="auth-error">{notice}</p>}
             <form className="settings-form" onSubmit={handleSave}>
               <div className="settings-field">
-                <label className="auth-label">Avatar</label>
-                <input
-                  className="auth-input"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleAvatar}
-                />
-              </div>
-              <div className="settings-field">
                 <label className="auth-label">Biografía</label>
                 <textarea
                   className="auth-input"
@@ -299,6 +295,57 @@ export default function Profile() {
           </>
         )}
       </section>
+
+      {avatarModal && (
+        <div className="modal-overlay" onClick={() => setAvatarModal(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <h3 className="modal-title">Actualizar avatar</h3>
+
+            {/* DROP ZONE */}
+            <div
+              className="drop-zone"
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                const file = e.dataTransfer.files?.[0];
+                if (file) setAvatarFile(file);
+              }}
+            >
+              {avatarFile ? (
+                <p>{avatarFile.name}</p>
+              ) : (
+                <p className="modal-text">Arrastra una imagen o haz click</p>
+              )}
+
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => setAvatarFile(e.target.files?.[0])}
+              />
+            </div>
+
+            {/* BOTONES */}
+            <div className="modal-actions">
+              <button
+                onClick={() => setAvatarModal(false)}
+                className="modal-btn-cancel"
+              >
+                Cancelar
+              </button>
+
+              <button
+                disabled={!avatarFile}
+                className="modal-btn"
+                onClick={async () => {
+                  handleAvatar(avatarFile);
+                }}
+              >
+                Guardar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
