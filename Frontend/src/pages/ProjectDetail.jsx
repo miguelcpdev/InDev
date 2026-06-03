@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useParams, useNavigate } from "react-router-dom";
 import CollabRequestItem from "../components/CollabRequestItem";
 import PublicationItem from "../components/PublicationItem";
 import StatusChip from "../components/StatusChip";
@@ -52,7 +52,7 @@ export default function ProjectDetail() {
   const { id } = useParams();
   const location = useLocation();
   const { user, isAuthenticated } = useAuth();
-
+  const navigate = useNavigate();
   const [project, setProject] = useState(location.state?.project ?? null);
   const [posts, setPosts] = useState([]);
   const [requests, setRequests] = useState([]);
@@ -60,7 +60,8 @@ export default function ProjectDetail() {
   const [following, setFollowing] = useState(false);
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(!location.state?.project);
-
+  const [voteModal, setVoteModal] = useState(false);
+  const [quantity, setQuantity] = useState(1);
   const isOwner = useMemo(
     () => Boolean(project && user?.name && project.owner === user.name),
     [project, user?.name],
@@ -135,14 +136,28 @@ export default function ProjectDetail() {
     }
   };
 
-  const vote = async () => {
+  const vote = async (quantity) => {
     if (!isAuthenticated || !user?.id || !project?.id) {
       setNotice("Inicia sesión para votar.");
       return;
     }
+
+    if (quantity < 1) {
+      setNotice("No puedes votar menos de un punto");
+      return;
+    }
     try {
-      await addPoints({ quantity: 1, userId: user.id, projectId: project.id });
-      setProject((p) => ({ ...p, points: (p.points ?? 0) + 1 }));
+      await addPoints({
+        quantity: quantity ? quantity : 0,
+        userId: user.id,
+        projectId: project.id,
+      });
+      const updated = await findProjectById(id);
+      if (updated) setProject(updated);
+      navigate(location.pathname, {
+        replace: true,
+        state: { ...(location.state ?? {}), project: updated },
+      });
       setNotice("¡Punto añadido!");
     } catch {
       setNotice("No puedes dar puntos a este proyecto.");
@@ -237,7 +252,9 @@ export default function ProjectDetail() {
             <button
               type="button"
               className="btn-pixel btn-pixel--vote"
-              onClick={vote}
+              onClick={() => {
+                setVoteModal(true);
+              }}
             >
               ★ Votar
             </button>
@@ -447,6 +464,51 @@ export default function ProjectDetail() {
           </article>
         )}
       </section>
+      {voteModal && (
+        <div className="vote-modal-overlay" id="vote-modal">
+          <div className="vote-modal">
+            <h2 className="vote-modal-title">Votar puntos</h2>
+            <p className="vote-modal-text">
+              Introduce la cantidad de puntos que quieres votar.
+            </p>
+            {notice && (
+              <p className="auth-error" style={{ textAlign: "center" }}>
+                {notice}
+              </p>
+            )}
+            <div className="vote-input-container">
+              <input
+                type="number"
+                min="1"
+                className="vote-input"
+                id="vote-amount"
+                placeholder="0"
+                onChange={(e) => setQuantity(e.target.value)}
+              />
+            </div>
+
+            <div className="vote-modal-actions">
+              <button
+                className="vote-modal-btn-cancel"
+                onClick={() => {
+                  setVoteModal(false);
+                }}
+              >
+                Cancelar
+              </button>
+              <button
+                className="vote-modal-btn"
+                disabled={isOwner}
+                onClick={() => {
+                  vote(quantity);
+                }}
+              >
+                Votar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

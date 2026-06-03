@@ -12,22 +12,30 @@ export const getPosts = async ({ page = 0, limit = 10, postType } = {}) => {
 
 // GET /post/{projectId}  → PostResponse[]
 export const getPostsByProjectId = async (projectId) => {
-  const { data } = await axiosConfig.get(`/post/${projectId}`);
+  const { data } = await axiosConfig.get(`/post-project/${projectId}`);
   return data;
 };
 
 // GET /filtered-posts?page&limit  → PostResponse[] (recomendados según userType)
 export const getRecommendedPosts = async ({ page = 0, limit = 10 } = {}) => {
-  const { data } = await axiosConfig.get("/filtered-posts", { params: { page, limit } });
+  const { data } = await axiosConfig.get("/filtered-posts", {
+    params: { page, limit },
+  });
   return data;
 };
 
 // POST /post/{projectId} (multipart: data + files opcional)  → PostResponse
 export const createPost = async (projectId, data, files = []) => {
   const formData = new FormData();
-  formData.append("data", new Blob([JSON.stringify(data)], { type: "application/json" }));
+  formData.append(
+    "data",
+    new Blob([JSON.stringify(data)], { type: "application/json" }),
+  );
   files.forEach((file) => formData.append("files", file));
-  const { data: response } = await axiosConfig.post(`/post/${projectId}`, formData);
+  const { data: response } = await axiosConfig.post(
+    `/post/${projectId}`,
+    formData,
+  );
   return response;
 };
 
@@ -41,7 +49,10 @@ export const updatePost = async (post) => {
 export const updatePostFiles = async (userId, postId, files = []) => {
   const formData = new FormData();
   files.forEach((file) => formData.append("files", file));
-  const { data } = await axiosConfig.post(`/post/${userId}/${postId}`, formData);
+  const { data } = await axiosConfig.post(
+    `/post/${userId}/${postId}`,
+    formData,
+  );
   return data;
 };
 
