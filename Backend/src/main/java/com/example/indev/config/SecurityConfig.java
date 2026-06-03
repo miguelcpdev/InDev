@@ -72,7 +72,7 @@ public class SecurityConfig {
                     .requestMatchers("/filtered-posts/*").permitAll()
                     .requestMatchers("/project/*/*").authenticated()
                     .requestMatchers("/project").authenticated()
-                    .requestMatchers(HttpMethod.GET,"/project/*").permitAll()
+                    .requestMatchers(HttpMethod.GET,"/project/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/post/**").permitAll()
                     .requestMatchers("/games").permitAll()
                     .requestMatchers("/ranking").permitAll()

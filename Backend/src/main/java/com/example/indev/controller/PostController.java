@@ -30,6 +30,12 @@ public class PostController implements PostsApi {
     }
 
     @Override
+    public ResponseEntity<PostResponse> getPostById(Long postId) {
+        PostResponse postResponse = postService.getPostById(postId);
+        return ResponseEntity.ok(postResponse);
+    }
+
+    @Override
     public ResponseEntity<List<PostResponse>> getPosts(Integer page, Integer limit, String postType) {
         List<PostResponse> responses = postService.getPosts(postType, page, limit);
         return ResponseEntity.ok(responses);

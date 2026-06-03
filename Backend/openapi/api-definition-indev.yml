@@ -929,11 +929,37 @@ paths:
         '404':
           description: Error deleting post
 
+  /post/{postId}:
+    get:
+      tags: [Posts]
+      summary: Get posts by postId
+      description: Get a post by postId
+      operationId: getPostById
+      parameters:
+        - name: postId
+          in: path
+          required: true
+          description: Post id
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Post found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostResponse'
+        '401':
+          description: Unauthorized
+
+        '404':
+          description: Post not found
   /post/{projectId}:
     get:
       tags: [ Posts ]
       summary: Get posts by projectId
-      description: Returns a list of posts by projectId. Authentication required.
+      description: Returns a list of posts by projectId.
       operationId: getPostsByProjectId
       parameters:
         - name: projectId
