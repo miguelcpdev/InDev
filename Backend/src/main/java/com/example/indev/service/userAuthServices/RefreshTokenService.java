@@ -20,7 +20,7 @@ import java.util.UUID;
 public class RefreshTokenService {
     @Autowired
     RefreshTokenRepository refreshTokenRepository;
-
+    private static final long GRACE_SECONDS = 60;
     public RefreshToken createRefreshToken(User user){
         revokeAllTokens(user);
         RefreshToken token = new RefreshToken();
@@ -39,7 +39,10 @@ public class RefreshTokenService {
         }
         tokens.sort((a, b) -> b.getCreatedAt().compareTo(a.getCreatedAt()));
         List<RefreshToken> toRevoke = tokens.size() > 3 ? tokens.subList(3, tokens.size()) : List.of();
-        toRevoke.forEach(t -> t.setRevoked(true));
+        toRevoke.forEach(t -> {
+            t.setRevoked(true);
+            t.setRevokedAt(LocalDateTime.now());
+        });
         refreshTokenRepository.saveAll(toRevoke);
     }
      public void revokeToken(String tokenValue) {
@@ -55,7 +58,18 @@ public class RefreshTokenService {
     }
 
     private Optional<RefreshToken> findValidRefreshToken(String tokenValue){
-        return refreshTokenRepository.findByToken(tokenValue).filter((token) -> !token.isRevoked()).filter(token -> token.getExpiryDate().isAfter(LocalDateTime.now()));
+        return refreshTokenRepository.findByToken(tokenValue)
+                .filter(token -> {
+                    LocalDateTime now = LocalDateTime.now();
+                    if (token.getExpiryDate().isAfter(now) && !token.isRevoked()) {
+                        return true;
+                    }
+                    if (token.isRevoked() && token.getRevokedAt() != null) {
+                        LocalDateTime graceLimit = token.getRevokedAt().plusSeconds(GRACE_SECONDS);
+                        return graceLimit.isAfter(now);
+                    }
+                    return false;
+                });
     }
 
     public String findEmailByToken(String tokenValue){
