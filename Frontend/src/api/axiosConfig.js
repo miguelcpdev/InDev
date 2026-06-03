@@ -5,7 +5,7 @@ const axiosConfig = axios.create({
   baseURL:
     import.meta.env.VITE_API_BASE_URL ||
     import.meta.env.VITE_API_URL ||
-    "http://44.194.204.49:8080",
+    "http://localhost:8080",
   headers: {
     "Content-Type": "application/json",
   },
