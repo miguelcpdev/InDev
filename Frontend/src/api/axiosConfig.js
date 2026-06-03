@@ -2,7 +2,10 @@ import axios from "axios";
 import { storage } from "../utils/storage";
 
 const axiosConfig = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || "http://localhost:8080",
+  baseURL:
+    import.meta.env.VITE_API_BASE_URL ||
+    import.meta.env.VITE_API_URL ||
+    "http://44.194.204.49:8080",
   headers: {
     "Content-Type": "application/json",
   },
