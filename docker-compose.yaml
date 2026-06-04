@@ -28,9 +28,15 @@ services:
       - path: ./Backend/.env
         required: false
     environment:
-      SUPABASE_DB_URL: jdbc:postgresql://postgres:5432/indev
-      SUPABASE_DB_USERNAME: postgres
-      SUPABASE_DB_PASSWORD: postgres
+      - SUPABASE_DB_URL=jdbc:postgresql://postgres:5432/indev
+      - SUPABASE_DB_USERNAME=postgres
+      - SUPABASE_DB_PASSWORD=postgres
+      - SUPABASE_API_KEY=sb_secret_0-IPzlVHOOe5OFcHcZ6l-g_2vVpc5G8
+      - SUPABASE_URL=https://bolthshzisnbcorgneaw.storage.supabase.co/storage/v1/object/
+      - EXTERNAL_GAMES_URL=https://api.rawg.io/api
+      - EXTERNAL_GAMES_API_KEY=d1ecca468bfc43fea7525c43dd97bf11
+      - SUPABASE_DEFAULT_AVATAR_URL=https://bolthshzisnbcorgneaw.supabase.co/storage/v1/object/public/PROFILE_AVATARS/DEFAULT_AVATAR
+      - JWT_SECRET=7N2m7FYd5yH1m9jZc0Qx4P1T6K0Cz8wZJvKcFh5n7wA=
     ports:
       - "8080:8080"
 
