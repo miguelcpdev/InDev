@@ -11,9 +11,21 @@ export const PROJECT_STATUS = {
 export const PROJECT_STATUS_LIST = Object.values(PROJECT_STATUS);
 
 export const POST_TYPE = {
-  SEARCHING_TALENT: { id: "SEARCHING_TALENT", label: "Busca talento", tone: "ember" },
-  SEARCHING_TESTERS: { id: "SEARCHING_TESTERS", label: "Busca testers", tone: "teal" },
-  SEARCHING_ARTIST: { id: "SEARCHING_ARTIST", label: "Busca artista", tone: "gold-bright" },
+  SEARCHING_TALENT: {
+    id: "SEARCHING_TALENT",
+    label: "Busca talento",
+    tone: "ember",
+  },
+  SEARCHING_TESTERS: {
+    id: "SEARCHING_TESTERS",
+    label: "Busca testers",
+    tone: "teal",
+  },
+  SEARCHING_ARTIST: {
+    id: "SEARCHING_ARTIST",
+    label: "Busca artista",
+    tone: "gold-bright",
+  },
   RELEASE: { id: "RELEASE", label: "Lanzamiento", tone: "gold" },
   NEWS: { id: "NEWS", label: "Novedad", tone: "muted" },
 };
@@ -21,7 +33,11 @@ export const POST_TYPE = {
 export const POST_TYPE_LIST = Object.values(POST_TYPE);
 
 // Tipos de publicación que representan una "llamada abierta" de colaboración.
-export const SEARCHING_POST_TYPES = ["SEARCHING_TALENT", "SEARCHING_TESTERS", "SEARCHING_ARTIST"];
+export const SEARCHING_POST_TYPES = [
+  "SEARCHING_TALENT",
+  "SEARCHING_TESTERS",
+  "SEARCHING_ARTIST",
+];
 
 export const PROFILE_TAGS = [
   "PROJECT_LEADER",

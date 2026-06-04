@@ -10,7 +10,13 @@ import { useToast } from "../hooks/useToast";
 
 // Modal para crear o editar un proyecto.
 // project = null  → modo crear; project = objeto → modo editar.
-export default function ProjectFormModal({ open, onClose, onSaved, project, userId }) {
+export default function ProjectFormModal({
+  open,
+  onClose,
+  onSaved,
+  project,
+  userId,
+}) {
   const isEdit = Boolean(project);
   const toast = useToast();
   const [form, setForm] = useState(() => ({
@@ -22,7 +28,8 @@ export default function ProjectFormModal({ open, onClose, onSaved, project, user
   const [file, setFile] = useState(null);
   const [saving, setSaving] = useState(false);
 
-  const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
+  const update = (field) => (e) =>
+    setForm((f) => ({ ...f, [field]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -68,7 +75,9 @@ export default function ProjectFormModal({ open, onClose, onSaved, project, user
       onClose?.();
     } catch {
       toast.error(
-        isEdit ? "No se pudo actualizar el proyecto." : "No se pudo crear el proyecto.",
+        isEdit
+          ? "No se pudo actualizar el proyecto."
+          : "No se pudo crear el proyecto.",
       );
     } finally {
       setSaving(false);
@@ -76,7 +85,11 @@ export default function ProjectFormModal({ open, onClose, onSaved, project, user
   };
 
   return (
-    <Modal open={open} onClose={onClose} title={isEdit ? "Editar proyecto" : "Crear proyecto"}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={isEdit ? "Editar proyecto" : "Crear proyecto"}
+    >
       <form className="settings-form" onSubmit={handleSubmit}>
         <div className="settings-field">
           <label className="auth-label">Nombre</label>
@@ -127,19 +140,29 @@ export default function ProjectFormModal({ open, onClose, onSaved, project, user
         </div>
         <div className="settings-field">
           <label className="auth-label">Imagen del proyecto</label>
-          <input
-            className="auth-input"
-            type="file"
-            accept="image/*"
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          />
+          <div className="drop-zone">
+            <input
+              className="auth-input"
+              type="file"
+              accept="image/*"
+              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+            />
+          </div>
         </div>
         <div className="settings-actions">
-          <button type="button" className="btn-ghost" onClick={onClose}>
+          <button
+            type="button"
+            className="btn-ghost btn-modal"
+            onClick={onClose}
+          >
             Cancelar
           </button>
           <button type="submit" className="auth-submit" disabled={saving}>
-            {saving ? "Guardando…" : isEdit ? "Guardar cambios" : "Crear proyecto"}
+            {saving
+              ? "Guardando…"
+              : isEdit
+                ? "Guardar cambios"
+                : "Crear proyecto"}
           </button>
         </div>
       </form>

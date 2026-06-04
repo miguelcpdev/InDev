@@ -197,13 +197,13 @@ export default function Home() {
                   />
                 </div>
                 <div className="ranking-info">
-                  <Link
+                  <p
                     to={`/projects/${p.id}`}
                     state={{ project: p }}
                     className="ranking-title"
                   >
                     {p.projectName}
-                  </Link>
+                  </p>
                   <span className="ranking-studio">{p.owner}</span>
                 </div>
                 <span className="ranking-votes">★ {p.points ?? 0}</span>

@@ -21,8 +21,8 @@ export default function Projects() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [hasMore, setHasMore] = useState(true);
-  const [createOpen, setCreateOpen] = useState(false);
   const debounceRef = useRef(null);
+  const [createOpen, setCreateOpen] = useState(false);
 
   const fetchPage = useCallback(
     async (pageToLoad, { append }) => {
@@ -79,17 +79,19 @@ export default function Projects() {
         <div className="projects-header-inner">
           <p className="eyebrow">Descubrimiento</p>
           <h1 className="page-title">Proyectos indie en desarrollo</h1>
-          {isAuthenticated && (
-            <button
-              type="button"
-              className="btn-pixel"
-              onClick={() => setCreateOpen(true)}
-            >
-              + Crear proyecto
-            </button>
-          )}
         </div>
       </header>
+      {isAuthenticated && (
+        <div className="create-project">
+          <button
+            type="button"
+            className="btn-pixel"
+            onClick={() => setCreateOpen(true)}
+          >
+            + Crear proyecto
+          </button>
+        </div>
+      )}
 
       <section className="filter-bar">
         <div className="filter-bar-inner">
@@ -167,7 +169,6 @@ export default function Projects() {
           </div>
         )}
       </section>
-
       <ProjectFormModal
         open={createOpen}
         onClose={() => setCreateOpen(false)}

@@ -31,25 +31,31 @@ export default function PublicationItem({
         </h4>
         {excerpt && <p className="pub-excerpt">{excerpt}</p>}
         <div className="pub-meta">
-          {showProject && projectName && (
-            projectId ? (
+          {showProject &&
+            projectName &&
+            (projectId ? (
               <Link to={`/projects/${projectId}`} className="pub-meta-link">
                 {projectName}
               </Link>
             ) : (
               <span className="pub-meta-link">{projectName}</span>
-            )
-          )}
+            ))}
           {publication.userInfo?.name && (
             <>
-              <span className="pub-meta-sep" aria-hidden="true">·</span>
+              <span className="pub-meta-sep" aria-hidden="true">
+                ·
+              </span>
               <span className="pub-meta-dim">{publication.userInfo.name}</span>
             </>
           )}
           {publication.createdAt && (
             <>
-              <span className="pub-meta-sep" aria-hidden="true">·</span>
-              <span className="pub-meta-dim">{formatDate(publication.createdAt)}</span>
+              <span className="pub-meta-sep" aria-hidden="true">
+                ·
+              </span>
+              <span className="pub-meta-dim">
+                {formatDate(publication.createdAt)}
+              </span>
             </>
           )}
         </div>

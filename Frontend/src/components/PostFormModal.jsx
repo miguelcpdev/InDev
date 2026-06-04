@@ -10,7 +10,14 @@ import { useToast } from "../hooks/useToast";
 
 // Modal para crear o editar una publicación de un proyecto.
 // post = null → crear; post = objeto → editar.
-export default function PostFormModal({ open, onClose, onSaved, post, projectId, userId }) {
+export default function PostFormModal({
+  open,
+  onClose,
+  onSaved,
+  post,
+  projectId,
+  userId,
+}) {
   const isEdit = Boolean(post);
   const toast = useToast();
   const [form, setForm] = useState(() => ({
@@ -22,7 +29,8 @@ export default function PostFormModal({ open, onClose, onSaved, post, projectId,
   const [files, setFiles] = useState([]);
   const [saving, setSaving] = useState(false);
 
-  const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
+  const update = (field) => (e) =>
+    setForm((f) => ({ ...f, [field]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -74,7 +82,11 @@ export default function PostFormModal({ open, onClose, onSaved, post, projectId,
   };
 
   return (
-    <Modal open={open} onClose={onClose} title={isEdit ? "Editar publicación" : "Nueva publicación"}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={isEdit ? "Editar publicación" : "Nueva publicación"}
+    >
       <form className="settings-form" onSubmit={handleSubmit}>
         <div className="settings-field">
           <label className="auth-label">Título</label>
@@ -89,7 +101,11 @@ export default function PostFormModal({ open, onClose, onSaved, post, projectId,
         </div>
         <div className="settings-field">
           <label className="auth-label">Tipo</label>
-          <select className="auth-input" value={form.postType} onChange={update("postType")}>
+          <select
+            className="auth-input"
+            value={form.postType}
+            onChange={update("postType")}
+          >
             {POST_TYPE_LIST.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.label}

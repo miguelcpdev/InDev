@@ -19,11 +19,7 @@ export default function Modal({ open, onClose, title, children, size }) {
   if (!open) return null;
 
   return (
-    <div
-      className="modal-overlay"
-      onClick={onClose}
-      role="presentation"
-    >
+    <div className="modal-overlay" onClick={onClose} role="presentation">
       <div
         className={`modal-panel${size ? ` modal-panel--${size}` : ""}`}
         role="dialog"

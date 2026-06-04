@@ -72,22 +72,30 @@ export default function PostDetail() {
         <span className={`pub-type pub-type--${type.tone}`}>{type.label}</span>
         <h1 className="post-title">{post.subject}</h1>
         <div className="post-meta">
-          {post.project && <span className="pub-meta-link">{post.project}</span>}
+          {post.project && (
+            <span className="pub-meta-link">{post.project}</span>
+          )}
           {post.userInfo?.name && (
             <>
-              <span className="pub-meta-sep" aria-hidden="true">·</span>
+              <span className="pub-meta-sep" aria-hidden="true">
+                ·
+              </span>
               <span className="pub-meta-dim">{post.userInfo.name}</span>
             </>
           )}
           {post.createdAt && (
             <>
-              <span className="pub-meta-sep" aria-hidden="true">·</span>
+              <span className="pub-meta-sep" aria-hidden="true">
+                ·
+              </span>
               <span className="pub-meta-dim">{formatDate(post.createdAt)}</span>
             </>
           )}
         </div>
 
-        {post.description && <p className="post-description">{post.description}</p>}
+        {post.description && (
+          <p className="post-description">{post.description}</p>
+        )}
         {post.textContent && <p className="post-content">{post.textContent}</p>}
 
         {files.length > 0 && (

@@ -12,8 +12,8 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
   const closeMenu = () => setIsMenuOpen(false);
 
   const handleLogout = async () => {
@@ -22,7 +22,8 @@ export default function Navbar() {
     navigate("/");
   };
 
-  const getLinkClass = ({ isActive }) => `nav-link${isActive ? " nav-link--active" : ""}`;
+  const getLinkClass = ({ isActive }) =>
+    `nav-link${isActive ? " nav-link--active" : ""}`;
 
   return (
     <header className="navbar">
@@ -48,15 +49,12 @@ export default function Navbar() {
         </ul>
 
         <div className="nav-right">
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={toggleTheme}
-            aria-label={theme === "light" ? "Activar modo oscuro" : "Activar modo claro"}
-            title={theme === "light" ? "Modo oscuro" : "Modo claro"}
-          >
-            {theme === "light" ? "🌙" : "☀"}
+          <button className={`theme-toggle ${theme}`} onClick={toggleTheme}>
+            <span
+              className={`theme-icon ${theme === "light" ? "moon" : "sun"}`}
+            />
           </button>
+
           {isAuthenticated ? (
             <div className="nav-user-name">
               <NavLink

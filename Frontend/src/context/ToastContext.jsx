@@ -35,7 +35,12 @@ export function ToastProvider({ children }) {
     [push, dismiss],
   );
 
-  const value = useMemo(() => ({ toast, toasts, dismiss }), [toast, toasts, dismiss]);
+  const value = useMemo(
+    () => ({ toast, toasts, dismiss }),
+    [toast, toasts, dismiss],
+  );
 
-  return <ToastContext.Provider value={value}>{children}</ToastContext.Provider>;
+  return (
+    <ToastContext.Provider value={value}>{children}</ToastContext.Provider>
+  );
 }

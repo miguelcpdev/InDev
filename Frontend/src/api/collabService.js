@@ -10,14 +10,12 @@ export const createJoinRequest = async (userId, projectId) => {
 
 // GET /requests/{userId}/{projectId}  → JoinResponse[]
 // (lista de solicitudes de un proyecto; userId = dueño que consulta)
-export const getRequests = async (userId, projectId) => {
+export const getRequestsByProject = async (userId, projectId) => {
   const { data } = await axiosConfig.get(`/requests/${userId}/${projectId}`);
   return data;
 };
 
-// GET /requests/{userId}  → JoinResponse[]
-// (solicitudes hechas por el propio usuario, con su estado)
-export const getMyRequests = async (userId) => {
+export const getRequestsByUser = async (userId) => {
   const { data } = await axiosConfig.get(`/requests/${userId}`);
   return data;
 };

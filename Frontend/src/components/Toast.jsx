@@ -13,7 +13,12 @@ export default function Toast() {
   if (!ctx || ctx.toasts.length === 0) return null;
 
   return (
-    <div className="toast-stack" role="region" aria-live="polite" aria-label="Notificaciones">
+    <div
+      className="toast-stack"
+      role="region"
+      aria-live="polite"
+      aria-label="Notificaciones"
+    >
       {ctx.toasts.map((t) => (
         <div
           key={t.id}
