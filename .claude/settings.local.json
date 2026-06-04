@@ -13,7 +13,8 @@
       "mcp__Claude_Preview__preview_start",
       "Bash(npm run *)",
       "Bash(grep -oE \"[a-z-]+/[a-z-]+$|react-refresh/[a-z-]+|react-hooks/[a-z-]+\")",
-      "Bash(docker compose *)"
+      "Bash(docker compose *)",
+      "Bash(printenv)"
     ]
   }
 }
