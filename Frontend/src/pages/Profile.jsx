@@ -26,7 +26,11 @@ export default function Profile() {
   const [profile, setProfile] = useState(null);
   const [favorites, setFavorites] = useState([]);
   const [activeTab, setActiveTab] = useState("owned");
-  const [form, setForm] = useState({ bio: "", profileTags: [], externalUrl: "" });
+  const [form, setForm] = useState({
+    bio: "",
+    profileTags: [],
+    externalUrl: "",
+  });
   const [saving, setSaving] = useState(false);
   const [myRequests, setMyRequests] = useState([]);
   const [requestsOpen, setRequestsOpen] = useState(false);

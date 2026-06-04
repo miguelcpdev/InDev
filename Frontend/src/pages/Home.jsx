@@ -181,7 +181,12 @@ export default function Home() {
           </div>
           <ol className="ranking-list" reversed={false}>
             {trending.map((p, i) => (
-              <li key={p.id} className="ranking-row">
+              <Link
+                key={p.id}
+                to={`/projects/${p.id}`}
+                state={{ project: p }}
+                className="ranking-row"
+              >
                 <span className="ranking-pos">
                   #{String(i + 1).padStart(2, "0")}
                 </span>
@@ -202,7 +207,7 @@ export default function Home() {
                   <span className="ranking-studio">{p.owner}</span>
                 </div>
                 <span className="ranking-votes">★ {p.points ?? 0}</span>
-              </li>
+              </Link>
             ))}
           </ol>
           <Link to="/ranking" className="text-link">

@@ -204,6 +204,12 @@ public class PostServiceImpl implements PostService {
         return postTransformer.toPostResponseList(posts);
     }
 
+    @Override
+    public PostResponse getPostById(Long postId) {
+        Post post = findById(postId);
+        return postTransformer.toPostResponse(post);
+    }
+
     private Post findById(Long postId) throws PostNotFoundException {
         return postRepository.findById(postId).orElseThrow(()-> new PostNotFoundException(postId));
     }

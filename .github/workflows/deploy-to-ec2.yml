@@ -2,9 +2,9 @@ name: Deploy Spring Boot to EC2 (Ubuntu)
 
 on:
   push:
-    branches: [ develop ]
+    branches: [deploy]
     paths:
-      - 'Backend/**'
+      - "Backend/**"
   workflow_dispatch:
 
 jobs:
@@ -18,8 +18,8 @@ jobs:
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '21'
-          distribution: 'temurin'
+          java-version: "21"
+          distribution: "temurin"
 
       - name: Restore Spring Boot config files
         working-directory: Backend
@@ -61,18 +61,18 @@ jobs:
           EXTERNAL_GAMES_API_KEY=${{ secrets.EXTERNAL_GAMES_API_KEY }}
           SUPABASE_DEFAULT_AVATAR_URL=${{ secrets.SUPABASE_DEFAULT_AVATAR_URL }}
           JWT_SECRET=${{secrets.JWT_SECRET}}
-          
+
           EOT
-          
+
           sudo chown ${{ secrets.EC2_USERNAME }}:${{ secrets.EC2_USERNAME }} /home/${{ secrets.EC2_USERNAME }}/.env
-          
+
           echo "Reiniciando servicio Spring Boot..."
           sudo systemctl daemon-reload
           sudo systemctl restart springboot
-          
+
           echo "Estado del servicio:"
           sudo systemctl status springboot --no-pager
-          
+
           echo "Últimas líneas del log:"
           sudo journalctl -u springboot -n 50 --no-pager
           EOF

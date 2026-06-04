@@ -25,6 +25,7 @@ public class RefreshToken {
 
     private LocalDateTime createdAt = LocalDateTime.now();
     private LocalDateTime expiryDate;
+    private LocalDateTime revokedAt;
 
     private boolean revoked = false;
 }

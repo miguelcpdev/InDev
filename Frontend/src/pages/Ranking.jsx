@@ -10,20 +10,26 @@ const COVERS = [
   "/projectPlaceHolder5.webp",
 ];
 
-
 async function loadRanking() {
-  const [ranked, recent] = await Promise.all([
-    getMostRatedProjects().catch(() => []),
-    getProjects({ page: 0, limit: 10 }).catch(() => []),
-  ]);
-  return { ranked, recent };
+  const ranked = getMostRatedProjects().catch(() => []);
+
+  return ranked;
+}
+async function loadRecent() {
+  const recent = getProjects({ page: 0, limit: 10 }).catch(() => []);
+  return recent;
 }
 
 export default function Ranking() {
-  const { data, loading } = useFetch(loadRanking, []);
-  const ranked = data?.ranked ?? [];
-  const recent = data?.recent ?? [];
-
+  //Dejalo asi, el ranking carga mas rapidoo porque esta cacheado mientras
+  // que el recientes tarda un poco mas en cargar
+  const { data: rankedData, loading: rankedLoading } = useFetch(
+    loadRanking,
+    [],
+  );
+  const { data: recentData, loading: recentLoading } = useFetch(loadRecent, []);
+  const ranked = rankedData ?? [];
+  const recent = recentData ?? [];
   return (
     <main className="ranking-page">
       <header className="projects-header">
@@ -39,7 +45,7 @@ export default function Ranking() {
 
       <section className="ranking-board">
         <div className="ranking-board-inner">
-          {loading ? (
+          {rankedLoading ? (
             <p className="page-sub">Cargando ranking…</p>
           ) : (
             <div className="dual-section dual-section--ranking">
@@ -50,7 +56,13 @@ export default function Ranking() {
                 </div>
                 <ol className="ranking-list">
                   {ranked.map((p, i) => (
-                    <li key={p.id} className="ranking-row ranking-row--full">
+                    <Link
+                      key={p.id}
+                      ink
+                      to={`/projects/${p.id}`}
+                      state={{ project: p }}
+                      className="ranking-row ranking-row--full"
+                    >
                       <span className="ranking-pos">
                         #{String(i + 1).padStart(2, "0")}
                       </span>
@@ -77,48 +89,57 @@ export default function Ranking() {
                         </div>
                       </div>
                       <span className="ranking-votes">★ {p.points ?? 0}</span>
-                    </li>
+                    </Link>
                   ))}
                 </ol>
               </div>
-
-              <div className="dual-col">
-                <div className="dual-header">
-                  <p className="eyebrow">Novedades</p>
-                  <h2 className="section-heading">Últimos proyectos</h2>
+              {recentLoading ? (
+                <p className="page-sub">Cargando recientes...</p>
+              ) : (
+                <div className="dual-col">
+                  <div className="dual-header">
+                    <p className="eyebrow">Novedades</p>
+                    <h2 className="section-heading">Últimos proyectos</h2>
+                  </div>
+                  <ol className="ranking-list">
+                    {recent.map((p, i) => (
+                      <Link
+                        key={p.id}
+                        ink
+                        to={`/projects/${p.id}`}
+                        state={{ project: p }}
+                        className="ranking-row ranking-row--full"
+                      >
+                        <span className="ranking-pos">
+                          #{String(i + 1).padStart(2, "0")}
+                        </span>
+                        <div className="ranking-cover">
+                          <img
+                            src={
+                              p.projectImageUrl ||
+                              COVERS[Math.floor(Math.random() * COVERS.length)]
+                            }
+                            alt={p.projectName}
+                          />
+                        </div>
+                        <div className="ranking-info">
+                          <Link
+                            to={`/projects/${p.id}`}
+                            state={{ project: p }}
+                            className="ranking-title"
+                          >
+                            {p.projectName}
+                          </Link>
+                          <span className="ranking-studio">{p.owner}</span>
+                        </div>
+                        <span className="ranking-votes ranking-votes--dim">
+                          {p.points ?? 0} ★
+                        </span>
+                      </Link>
+                    ))}
+                  </ol>
                 </div>
-                <ol className="ranking-list">
-                  {recent.map((p, i) => (
-                    <li key={p.id} className="ranking-row ranking-row--full">
-                      <span className="ranking-pos">
-                        #{String(i + 1).padStart(2, "0")}
-                      </span>
-                      <div className="ranking-cover">
-                        <img
-                          src={
-                            p.projectImageUrl ||
-                            COVERS[Math.floor(Math.random() * COVERS.length)]
-                          }
-                          alt={p.projectName}
-                        />
-                      </div>
-                      <div className="ranking-info">
-                        <Link
-                          to={`/projects/${p.id}`}
-                          state={{ project: p }}
-                          className="ranking-title"
-                        >
-                          {p.projectName}
-                        </Link>
-                        <span className="ranking-studio">{p.owner}</span>
-                      </div>
-                      <span className="ranking-votes ranking-votes--dim">
-                        {p.points ?? 0} ★
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
+              )}
             </div>
           )}
         </div>

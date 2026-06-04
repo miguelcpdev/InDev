@@ -17,6 +17,7 @@ import com.example.indev.utils.FileType;
 import com.example.indev.utils.FileUtils;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -161,6 +162,7 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     @Transactional
+    @Cacheable(value = "most_rated_projects", key = "'top20'")
     public List<ProjectResponse> findMostRatedProjects() {
         List<Project> mostRatedProjects = projectRepository.findTop20ByOrderByPointsDesc();
         return projectTransformer.toProjectResponseList(mostRatedProjects);

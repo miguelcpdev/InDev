@@ -72,6 +72,8 @@ export default function ProjectDetail() {
   const [postFormOpen, setPostFormOpen] = useState(false);
   const [editingPost, setEditingPost] = useState(null);
   const [deletingPost, setDeletingPost] = useState(null);
+  const [voteModal, setVoteModal] = useState(false);
+  const [quantity, setQuantity] = useState(1);
 
   const isOwner = useMemo(
     () => Boolean(project && user?.name && project.owner === user.name),
@@ -147,14 +149,25 @@ export default function ProjectDetail() {
     }
   };
 
-  const vote = async () => {
+  const vote = async (quantity = 1) => {
     if (!isAuthenticated || !user?.id || !project?.id) {
       toast.info("Inicia sesión para votar.");
       return;
     }
+    if (quantity < 1) {
+      toast.error("No puedes votar menos de un punto.");
+      return;
+    }
     try {
-      await addPoints({ quantity: 1, userId: user.id, projectId: project.id });
-      setProject((p) => ({ ...p, points: (p.points ?? 0) + 1 }));
+      await addPoints({ quantity, userId: user.id, projectId: project.id });
+      const updated = await findProjectById(id);
+      if (updated) {
+        setProject(updated);
+        navigate(location.pathname, {
+          replace: true,
+          state: { ...(location.state ?? {}), project: updated },
+        });
+      }
       toast.success("¡Punto añadido!");
     } catch {
       toast.error("No puedes dar puntos a este proyecto.");
@@ -293,7 +306,9 @@ export default function ProjectDetail() {
             <button
               type="button"
               className="btn-pixel btn-pixel--vote"
-              onClick={vote}
+              onClick={() => {
+                setVoteModal(true);
+              }}
             >
               ★ Votar
             </button>
@@ -578,6 +593,50 @@ export default function ProjectDetail() {
             : ""
         }
       />
+
+      <Modal
+        open={voteModal}
+        onClose={() => setVoteModal(false)}
+        title="Votar puntos"
+        size="sm"
+      >
+        <div className="settings-form">
+          <p className="page-sub">
+            Introduce la cantidad de puntos que quieres votar.
+          </p>
+          <div className="settings-field">
+            <label className="auth-label">Puntos</label>
+            <input
+              type="number"
+              min="1"
+              className="auth-input"
+              placeholder="1"
+              defaultValue={1}
+              onChange={(e) => setQuantity(Number(e.target.value))}
+            />
+          </div>
+          <div className="settings-actions">
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => setVoteModal(false)}
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              className="auth-submit"
+              disabled={isOwner}
+              onClick={() => {
+                vote(quantity);
+                setVoteModal(false);
+              }}
+            >
+              Votar
+            </button>
+          </div>
+        </div>
+      </Modal>
     </main>
   );
 }

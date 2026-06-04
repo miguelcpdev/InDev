@@ -14,4 +14,5 @@ public interface PostService {
     PostResponse updatePostFiles(Long userId, Long postId, List<MultipartFile> files);
     List<PostResponse> getPosts(String postType, Integer page, Integer limit);
     List<PostResponse> getRecommendedPosts(Integer page, Integer limit );
+    PostResponse getPostById(Long postId);
 }
