@@ -17,6 +17,11 @@
   --ash: #ab1a06;
   --teal: #4c7d8b;
 
+  /* Colores semánticos para feedback (toasts, estados) */
+  --color-success: #5fa46a;
+  --color-error: #d6573b;
+  --color-info: #4c7d8b;
+
   --bg: #161412;
   --bg-2: #1e1b18;
   --bg-3: #252119;
@@ -35,6 +40,32 @@
   --t: 0.22s var(--ease);
 
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* ─────────────────────────────────────────
+   TEMA CLARO — variante crema vintage
+───────────────────────────────────────── */
+[data-theme="light"] {
+  --gold: #c8902a;
+  --gold-light: #a9741c;
+  --ember: #c0431f;
+  --ash: #97160a;
+  --teal: #356672;
+
+  --bg: #f4ecd8;
+  --bg-2: #ece1c7;
+  --bg-3: #e2d4b4;
+  --surface: rgba(244, 236, 216, 0.92);
+  --border: rgba(40, 33, 24, 0.14);
+  --text: #2a241c;
+  --muted: rgba(42, 36, 28, 0.58);
+  --dim: rgba(42, 36, 28, 0.32);
+
+  --shadow: 0 8px 32px rgba(120, 90, 40, 0.18);
+
+  --color-success: #3f8a52;
+  --color-error: #c0431f;
+  --color-info: #356672;
 }
 
 /* ─────────────────────────────────────────

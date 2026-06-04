@@ -48,8 +48,19 @@ export const USER_TYPE_LABEL = {
   OTHER: "Otro",
 };
 
+// Estado de las solicitudes de unión a un proyecto (JoinResponse.status).
+export const REQUEST_STATUS = {
+  PENDING: { id: "PENDING", label: "Pendiente", tone: "gold" },
+  ACCEPTED: { id: "ACCEPTED", label: "Aceptada", tone: "teal" },
+  REJECTED: { id: "REJECTED", label: "Rechazada", tone: "ash" },
+};
+
 export function getStatusMeta(statusId) {
   return PROJECT_STATUS[statusId] ?? PROJECT_STATUS.NEW;
+}
+
+export function getRequestStatusMeta(statusId) {
+  return REQUEST_STATUS[statusId] ?? REQUEST_STATUS.PENDING;
 }
 
 export function getPostTypeMeta(typeId) {
