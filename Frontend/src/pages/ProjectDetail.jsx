@@ -62,6 +62,7 @@ export default function ProjectDetail() {
   const [loading, setLoading] = useState(!location.state?.project);
   const [voteModal, setVoteModal] = useState(false);
   const [quantity, setQuantity] = useState(1);
+  const [requestModal, setRequestModal] = useState(false);
   const isOwner = useMemo(
     () => Boolean(project && user?.name && project.owner === user.name),
     [project, user?.name],
@@ -185,6 +186,12 @@ export default function ProjectDetail() {
     try {
       await handleRequest({ id: requestId, userId: user.id, operation });
       setRequests((prev) => prev.filter((r) => r.id !== requestId));
+      const updated = await findProjectById(id);
+      if (updated) setProject(updated);
+      navigate(location.pathname, {
+        replace: true,
+        state: { ...(location.state ?? {}), project: updated },
+      });
     } catch {
       setNotice("No se pudo procesar la solicitud.");
     }
@@ -242,6 +249,19 @@ export default function ProjectDetail() {
             </p>
           </div>
           <div className="project-banner-actions">
+            {isOwner && (
+              <button
+                type="button"
+                className="btn-pixel btn-pixel--notif"
+                onClick={() => setRequestModal(true)}
+              >
+                {requests.length > 0 && (
+                  <span className="notif-badge">
+                    {requests.length > 99 ? "99+" : requests.length}
+                  </span>
+                )}
+              </button>
+            )}
             <button
               type="button"
               className={`btn-pixel${following ? " btn-pixel--active" : ""}`}
@@ -252,6 +272,7 @@ export default function ProjectDetail() {
             <button
               type="button"
               className="btn-pixel btn-pixel--vote"
+              disabled={isOwner || members.includes(user?.name)}
               onClick={() => {
                 setVoteModal(true);
               }}
@@ -259,7 +280,12 @@ export default function ProjectDetail() {
               ★ Votar
             </button>
             {isAuthenticated && !isOwner && (
-              <button type="button" className="btn-pixel" onClick={requestJoin}>
+              <button
+                type="button"
+                className="btn-pixel btn-request"
+                disabled={isOwner || members.includes(user?.name)}
+                onClick={requestJoin}
+              >
                 Solicitar unirse
               </button>
             )}
@@ -336,44 +362,6 @@ export default function ProjectDetail() {
 
         {tab === "collab" && (
           <>
-            {isOwner && (
-              <div className="profile-section-head">
-                <h2 className="section-heading">Solicitudes pendientes</h2>
-              </div>
-            )}
-            {isOwner && (
-              <div className="collab-grid" style={{ marginBottom: "2rem" }}>
-                {requests.length === 0 ? (
-                  <p className="page-sub">No hay solicitudes pendientes.</p>
-                ) : (
-                  requests.map((r) => (
-                    <article key={r.id} className="collab-item">
-                      <div className="collab-item-head">
-                        <span className="collab-role">{r.userInfo?.name}</span>
-                      </div>
-                      <p className="collab-summary">{r.userInfo?.email}</p>
-                      <div className="collab-meta">
-                        <button
-                          type="button"
-                          className="collab-apply"
-                          onClick={() => resolveRequest(r.id, "ACCEPT")}
-                        >
-                          Aceptar
-                        </button>
-                        <button
-                          type="button"
-                          className="btn-ghost"
-                          onClick={() => resolveRequest(r.id, "REJECT")}
-                        >
-                          Rechazar
-                        </button>
-                      </div>
-                    </article>
-                  ))
-                )}
-              </div>
-            )}
-
             <div className="collab-grid">
               {collabPosts.length === 0 ? (
                 <div className="empty-state">
@@ -498,7 +486,7 @@ export default function ProjectDetail() {
               </button>
               <button
                 className="vote-modal-btn"
-                disabled={isOwner}
+                disabled={isOwner || members.includes(user?.name)}
                 onClick={() => {
                   vote(quantity);
                 }}
@@ -506,6 +494,72 @@ export default function ProjectDetail() {
                 Votar
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {requestModal && (
+        <div className="request-modal-overlay">
+          <div className="request-modal">
+            <div className="request-modal-header">
+              <h2 className="request-modal-title">Solicitudes</h2>
+
+              <button
+                type="button"
+                className="request-modal-close"
+                onClick={() => setRequestModal(false)}
+                aria-label="Cerrar modal de solicitudes"
+              >
+                ×
+              </button>
+            </div>
+
+            {requests.length === 0 ? (
+              <div className="request-modal-empty">
+                <p className="request-modal-empty-title">
+                  No hay solicitudes pendientes.
+                </p>
+                <p className="request-modal-empty-text">
+                  Cuando alguien solicite unirse al proyecto aparecerá aquí.
+                </p>
+              </div>
+            ) : (
+              <div className="request-modal-list">
+                {requests.map((r) => (
+                  <article
+                    key={r.id}
+                    className="collab-item request-modal-item"
+                  >
+                    <div className="collab-item-head">
+                      <span className="collab-role">{r.userInfo?.name}</span>
+                      <span className="collab-usertype">
+                        {r.userInfo?.userType}
+                      </span>
+                    </div>
+
+                    <p className="collab-summary">{r.userInfo?.email}</p>
+
+                    <div className="collab-meta request-modal-actions">
+                      <button
+                        type="button"
+                        className="collab-apply request-btn-accept"
+                        onClick={() => resolveRequest(r.id, "ACCEPT")}
+                      >
+                        Aceptar
+                      </button>
+
+                      <button
+                        type="button"
+                        className="request-btn-reject"
+                        onClick={() => resolveRequest(r.id, "REJECT")}
+                      >
+                        Rechazar
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

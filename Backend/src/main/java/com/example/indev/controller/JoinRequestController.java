@@ -21,7 +21,7 @@ public class JoinRequestController implements RequestsApi{
     }
 
     @Override
-    public ResponseEntity<List<JoinResponse>> getRequests(Long projectId, Long userId) {
+    public ResponseEntity<List<JoinResponse>> getRequests(Long userId, Long projectId) {
         List<JoinResponse> response = joinRequestService.getRequests(projectId,userId);
         return ResponseEntity.ok(response);
     }

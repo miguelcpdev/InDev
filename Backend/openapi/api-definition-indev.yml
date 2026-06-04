@@ -358,14 +358,14 @@ paths:
         - name: userId
           in: path
           required: true
-          description: Project id
+          description: User id
           schema:
             type: integer
             format: int64
         - name: projectId
           in: path
           required: true
-          description: User id
+          description: Project id
           schema:
             type: integer
             format: int64
@@ -1463,6 +1463,8 @@ components:
             name:
               type: string
             email:
+              type: string
+            userType:
               type: string
         projectInfo:
           type: object

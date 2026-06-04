@@ -20,7 +20,9 @@ public interface JoinRequestMapper {
         if (user == null) return null;
         return new JoinResponseUserInfo()
                 .id(user.getId())
-                .name(user.getName());
+                .name(user.getName())
+                .email(user.getEmail())
+                .userType(user.getUserType().toString());
     }
 
     default JoinResponseProjectInfo toProjectInfo(Project project) {
