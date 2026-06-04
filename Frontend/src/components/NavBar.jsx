@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { useTheme } from "../hooks/useTheme";
 
 const NAV_LINKS = [
   { to: "/", label: "INICIO", end: true },
@@ -11,6 +12,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -46,6 +48,15 @@ export default function Navbar() {
         </ul>
 
         <div className="nav-right">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === "light" ? "Activar modo oscuro" : "Activar modo claro"}
+            title={theme === "light" ? "Modo oscuro" : "Modo claro"}
+          >
+            {theme === "light" ? "🌙" : "☀"}
+          </button>
           {isAuthenticated ? (
             <div className="nav-user-name">
               <NavLink

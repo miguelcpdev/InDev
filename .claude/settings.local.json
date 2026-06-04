@@ -10,7 +10,9 @@
       "PowerShell(docker compose ps --format \"table {{.Service}}\\\\t{{.Status}}\\\\t{{.Ports}}\")",
       "PowerShell(npm --prefix Frontend run dev 2>&1 | Tee-Object -FilePath \"$env:TEMP\\\\firelink_vite.log\")",
       "PowerShell(Get-NetTCPConnection -LocalPort 4200 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalPort,OwningProcess; $p = \\(Get-NetTCPConnection -LocalPort 4200 -State Listen -ErrorAction SilentlyContinue\\).OwningProcess; if \\($p\\) { Get-Process -Id $p | Select-Object Id,ProcessName })",
-      "mcp__Claude_Preview__preview_start"
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npm run *)",
+      "Bash(grep -oE \"[a-z-]+/[a-z-]+$|react-refresh/[a-z-]+|react-hooks/[a-z-]+\")"
     ]
   }
 }
