@@ -87,8 +87,17 @@ export default function ProjectFormModal({
   return (
     <Modal open={open} onClose={onClose}>
       <form className="settings-form" onSubmit={handleSubmit}>
-        <div className="modal-title">
-          {isEdit ? "Editar proyecto" : "Crear proyecto"}
+        <div className="modal-header">
+          <div className="modal-title">
+            {isEdit ? "Editar proyecto" : "Crear proyecto"}
+          </div>
+          <button
+            type="button"
+            className="request-modal-close"
+            onClick={onClose}
+          >
+            ×
+          </button>
         </div>
         <div className="settings-field">
           <label className="auth-label">Nombre</label>
@@ -169,11 +178,7 @@ export default function ProjectFormModal({
           </div>
         </div>
         <div className="settings-actions">
-          <button
-            type="button"
-            className="modal-btn-cancel"
-            onClick={onClose}
-          >
+          <button type="button" className="modal-btn-cancel" onClick={onClose}>
             Cancelar
           </button>
           <button type="submit" className="modal-btn" disabled={saving}>

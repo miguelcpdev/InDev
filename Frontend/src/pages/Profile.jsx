@@ -305,7 +305,7 @@ export default function Profile() {
               <div className="settings-actions">
                 <button
                   type="button"
-                  className="btn-ghost"
+                  className="btn-ghost btn-cancel"
                   onClick={() => {
                     setForm({
                       bio: "",

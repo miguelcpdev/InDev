@@ -401,7 +401,13 @@ body {
   background: rgba(139, 22, 22, 0.04);
   border-color: var(--border);
 }
-
+.modal-header {
+  display: flex;
+  padding: 0.25rem;
+}
+.modal-header > .request-modal-close {
+  margin-left: auto;
+}
 @keyframes modalFade {
   from {
     opacity: 0;
@@ -595,10 +601,10 @@ body {
   background: var(--bg-3);
   border: 1px solid rgba(255, 215, 0, 0.25);
 }
-[data-theme="light"] .modal-btn{
+[data-theme="light"] .modal-btn {
   background: var(--gold-light);
 }
-[data-theme="light"] .modal-btn:hover{
+[data-theme="light"] .modal-btn:hover {
   background: rgba(215, 165, 30, 0.8);
 }
 .modal-btn:hover {
@@ -1138,16 +1144,49 @@ body {
   background: rgba(255, 80, 80, 0.13);
   border-color: rgba(255, 80, 80, 0.38);
 }
+[data-theme="light"] .nav-logout:hover {
+  background: rgba(255, 80, 80, 0.1);
+  border-color: rgba(130, 22, 22, 0.72);
+  color: var(--text);
+}
 
 .nav-toggle {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
   width: 36px;
   height: 36px;
-  align-items: center;
-  justify-content: center;
   background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.bar {
+  width: 24px;
+  height: 3px;
+  background: black;
+  border-radius: 2px;
+  transition:
+    transform 0.3s ease,
+    opacity 0.25s ease;
+  transform-origin: center;
+}
+
+/* 🔥 ANIMACIÓN PERFECTA */
+.nav-toggle.active .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+  opacity: 200;
+}
+
+.nav-toggle.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active .bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+  opacity: 200;
 }
 
 .bar {
@@ -1171,6 +1210,17 @@ body {
 }
 [data-theme="light"] .nav-drawer {
   background: rgba(210, 210, 205, 0.25);
+}
+.nav-cta.nav-cta--drawer.nav-cta-logout:hover {
+  background: rgba(255, 80, 80, 0.13);
+  border-color: rgba(255, 80, 80, 0.38);
+  color: var(--text);
+}
+
+[data-theme="light"] .nav-cta.nav-cta--drawer.nav-cta-logout:hover {
+  background: rgba(255, 80, 80, 0.1);
+  border-color: rgba(130, 22, 22, 0.72);
+  color: var(--text);
 }
 
 .nav-cta--drawer {
@@ -2247,9 +2297,9 @@ body {
 .auth-submit {
   padding: 0.5rem 1rem;
   background: var(--gold);
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--font-pixel);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.06em;
   color: #111;
   cursor: pointer;
@@ -2317,7 +2367,21 @@ body {
   object-fit: cover;
   object-position: 50% 35%;
 }
-
+[data-theme="light"] .profile-banner-overlay {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(16, 13, 11, 0.1) 0%,
+      rgba(16, 13, 11, 0.32) 48%,
+      rgba(16, 13, 11, 0.7) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(16, 13, 11, 0.58) 0%,
+      rgba(16, 13, 11, 0.32) 48%,
+      rgba(16, 13, 11, 0.08) 100%
+    );
+}
 .profile-banner-overlay {
   position: absolute;
   inset: 0;
@@ -3265,14 +3329,25 @@ body {
 
 .ranking-board {
   border-top: 1px solid var(--border);
+  justify-content: start;
+  display: flex;
 }
 
 .ranking-board-inner {
+  width: 100svw;
   max-width: 1320px;
-  margin: 0 auto;
   padding: 0 1rem;
 }
-
+.btn-ghost.btn-cancel {
+  color: var(--muted);
+  font-family: var(--font-pixel);
+  font-weight: 500;
+  border-color: var(--border);
+}
+[data-theme="light"] .btn-ghost.btn-cancel:hover {
+  border-color: rgb(154, 151, 148);
+  background-color: rgba(150, 150, 145, 0.1);
+}
 .ranking-rules {
   border-top: 1px solid var(--border);
 }
@@ -3842,10 +3917,8 @@ body {
 }
 
 .settings-form::-webkit-scrollbar-thumb {
-border-radius: 5px;
+  border-radius: 5px;
 }
-
-
 
 .settings-field {
   display: flex;
@@ -4104,13 +4177,13 @@ border-radius: 5px;
   .divider::before {
     content: "";
     display: block;
-    width: 325px;
+    width: 270px;
     height: 28px;
 
     background-size:
-      325px 6px,
       270px 6px,
-      185px 6px;
+      200px 6px,
+      150px 6px;
 
     background-position:
       0 0,
@@ -4124,7 +4197,6 @@ border-radius: 5px;
       linear-gradient(var(--teal), var(--teal)),
       linear-gradient(var(--ember), var(--ember));
   }
-
   .project-tabs-inner {
     justify-content: center;
   }
@@ -4162,6 +4234,29 @@ border-radius: 5px;
 ══════════════════════════════════════════════ */
 
 @media (min-width: 768px) {
+  .divider::before {
+    content: "";
+    display: block;
+    width: 330px;
+    height: 28px;
+
+    background-size:
+      330px 6px,
+      260px 6px,
+      185px 6px;
+
+    background-position:
+      0 0,
+      0 10px,
+      0 20px;
+
+    background-repeat: no-repeat;
+
+    background-image:
+      linear-gradient(var(--gold), var(--gold)),
+      linear-gradient(var(--teal), var(--teal)),
+      linear-gradient(var(--ember), var(--ember));
+  }
   .request-modal {
     max-width: 520px;
   }
@@ -4328,6 +4423,9 @@ border-radius: 5px;
     width: 140px;
     height: 140px;
   }
+  .nav-toggle {
+    display: none;
+  }
   .profile-reviews-inner,
   .profile-cta-inner,
   .projects-results,
@@ -4358,7 +4456,25 @@ border-radius: 5px;
     grid-template-columns: 140px 1fr;
     gap: 1rem;
   }
+  .nav-links {
+    display: flex;
+    margin: 0 auto;
+    gap: 0.1rem;
+  }
+  .nav-cta:not(.nav-cta--drawer),
+  .nav-user-name,
+  .nav-logout {
+    display: inline-flex;
+    margin-left: 0.95rem;
+  }
 
+  .nav-user-name {
+    display: block;
+    max-width: 120px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-right: 1.25rem;
+  }
   .footer-hero {
     height: 50vh;
   }
@@ -4416,23 +4532,6 @@ border-radius: 5px;
     white-space: nowrap;
   }
 
-  .nav-cta:not(.nav-cta--drawer),
-  .nav-user-name,
-  .nav-logout {
-    display: inline-flex;
-    margin-left: 0.95rem;
-  }
-
-  .nav-user-name {
-    display: block;
-    max-width: 120px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    margin-right: 1.25rem;
-  }
-  .nav-toggle {
-    display: none;
-  }
   .cover-wrapper,
   .cover-item {
     position: relative;
@@ -4871,7 +4970,7 @@ border-radius: 5px;
 
 /* ranking-board: el padding está en el div hijo, aquí lo añadimos para alinear el separador */
 .ranking-board {
-  padding: 0 2.5rem;
+  padding: 0rem;
 }
 /* el dual-section dentro ya tiene padding-top: 6rem, lo suprimimos para no duplicar el hueco */
 .ranking-board .dual-section {
@@ -4913,15 +5012,26 @@ border-radius: 5px;
 }
 
 /* 8 · Glow analógico en el título hero */
-.hero-line:first-child {
+[data-theme="light"] .hero-line:first-child {
   text-shadow:
-    0 0 40px rgba(249, 90, 46, 0.251),
-    0 0 80px rgba(255, 79, 30, 0.2);
+    0 0 40px rgba(249, 90, 46, 0.2),
+    0 0 80px rgba(255, 79, 30, 0.1);
 }
-.hero-line:last-child {
+[data-theme="light"] .hero-line:last-child {
   text-shadow:
-    0 0 40px rgba(241, 191, 80, 0.25),
-    0 0 90px rgba(241, 191, 80, 0.2);
+    0 0 40px rgba(241, 191, 80, 0.2),
+    0 0 90px rgba(241, 191, 80, 0.1);
+}
+/* 8 · Glow analógico en el título hero */
+[data-theme="dark"] .hero-line:first-child {
+  text-shadow:
+    0 0 40px rgba(249, 215, 46, 0.1),
+    0 0 80px rgba(255, 184, 30, 0.05);
+}
+[data-theme="dark"] .hero-line:last-child {
+  text-shadow:
+    0 0 40px rgba(241, 191, 80, 0.2),
+    0 0 90px rgba(241, 191, 80, 0.1);
 }
 
 /* 9 · Regla de cita — ash (terracota oscuro) */

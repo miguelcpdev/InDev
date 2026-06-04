@@ -176,7 +176,7 @@ h3 {
 }
 
 [data-theme="light"] *::-webkit-scrollbar-track {
-  background: transparent; /* o var(--bg-2) */
+  background: transparent; 
 }
 
 [data-theme="light"] *::-webkit-scrollbar-thumb {
@@ -246,7 +246,6 @@ h3 {
     gap: 0.35rem;
     padding: 0.65rem 1.4rem;
     border: 1.5px solid rgba(255, 255, 255, 0.22);
-    border-radius: var(--r-pill);
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -327,7 +326,6 @@ h3 {
     gap: 0.3rem;
     padding: 0.55rem 1.2rem;
     border: 1.4px solid rgba(255, 255, 255, 0.22);
-    border-radius: var(--r-pill);
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.04em;
