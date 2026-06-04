@@ -27,17 +27,6 @@ export default function Modal({ open, onClose, title, children, size }) {
         aria-label={typeof title === "string" ? title : undefined}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="modal-head">
-          {title && <h2 className="modal-title">{title}</h2>}
-          <button
-            type="button"
-            className="modal-close"
-            aria-label="Cerrar"
-            onClick={onClose}
-          >
-            ×
-          </button>
-        </div>
         <div className="modal-body">{children}</div>
       </div>
     </div>

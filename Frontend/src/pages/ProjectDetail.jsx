@@ -499,8 +499,8 @@ export default function ProjectDetail() {
       )}
 
       {requestModal && (
-        <div className="request-modal-overlay">
-          <div className="request-modal">
+        <div className="request-modal-overlay" onClick={()=> setRequestModal(false)}>
+          <div className="request-modal" onClick={(e)=> e.stopPropagation()}>
             <div className="request-modal-header">
               <h2 className="request-modal-title">Solicitudes</h2>
 

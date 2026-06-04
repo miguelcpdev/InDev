@@ -1,7 +1,11 @@
 import axiosConfig from "./axiosConfig";
 
 // GET /project?page&limit&projectStatus  → ProjectResponse[]
-export const getProjects = async ({ page = 0, limit = 10, projectStatus } = {}) => {
+export const getProjects = async ({
+  page = 0,
+  limit = 10,
+  projectStatus,
+} = {}) => {
   const params = { page, limit };
   if (projectStatus) params.projectStatus = projectStatus;
   const { data } = await axiosConfig.get("/project", { params });
@@ -31,9 +35,16 @@ export const getMostRatedProjects = async () => {
 // POST /project (multipart: data + file opcional)  → ProjectResponse
 export const createProject = async (data, file) => {
   const formData = new FormData();
-  formData.append("data", new Blob([JSON.stringify(data)], { type: "application/json" }));
+  formData.append(
+    "data",
+    new Blob([JSON.stringify(data)], { type: "application/json" }),
+  );
   if (file) formData.append("file", file);
-  const { data: response } = await axiosConfig.post("/project", formData);
+  const { data: response } = await axiosConfig.post("/project", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
   return response;
 };
 
@@ -52,6 +63,9 @@ export const deleteProject = async (userId, projectId) => {
 export const updateProjectImage = async (userId, projectId, file) => {
   const formData = new FormData();
   formData.append("file", file);
-  const { data } = await axiosConfig.post(`/project/${userId}/${projectId}`, formData);
+  const { data } = await axiosConfig.post(
+    `/project/${userId}/${projectId}`,
+    formData,
+  );
   return data;
 };

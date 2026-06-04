@@ -9,7 +9,6 @@ import ProjectDetail from "../pages/ProjectDetail";
 import PostDetail from "../pages/PostDetail";
 import Ranking from "../pages/Ranking";
 import Register from "../pages/Register";
-import PostDetail from "../pages/PostDetail";
 
 export default function AppRouter() {
   return (
