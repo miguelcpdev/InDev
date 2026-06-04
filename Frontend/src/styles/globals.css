@@ -3,20 +3,26 @@
 ───────────────────────────────────────── */
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap");
 
-/* ─────────────────────────────────────────
-   DESIGN TOKENS — tema oscuro original
-───────────────────────────────────────── */
 :root {
   --font-pixel: "Oswald", sans-serif;
   --font-serif: "Georgia", "Times New Roman", serif;
   --font-sans: "Segoe UI", system-ui, sans-serif;
-
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-pill: 6px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t: 0.22s var(--ease);
+}
+/* ─────────────────────────────────────────
+   DESIGN TOKENS — tema oscuro original
+───────────────────────────────────────── */
+:root[data-theme="dark"] {
   --gold: #f1bf50;
   --gold-light: #f7dfa0;
   --ember: #d34a24;
   --ash: #ab1a06;
   --teal: #4c7d8b;
-
   --bg: #161412;
   --bg-2: #1e1b18;
   --bg-3: #252119;
@@ -25,16 +31,40 @@
   --text: rgba(246, 242, 233, 0.85);
   --muted: rgba(235, 226, 209, 0.6);
   --dim: rgba(232, 221, 200, 0.22);
-
-  --r-sm: 6px;
-  --r-md: 12px;
-  --r-lg: 20px;
-  --r-pill: 6px;
-
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --t: 0.22s var(--ease);
-
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="light"] {
+  /* colores base */
+  --bg: #f6f5f2;
+  --bg-2: #ffffff;
+  --bg-3: #f0eee9;
+  --surface: rgba(255, 255, 255, 0.9);
+
+  --text: rgba(5, 5, 2, 0.95);
+  --muted: rgba(40, 35, 25, 0.75);
+  --dim: rgba(30, 25, 15, 0.5);
+
+  --border: rgba(0, 0, 0, 0.085);
+
+  --gold: #d3a02a;
+  --gold-light: #e6c76a;
+
+  --ember: #b9421e;
+  --ash: #8f1404;
+
+  --teal: #237e94;
+
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+* {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    fill 0.3s ease;
 }
 
 /* ─────────────────────────────────────────
@@ -112,6 +142,13 @@ h3 {
     border-color var(--t),
     color var(--t),
     background var(--t);
+}
+[data-theme="light"] .btn-ghost {
+  color: rgba(233, 231, 220, 0.8);
+}
+[data-theme="light"] .btn-ghost.btn-modal {
+  color: var(--dim);
+  border-color: var(--dim);
 }
 .btn-ghost:hover {
   border-color: var(--gold);

@@ -1,7 +1,6 @@
 services:
   postgres:
     image: postgres:15
-    container_name: indev_postgres
     restart: always
     environment:
       POSTGRES_DB: indev
@@ -19,13 +18,15 @@ services:
 
   backend:
     build:
-      context: .
+      context: ./Backend
       dockerfile: Dockerfile
-    container_name: indev_backend
     restart: always
     depends_on:
       postgres:
         condition: service_healthy
+    env_file:
+      - path: ./Backend/.env
+        required: false
     environment:
       SUPABASE_DB_URL: jdbc:postgresql://postgres:5432/indev
       SUPABASE_DB_USERNAME: postgres

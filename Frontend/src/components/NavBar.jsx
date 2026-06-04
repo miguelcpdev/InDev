@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { useTheme } from "../hooks/useTheme";
 
 const NAV_LINKS = [
   { to: "/", label: "INICIO", end: true },
@@ -12,6 +13,7 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
   const closeMenu = () => setIsMenuOpen(false);
 
   const handleLogout = async () => {
@@ -20,7 +22,8 @@ export default function Navbar() {
     navigate("/");
   };
 
-  const getLinkClass = ({ isActive }) => `nav-link${isActive ? " nav-link--active" : ""}`;
+  const getLinkClass = ({ isActive }) =>
+    `nav-link${isActive ? " nav-link--active" : ""}`;
 
   return (
     <header className="navbar">
@@ -46,6 +49,12 @@ export default function Navbar() {
         </ul>
 
         <div className="nav-right">
+          <button className={`theme-toggle ${theme}`} onClick={toggleTheme}>
+            <span
+              className={`theme-icon ${theme === "light" ? "moon" : "sun"}`}
+            />
+          </button>
+
           {isAuthenticated ? (
             <div className="nav-user-name">
               <NavLink
