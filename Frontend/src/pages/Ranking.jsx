@@ -58,7 +58,6 @@ export default function Ranking() {
                   {ranked.map((p, i) => (
                     <Link
                       key={p.id}
-                      ink
                       to={`/projects/${p.id}`}
                       state={{ project: p }}
                       className="ranking-row ranking-row--full"
@@ -76,13 +75,13 @@ export default function Ranking() {
                         />
                       </div>
                       <div className="ranking-info">
-                        <Link
+                        <p
                           to={`/projects/${p.id}`}
                           state={{ project: p }}
                           className="ranking-title"
                         >
                           {p.projectName}
-                        </Link>
+                        </p>
                         <span className="ranking-studio">{p.owner}</span>
                         <div className="ranking-status">
                           <StatusChip statusId={p.projectStatus} size="sm" />
@@ -105,7 +104,6 @@ export default function Ranking() {
                     {recent.map((p, i) => (
                       <Link
                         key={p.id}
-                        ink
                         to={`/projects/${p.id}`}
                         state={{ project: p }}
                         className="ranking-row ranking-row--full"
@@ -123,13 +121,13 @@ export default function Ranking() {
                           />
                         </div>
                         <div className="ranking-info">
-                          <Link
+                          <p
                             to={`/projects/${p.id}`}
                             state={{ project: p }}
                             className="ranking-title"
                           >
                             {p.projectName}
-                          </Link>
+                          </p>
                           <span className="ranking-studio">{p.owner}</span>
                         </div>
                         <span className="ranking-votes ranking-votes--dim">

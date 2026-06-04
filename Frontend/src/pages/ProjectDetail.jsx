@@ -14,7 +14,7 @@ import {
 import { addPoints } from "../api/pointsService";
 import {
   createJoinRequest,
-  getRequests,
+  getRequestsByProject,
   handleRequest,
 } from "../api/collabService";
 import { SEARCHING_POST_TYPES } from "../data/constants";
@@ -109,7 +109,7 @@ export default function ProjectDetail() {
   useEffect(() => {
     if (!isOwner || !user?.id || !project?.id) return;
     let alive = true;
-    getRequests(user.id, project.id)
+    getRequestsByProject(user.id, project.id)
       .then((reqs) => {
         if (alive) setRequests(Array.isArray(reqs) ? reqs : []);
       })
@@ -279,7 +279,7 @@ export default function ProjectDetail() {
             >
               ★ Votar
             </button>
-            {isAuthenticated && !isOwner && (
+            {isAuthenticated && !isOwner && !members.includes(user?.name) && (
               <button
                 type="button"
                 className="btn-pixel btn-request"
@@ -513,7 +513,7 @@ export default function ProjectDetail() {
                 ×
               </button>
             </div>
-
+            <div className="divider"></div>
             {requests.length === 0 ? (
               <div className="request-modal-empty">
                 <p className="request-modal-empty-title">

@@ -1454,6 +1454,12 @@ components:
             - PENDING
             - ACCEPTED
             - REJECTED
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
         userInfo:
           type: object
           properties:
@@ -1473,6 +1479,8 @@ components:
               type: integer
               format: int64
             projectName:
+              type: string
+            owner:
               type: string
 
     JoinResponseList:
