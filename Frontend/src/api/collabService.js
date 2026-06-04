@@ -15,6 +15,13 @@ export const getRequests = async (userId, projectId) => {
   return data;
 };
 
+// GET /requests/{userId}  → JoinResponse[]
+// (solicitudes hechas por el propio usuario, con su estado)
+export const getMyRequests = async (userId) => {
+  const { data } = await axiosConfig.get(`/requests/${userId}`);
+  return data;
+};
+
 // POST /requests  → 204  (operation: ACCEPT | REJECT)
 export const handleRequest = async ({ id, userId, operation }) => {
   await axiosConfig.post("/requests", { id, userId, operation });
