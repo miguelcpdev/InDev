@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import ProjectCard from "../components/ProjectCard";
+import ProjectFormModal from "../components/ProjectFormModal";
 import { getProjects, searchProjects } from "../api/projectsService";
 import { PROJECT_STATUS_LIST } from "../data/constants";
+import { useAuth } from "../hooks/useAuth";
 
 const PAGE_SIZE = 12;
 
@@ -11,6 +13,7 @@ const STATUS_FILTERS = [
 ];
 
 export default function Projects() {
+  const { user, isAuthenticated } = useAuth();
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [items, setItems] = useState([]);
@@ -18,6 +21,7 @@ export default function Projects() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [hasMore, setHasMore] = useState(true);
+  const [createOpen, setCreateOpen] = useState(false);
   const debounceRef = useRef(null);
 
   const fetchPage = useCallback(
@@ -75,7 +79,15 @@ export default function Projects() {
         <div className="projects-header-inner">
           <p className="eyebrow">Descubrimiento</p>
           <h1 className="page-title">Proyectos indie en desarrollo</h1>
-          
+          {isAuthenticated && (
+            <button
+              type="button"
+              className="btn-pixel"
+              onClick={() => setCreateOpen(true)}
+            >
+              + Crear proyecto
+            </button>
+          )}
         </div>
       </header>
 
@@ -155,6 +167,13 @@ export default function Projects() {
           </div>
         )}
       </section>
+
+      <ProjectFormModal
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        userId={user?.id}
+        onSaved={(created) => setItems((prev) => [created, ...prev])}
+      />
     </main>
   );
 }
