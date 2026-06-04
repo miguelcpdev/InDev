@@ -2,11 +2,16 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import PointsBadge from "../components/PointsBadge";
 import ProjectCard from "../components/ProjectCard";
+import Modal from "../components/Modal";
+import StatusChip from "../components/StatusChip";
+import ProjectFormModal from "../components/ProjectFormModal";
+import AvatarModal from "../components/AvatarModal";
 import { getProfile, updateProfile } from "../api/profileService";
-import { uploadAvatar } from "../api/usersService";
 import { getFavorites } from "../api/favoritesService";
+import { getMyRequests } from "../api/collabService";
 import { PROFILE_TAGS, PROFILE_TAG_LABEL } from "../data/constants";
 import { useAuth } from "../hooks/useAuth";
+import { useToast } from "../hooks/useToast";
 
 const TABS = [
   { id: "owned", label: "Mis proyectos" },
@@ -17,12 +22,23 @@ const TABS = [
 export default function Profile() {
   const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const toast = useToast();
   const [profile, setProfile] = useState(null);
   const [favorites, setFavorites] = useState([]);
   const [activeTab, setActiveTab] = useState("owned");
   const [form, setForm] = useState({ bio: "", profileTags: [], externalUrl: "" });
   const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState("");
+  const [myRequests, setMyRequests] = useState([]);
+  const [requestsOpen, setRequestsOpen] = useState(false);
+  const [createProjectOpen, setCreateProjectOpen] = useState(false);
+  const [avatarOpen, setAvatarOpen] = useState(false);
+
+  const reloadProfile = () => {
+    if (!user?.id) return;
+    getProfile(user.id)
+      .then(setProfile)
+      .catch(() => {});
+  };
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -43,6 +59,9 @@ export default function Profile() {
     getFavorites(user.id)
       .then((favs) => setFavorites(Array.isArray(favs) ? favs : []))
       .catch(() => setFavorites([]));
+    getMyRequests(user.id)
+      .then((reqs) => setMyRequests(Array.isArray(reqs) ? reqs : []))
+      .catch(() => setMyRequests([]));
   }, [isAuthenticated, navigate, user?.id]);
 
   const displayUser = profile?.user ?? user;
@@ -63,7 +82,6 @@ export default function Profile() {
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
-    setNotice("");
     try {
       const body = {
         bio: form.bio,
@@ -75,25 +93,11 @@ export default function Profile() {
       };
       const updated = await updateProfile(user.id, body);
       setProfile(updated);
-      setNotice("Perfil actualizado.");
+      toast.success("Perfil actualizado.");
     } catch {
-      setNotice("No se pudo guardar el perfil.");
+      toast.error("No se pudo guardar el perfil.");
     } finally {
       setSaving(false);
-    }
-  };
-
-  const handleAvatar = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setNotice("");
-    try {
-      await uploadAvatar(user.id, file);
-      const refreshed = await getProfile(user.id);
-      setProfile(refreshed);
-      setNotice("Avatar actualizado.");
-    } catch {
-      setNotice("No se pudo subir el avatar.");
     }
   };
 
@@ -107,7 +111,12 @@ export default function Profile() {
           <div className="profile-banner-overlay" />
         </div>
         <div className="profile-banner-content">
-          <div className="profile-avatar">
+          <button
+            type="button"
+            className="profile-avatar profile-avatar--editable"
+            onClick={() => setAvatarOpen(true)}
+            aria-label="Cambiar avatar"
+          >
             {avatarUrl ? (
               <img
                 src={avatarUrl}
@@ -117,7 +126,10 @@ export default function Profile() {
             ) : (
               <span className="profile-avatar-initial">{initial}</span>
             )}
-          </div>
+            <span className="profile-avatar-edit" aria-hidden="true">
+              ✎
+            </span>
+          </button>
           <div className="profile-banner-info">
             <p className="profile-eyebrow">{displayUser?.userType}</p>
             <h1 className="profile-username">{displayName}</h1>
@@ -133,6 +145,18 @@ export default function Profile() {
               </div>
             )}
           </div>
+          <button
+            type="button"
+            className="bell-btn profile-requests-btn"
+            onClick={() => setRequestsOpen(true)}
+            aria-label={`Mis solicitudes (${myRequests.length})`}
+            title="Mis solicitudes de entrada"
+          >
+            ✉
+            {myRequests.length > 0 && (
+              <span className="bell-badge">{myRequests.length}</span>
+            )}
+          </button>
         </div>
       </div>
 
@@ -174,6 +198,13 @@ export default function Profile() {
           <>
             <div className="profile-section-head">
               <h2 className="section-heading">Tus proyectos</h2>
+              <button
+                type="button"
+                className="btn-pixel"
+                onClick={() => setCreateProjectOpen(true)}
+              >
+                + Crear proyecto
+              </button>
             </div>
             {ownedProjects.length === 0 ? (
               <div className="empty-state">
@@ -220,17 +251,7 @@ export default function Profile() {
             <div className="profile-section-head">
               <h2 className="section-heading">Ajustes</h2>
             </div>
-            {notice && <p className="auth-error">{notice}</p>}
             <form className="settings-form" onSubmit={handleSave}>
-              <div className="settings-field">
-                <label className="auth-label">Avatar</label>
-                <input
-                  className="auth-input"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleAvatar}
-                />
-              </div>
               <div className="settings-field">
                 <label className="auth-label">Biografía</label>
                 <textarea
@@ -299,6 +320,44 @@ export default function Profile() {
           </>
         )}
       </section>
+
+      <ProjectFormModal
+        open={createProjectOpen}
+        onClose={() => setCreateProjectOpen(false)}
+        userId={user?.id}
+        onSaved={reloadProfile}
+      />
+
+      <AvatarModal
+        open={avatarOpen}
+        onClose={() => setAvatarOpen(false)}
+        userId={user?.id}
+        currentAvatarUrl={avatarUrl}
+        onUploaded={reloadProfile}
+      />
+
+      <Modal
+        open={requestsOpen}
+        onClose={() => setRequestsOpen(false)}
+        title="Mis solicitudes"
+      >
+        {myRequests.length === 0 ? (
+          <p className="page-sub">Aún no has enviado ninguna solicitud.</p>
+        ) : (
+          <div className="request-list">
+            {myRequests.map((r) => (
+              <article key={r.id} className="request-row">
+                <div className="request-row-info">
+                  <span className="request-row-name">
+                    {r.projectInfo?.projectName ?? "Proyecto"}
+                  </span>
+                </div>
+                <StatusChip statusId={r.status} kind="request" size="md" />
+              </article>
+            ))}
+          </div>
+        )}
+      </Modal>
     </main>
   );
 }

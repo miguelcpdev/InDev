@@ -1,11 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import CollabRequestItem from "../components/CollabRequestItem";
 import PublicationItem from "../components/PublicationItem";
 import StatusChip from "../components/StatusChip";
+import Modal from "../components/Modal";
+import ProjectFormModal from "../components/ProjectFormModal";
+import PostFormModal from "../components/PostFormModal";
+import ConfirmModal from "../components/ConfirmModal";
 import { useAuth } from "../hooks/useAuth";
-import { getProjects } from "../api/projectsService";
-import { getPostsByProjectId } from "../api/publicationsService";
+import { useToast } from "../hooks/useToast";
+import { getProjects, deleteProject } from "../api/projectsService";
+import { getPostsByProjectId, deletePost } from "../api/publicationsService";
 import {
   addFavorite,
   getFavorites,
@@ -51,15 +56,22 @@ async function findProjectById(id) {
 export default function ProjectDetail() {
   const { id } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
+  const toast = useToast();
 
   const [project, setProject] = useState(location.state?.project ?? null);
   const [posts, setPosts] = useState([]);
   const [requests, setRequests] = useState([]);
   const [tab, setTab] = useState("devlogs");
   const [following, setFollowing] = useState(false);
-  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(!location.state?.project);
+  const [requestsOpen, setRequestsOpen] = useState(false);
+  const [editProjectOpen, setEditProjectOpen] = useState(false);
+  const [deleteProjectOpen, setDeleteProjectOpen] = useState(false);
+  const [postFormOpen, setPostFormOpen] = useState(false);
+  const [editingPost, setEditingPost] = useState(null);
+  const [deletingPost, setDeletingPost] = useState(null);
 
   const isOwner = useMemo(
     () => Boolean(project && user?.name && project.owner === user.name),
@@ -119,7 +131,7 @@ export default function ProjectDetail() {
 
   const toggleFavorite = async () => {
     if (!isAuthenticated || !user?.id || !project?.id) {
-      setNotice("Inicia sesión para seguir proyectos.");
+      toast.info("Inicia sesión para seguir proyectos.");
       return;
     }
     try {
@@ -131,34 +143,34 @@ export default function ProjectDetail() {
         setFollowing(true);
       }
     } catch {
-      setNotice("No se pudo actualizar favoritos.");
+      toast.error("No se pudo actualizar favoritos.");
     }
   };
 
   const vote = async () => {
     if (!isAuthenticated || !user?.id || !project?.id) {
-      setNotice("Inicia sesión para votar.");
+      toast.info("Inicia sesión para votar.");
       return;
     }
     try {
       await addPoints({ quantity: 1, userId: user.id, projectId: project.id });
       setProject((p) => ({ ...p, points: (p.points ?? 0) + 1 }));
-      setNotice("¡Punto añadido!");
+      toast.success("¡Punto añadido!");
     } catch {
-      setNotice("No puedes dar puntos a este proyecto.");
+      toast.error("No puedes dar puntos a este proyecto.");
     }
   };
 
   const requestJoin = async () => {
     if (!isAuthenticated || !user?.id || !project?.id) {
-      setNotice("Inicia sesión para solicitar unirte.");
+      toast.info("Inicia sesión para solicitar unirte.");
       return;
     }
     try {
       await createJoinRequest(user.id, project.id);
-      setNotice("Solicitud enviada al equipo.");
+      toast.success("Solicitud enviada al equipo.");
     } catch (err) {
-      setNotice(
+      toast.error(
         err?.response?.status === 400
           ? "Ya enviaste una solicitud o ya eres miembro."
           : "No se pudo enviar la solicitud.",
@@ -170,9 +182,39 @@ export default function ProjectDetail() {
     try {
       await handleRequest({ id: requestId, userId: user.id, operation });
       setRequests((prev) => prev.filter((r) => r.id !== requestId));
+      toast.success(operation === "ACCEPT" ? "Solicitud aceptada." : "Solicitud rechazada.");
     } catch {
-      setNotice("No se pudo procesar la solicitud.");
+      toast.error("No se pudo procesar la solicitud.");
     }
+  };
+
+  const confirmDeleteProject = async () => {
+    try {
+      await deleteProject(user.id, project.id);
+      toast.success("Proyecto eliminado.");
+      setDeleteProjectOpen(false);
+      navigate("/projects");
+    } catch {
+      toast.error("No se pudo eliminar el proyecto.");
+    }
+  };
+
+  const confirmDeletePost = async () => {
+    if (!deletingPost) return;
+    try {
+      await deletePost(user.id, deletingPost.id);
+      setPosts((prev) => prev.filter((p) => p.id !== deletingPost.id));
+      toast.success("Publicación eliminada.");
+    } catch {
+      toast.error("No se pudo eliminar la publicación.");
+    } finally {
+      setDeletingPost(null);
+    }
+  };
+
+  const refreshPosts = async () => {
+    const list = await getPostsByProjectId(project?.id ?? id).catch(() => []);
+    setPosts(Array.isArray(list) ? list : []);
   };
 
   if (loading) {
@@ -227,6 +269,20 @@ export default function ProjectDetail() {
             </p>
           </div>
           <div className="project-banner-actions">
+            {isOwner && (
+              <button
+                type="button"
+                className="bell-btn"
+                onClick={() => setRequestsOpen(true)}
+                aria-label={`Solicitudes de entrada (${requests.length})`}
+                title="Solicitudes de entrada"
+              >
+                🔔
+                {requests.length > 0 && (
+                  <span className="bell-badge">{requests.length}</span>
+                )}
+              </button>
+            )}
             <button
               type="button"
               className={`btn-pixel${following ? " btn-pixel--active" : ""}`}
@@ -246,15 +302,27 @@ export default function ProjectDetail() {
                 Solicitar unirse
               </button>
             )}
+            {isOwner && (
+              <>
+                <button
+                  type="button"
+                  className="btn-pixel"
+                  onClick={() => setEditProjectOpen(true)}
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  className="btn-pixel btn-pixel--danger"
+                  onClick={() => setDeleteProjectOpen(true)}
+                >
+                  Eliminar
+                </button>
+              </>
+            )}
           </div>
         </div>
       </header>
-
-      {notice && (
-        <p className="auth-error" style={{ textAlign: "center" }}>
-          {notice}
-        </p>
-      )}
 
       <div className="project-stats-bar">
         <div className="project-stats-inner">
@@ -297,66 +365,51 @@ export default function ProjectDetail() {
 
       <section className="project-tab-content">
         {tab === "devlogs" && (
-          <div className="publication-list publication-list--detail">
-            {posts.length === 0 ? (
-              <div className="empty-state">
-                <p className="empty-state-title">Aún no hay publicaciones.</p>
-                <p className="empty-state-sub">
-                  El equipo todavía está preparando su primer devlog.
-                </p>
+          <>
+            {isOwner && (
+              <div className="profile-section-head">
+                <h2 className="section-heading">Publicaciones</h2>
+                <button
+                  type="button"
+                  className="btn-pixel"
+                  onClick={() => {
+                    setEditingPost(null);
+                    setPostFormOpen(true);
+                  }}
+                >
+                  + Nueva publicación
+                </button>
               </div>
-            ) : (
-              posts.map((p) => (
-                <PublicationItem
-                  key={p.id}
-                  publication={p}
-                  showProject={false}
-                />
-              ))
             )}
-          </div>
+            <div className="publication-list publication-list--detail">
+              {posts.length === 0 ? (
+                <div className="empty-state">
+                  <p className="empty-state-title">Aún no hay publicaciones.</p>
+                  <p className="empty-state-sub">
+                    El equipo todavía está preparando su primer devlog.
+                  </p>
+                </div>
+              ) : (
+                posts.map((p) => (
+                  <PublicationItem
+                    key={p.id}
+                    publication={p}
+                    showProject={false}
+                    canManage={isOwner}
+                    onEdit={() => {
+                      setEditingPost(p);
+                      setPostFormOpen(true);
+                    }}
+                    onDelete={() => setDeletingPost(p)}
+                  />
+                ))
+              )}
+            </div>
+          </>
         )}
 
         {tab === "collab" && (
           <>
-            {isOwner && (
-              <div className="profile-section-head">
-                <h2 className="section-heading">Solicitudes pendientes</h2>
-              </div>
-            )}
-            {isOwner && (
-              <div className="collab-grid" style={{ marginBottom: "2rem" }}>
-                {requests.length === 0 ? (
-                  <p className="page-sub">No hay solicitudes pendientes.</p>
-                ) : (
-                  requests.map((r) => (
-                    <article key={r.id} className="collab-item">
-                      <div className="collab-item-head">
-                        <span className="collab-role">{r.userInfo?.name}</span>
-                      </div>
-                      <p className="collab-summary">{r.userInfo?.email}</p>
-                      <div className="collab-meta">
-                        <button
-                          type="button"
-                          className="collab-apply"
-                          onClick={() => resolveRequest(r.id, "ACCEPT")}
-                        >
-                          Aceptar
-                        </button>
-                        <button
-                          type="button"
-                          className="btn-ghost"
-                          onClick={() => resolveRequest(r.id, "REJECT")}
-                        >
-                          Rechazar
-                        </button>
-                      </div>
-                    </article>
-                  ))
-                )}
-              </div>
-            )}
-
             <div className="collab-grid">
               {collabPosts.length === 0 ? (
                 <div className="empty-state">
@@ -447,6 +500,84 @@ export default function ProjectDetail() {
           </article>
         )}
       </section>
+
+      {isOwner && (
+        <Modal
+          open={requestsOpen}
+          onClose={() => setRequestsOpen(false)}
+          title="Solicitudes de entrada"
+        >
+          {requests.length === 0 ? (
+            <p className="page-sub">No hay solicitudes pendientes.</p>
+          ) : (
+            <div className="request-list">
+              {requests.map((r) => (
+                <article key={r.id} className="request-row">
+                  <div className="request-row-info">
+                    <span className="request-row-name">{r.userInfo?.name}</span>
+                    <span className="request-row-sub">{r.userInfo?.email}</span>
+                  </div>
+                  <div className="request-row-actions">
+                    <button
+                      type="button"
+                      className="collab-apply"
+                      onClick={() => resolveRequest(r.id, "ACCEPT")}
+                    >
+                      Aceptar
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      onClick={() => resolveRequest(r.id, "REJECT")}
+                    >
+                      Rechazar
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </Modal>
+      )}
+
+      {isOwner && (
+        <>
+          <ProjectFormModal
+            open={editProjectOpen}
+            onClose={() => setEditProjectOpen(false)}
+            project={project}
+            userId={user.id}
+            onSaved={(updated) => setProject((p) => ({ ...p, ...updated }))}
+          />
+          <PostFormModal
+            open={postFormOpen}
+            onClose={() => setPostFormOpen(false)}
+            post={editingPost}
+            projectId={project.id}
+            userId={user.id}
+            onSaved={refreshPosts}
+          />
+          <ConfirmModal
+            open={deleteProjectOpen}
+            onClose={() => setDeleteProjectOpen(false)}
+            onConfirm={confirmDeleteProject}
+            title="Eliminar proyecto"
+            message={`¿Seguro que quieres eliminar "${project.projectName}"? Esta acción no se puede deshacer.`}
+          />
+        </>
+      )}
+
+      <ConfirmModal
+        open={Boolean(deletingPost)}
+        onClose={() => setDeletingPost(null)}
+        onConfirm={confirmDeletePost}
+        title="Eliminar publicación"
+        message={
+          deletingPost
+            ? `¿Seguro que quieres eliminar "${deletingPost.subject}"?`
+            : ""
+        }
+      />
     </main>
   );
 }
