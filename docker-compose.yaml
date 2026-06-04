@@ -24,6 +24,9 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    env_file:
+      - path: ./Backend/.env
+        required: false
     environment:
       SUPABASE_DB_URL: jdbc:postgresql://postgres:5432/indev
       SUPABASE_DB_USERNAME: postgres
