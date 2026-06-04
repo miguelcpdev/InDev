@@ -155,7 +155,6 @@ export default function Profile() {
             className="btn-pixel btn-request"
             onClick={() => setUserRequestsModal(true)}
           >
-            Mis solicitudes
             {userRequests.length > 0 && (
               <span className="notif-badge">
                 {userRequests.length > 99 ? "99+" : userRequests.length}
@@ -388,8 +387,8 @@ export default function Profile() {
       )}
 
       {userRequestsModal && (
-        <div className="request-modal-overlay">
-          <div className="request-modal">
+        <div className="request-modal-overlay" onClick={()=> setUserRequestsModal(false)}>
+          <div className="request-modal" onClick={(e) =>e.stopPropagation()}>
             <div className="request-modal-header">
               <h2 className="request-modal-title">Mis solicitudes</h2>
 

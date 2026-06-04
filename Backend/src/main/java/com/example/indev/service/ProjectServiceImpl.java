@@ -86,6 +86,9 @@ public class ProjectServiceImpl implements ProjectService {
             newProject.setProjectImageUrl(url);
         }
         List<User> members = userService.findAllByIdIn(projectRequest.getMembers());
+        if(!members.contains(owner)){
+            members.add(owner);
+        }
         newProject.setMembers(members);
         newProject.setOwner(owner);
         projectRepository.save(newProject);

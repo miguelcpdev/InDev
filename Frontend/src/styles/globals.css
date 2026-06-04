@@ -153,6 +153,41 @@ h3 {
   color: var(--dim);
   border-color: var(--dim);
 }
+
+*::-webkit-scrollbar {
+  width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent; /* o var(--bg-2) */
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  transition: background 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.137);
+}
+
+[data-theme="light"] *::-webkit-scrollbar {
+  width: 8px;
+}
+
+[data-theme="light"] *::-webkit-scrollbar-track {
+  background: transparent; /* o var(--bg-2) */
+}
+
+[data-theme="light"] *::-webkit-scrollbar-thumb {
+  background:  rgba(102, 98, 98, 0.283);
+  transition: background 0.2s ease;
+}
+
+[data-theme="light"] *::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 71, 71, 0.393);
+}
+
 .btn-ghost:hover {
   border-color: var(--gold);
   color: var(--gold);

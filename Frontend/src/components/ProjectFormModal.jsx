@@ -85,12 +85,11 @@ export default function ProjectFormModal({
   };
 
   return (
-    <Modal
-      open={open}
-      onClose={onClose}
-      title={isEdit ? "Editar proyecto" : "Crear proyecto"}
-    >
+    <Modal open={open} onClose={onClose}>
       <form className="settings-form" onSubmit={handleSubmit}>
+        <div className="modal-title">
+          {isEdit ? "Editar proyecto" : "Crear proyecto"}
+        </div>
         <div className="settings-field">
           <label className="auth-label">Nombre</label>
           <input
@@ -106,7 +105,7 @@ export default function ProjectFormModal({
           <label className="auth-label">Descripción</label>
           <textarea
             className="auth-input"
-            rows={4}
+            rows={2}
             value={form.projectDescription}
             onChange={update("projectDescription")}
             placeholder="¿De qué trata tu proyecto?"
@@ -140,7 +139,27 @@ export default function ProjectFormModal({
         </div>
         <div className="settings-field">
           <label className="auth-label">Imagen del proyecto</label>
-          <div className="drop-zone">
+          <div
+            className="drop-zone"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              const file = e.dataTransfer.files?.[0];
+              if (file) setAvatarFile(file);
+            }}
+          >
+            {file ? (
+              <p>{file.name}</p>
+            ) : (
+              <p className="modal-text">
+                Arrastra una imagen o haz{" "}
+                <span
+                  style={{ textDecoration: "underline", cursor: "pointer" }}
+                >
+                  click
+                </span>
+              </p>
+            )}
             <input
               className="auth-input"
               type="file"
@@ -152,12 +171,12 @@ export default function ProjectFormModal({
         <div className="settings-actions">
           <button
             type="button"
-            className="btn-ghost btn-modal"
+            className="modal-btn-cancel"
             onClick={onClose}
           >
             Cancelar
           </button>
-          <button type="submit" className="auth-submit" disabled={saving}>
+          <button type="submit" className="modal-btn" disabled={saving}>
             {saving
               ? "Guardando…"
               : isEdit
