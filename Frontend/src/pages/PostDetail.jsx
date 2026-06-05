@@ -23,6 +23,20 @@ export default function PostDetail() {
   const [fetched, setFetched] = useState(null);
   const [loading, setLoading] = useState(!statePost);
   const post = statePost ?? fetched;
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const openViewer = (index) => {
+    setActiveIndex(index);
+    setViewerOpen(true);
+  };
+
+  const closeViewer = () => setViewerOpen(false);
+
+  const next = () => setActiveIndex((i) => (i + 1) % files.length);
+
+  const prev = () =>
+    setActiveIndex((i) => (i - 1 + files.length) % files.length);
 
   useEffect(() => {
     if (statePost) return; // el post llegó por navegación; no hace falta buscarlo
@@ -100,17 +114,19 @@ export default function PostDetail() {
 
         {files.length > 0 && (
           <div className="post-files">
-            {files.map((url, i) => (
-              <a
+            {files.slice(0, 3).map((url, i) => (
+              <div
                 key={i}
-                href={url}
-                target="_blank"
-                rel="noreferrer"
-                className="post-file"
+                className={`post-file-stack post-file-stack--${i}`}
+                onClick={() => openViewer(i)}
               >
                 <img src={url} alt={`Adjunto ${i + 1}`} />
-              </a>
+              </div>
             ))}
+
+            {files.length > 3 && (
+              <div className="post-file-more">+{files.length - 3}</div>
+            )}
           </div>
         )}
 
@@ -118,6 +134,41 @@ export default function PostDetail() {
           ← Volver
         </Link>
       </article>
+
+      {viewerOpen && (
+        <div className="viewer-overlay" onClick={closeViewer}>
+          <button className="viewer-close" onClick={closeViewer}>
+            ×
+          </button>
+
+          <button
+            className="viewer-nav viewer-prev"
+            onClick={(e) => {
+              e.stopPropagation();
+              prev();
+            }}
+          >
+            ←
+          </button>
+
+          <img
+            src={files[activeIndex]}
+            className="viewer-image"
+            alt=""
+            onClick={(e) => e.stopPropagation()}
+          />
+
+          <button
+            className="viewer-nav viewer-next"
+            onClick={(e) => {
+              e.stopPropagation();
+              next();
+            }}
+          >
+            →
+          </button>
+        </div>
+      )}
     </main>
   );
 }
