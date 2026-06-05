@@ -3337,6 +3337,7 @@ body {
   width: 100svw;
   max-width: 1320px;
   padding: 0 1rem;
+  margin: auto;
 }
 .btn-ghost.btn-cancel {
   color: var(--muted);
@@ -4876,6 +4877,7 @@ body {
     padding-right: 2.5rem;
   }
 }
+
 
 /* ══════════════════════════════════════════════
    ▓▓ ANALOG RETRO — Líneas de color + CRT ▓▓
