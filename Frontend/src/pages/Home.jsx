@@ -313,7 +313,7 @@ export default function Home() {
         <div className="footer-hero-content">
           <p className="footer-hero-text">Press start.</p>
           <p className="footer-hero-sub">
-            Únete a InDev y enciende la hoguera del indie.
+            Únete a InDev. Go Indie.
           </p>
           {isAuthenticated ? (
             <Link to="/profile" className="btn-ghost">
