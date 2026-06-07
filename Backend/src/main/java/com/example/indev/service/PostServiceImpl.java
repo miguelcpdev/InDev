@@ -138,6 +138,7 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
+    @Transactional
     public List<PostResponse> getAllByProject(Long projectId) {
         List<Post> post = postRepository.findPostsByProjectId(projectId);
         return postTransformer.toPostResponseList(post);
@@ -180,6 +181,7 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
+    @Transactional
     public List<PostResponse> getPosts(String postType, Integer page, Integer limit){
         int safePage = Math.max(page, 0);
         int safeLimit = Math.clamp(limit, 1 , MAX_PAGE_SIZE);
@@ -195,20 +197,44 @@ public class PostServiceImpl implements PostService {
 
 
     @Override
+    @Transactional
     public List<PostResponse> getRecommendedPosts(Integer page, Integer limit ) {
         int safePage = Math.max(page, 0);
-        int safeLimit = Math.clamp(limit, 1 , MAX_PAGE_SIZE);
+        int safeLimit = Math.clamp(limit, 1, MAX_PAGE_SIZE);
         Pageable pageable = PageRequest.of(safePage, safeLimit, Sort.by("createdAt").descending());
         User user = userService.getAuthenticated();
-        PostType postType = PostType.fromUserType(user.getUserType());
-        List<Post> posts = postRepository.findAllByPostType(postType,pageable).toList();
-        return postTransformer.toPostResponseList(posts);
+        PostType preferredType = PostType.fromUserType(user.getUserType());
+        List<Post> posts = postRepository.findAll(pageable).getContent();
+        List<Post> sorted = posts.stream()
+                .sorted((a, b) -> {
+                    boolean aPreferred = a.getPostType() == preferredType;
+                    boolean bPreferred = b.getPostType() == preferredType;
+
+                    if (aPreferred != bPreferred) {
+                        return aPreferred ? -1 : 1;
+                    }
+                    return b.getCreatedAt().compareTo(a.getCreatedAt());
+                })
+                .toList();
+        return postTransformer.toPostResponseList(sorted);
     }
 
     @Override
+    @Transactional
     public PostResponse getPostById(Long postId) {
         Post post = findById(postId);
         return postTransformer.toPostResponse(post);
+    }
+
+    @Override
+    @Transactional
+    public List<PostResponse> getProjectsByUserInput(Integer page, Integer limit, String userInput) {
+        int safePage = Math.max(page, 0);
+        int safeLimit = Math.clamp(limit, 1 , MAX_PAGE_SIZE);
+        Pageable pageable = PageRequest.of(safePage, safeLimit, Sort.by("createdAt").descending());
+        Page<Post> posts = postRepository.findAllByUserInput(userInput, pageable);
+        return postTransformer.toPostResponseList(posts.toList());
+
     }
 
     private Post findById(Long postId) throws PostNotFoundException {

@@ -21,6 +21,7 @@ import {
 import { SEARCHING_POST_TYPES } from "../data/constants";
 import { formatDate } from "../utils/formatDate";
 import PostFormModal from "../components/PostFormModal";
+import { useToast } from "../hooks/useToast";
 
 const COVERS = [
   "/projectPlaceHolder1.webp",
@@ -60,7 +61,6 @@ export default function ProjectDetail() {
   const [requests, setRequests] = useState([]);
   const [tab, setTab] = useState("devlogs");
   const [following, setFollowing] = useState(false);
-  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(!location.state?.project);
   const [voteModal, setVoteModal] = useState(false);
   const [quantity, setQuantity] = useState(1);
@@ -74,7 +74,7 @@ export default function ProjectDetail() {
     [project, user?.name],
   );
   const { pathname } = useLocation();
-
+  const toast = useToast();
   const [isExpanded, setIsExpanded] = useState(false);
   const DESCRIPTION_LIMIT = 150;
   const description = project?.projectDescription ?? "";
@@ -145,7 +145,7 @@ export default function ProjectDetail() {
 
   const toggleFavorite = async () => {
     if (!isAuthenticated || !user?.id || !project?.id) {
-      setNotice("Inicia sesión para seguir proyectos.");
+      toast.info("Inicia sesión para seguir proyectos.");
       return;
     }
     try {
@@ -157,18 +157,18 @@ export default function ProjectDetail() {
         setFollowing(true);
       }
     } catch {
-      setNotice("No se pudo actualizar favoritos.");
+      toast.error("No se pudo actualizar favoritos.");
     }
   };
 
   const vote = async (quantity) => {
     if (!isAuthenticated || !user?.id || !project?.id) {
-      setNotice("Inicia sesión para votar.");
+      toast.info("Inicia sesión para votar.");
       return;
     }
 
     if (quantity < 1) {
-      setNotice("No puedes votar menos de un punto");
+      toast.info("No puedes votar menos de un punto");
       return;
     }
     try {
@@ -183,9 +183,9 @@ export default function ProjectDetail() {
         replace: true,
         state: { ...(location.state ?? {}), project: updated },
       });
-      setNotice("¡Punto añadido!");
+      toast.success("¡Punto añadido!");
     } catch {
-      setNotice("No puedes dar puntos a este proyecto.");
+      toast.error("Puntos no añadidos....");
     }
   };
   const handleDeletePost = (postId) => {
@@ -197,23 +197,24 @@ export default function ProjectDetail() {
       try {
         await deletePost(user.id, postId);
         setPosts((prev) => prev.filter((post) => post.id !== postId));
+        toast.success("Publicación eliminada.");
       } catch {
         setDeletingPosts((prev) => prev.filter((id) => id !== postId));
-        setNotice("No se pudo borrar la publicación.");
+        toast.error("No se pudo borrar la publicación.");
       }
     }, 280);
   };
   const requestJoin = async () => {
     if (!isAuthenticated || !user?.id || !project?.id) {
-      setNotice("Inicia sesión para solicitar unirte.");
+      toast.info("Inicia sesión para solicitar unirte.");
       return;
     }
     try {
       await createJoinRequest(user.id, project.id);
-      setNotice("Solicitud enviada al equipo.");
+      toast.success("Solicitud enviada al equipo.");
     } catch (err) {
-      setNotice(
-        err?.response?.status === 400
+      toast.error(
+        (err?.response?.status ?? 0) === 400
           ? "Ya enviaste una solicitud o ya eres miembro."
           : "No se pudo enviar la solicitud.",
       );
@@ -231,7 +232,7 @@ export default function ProjectDetail() {
         state: { ...(location.state ?? {}), project: updated },
       });
     } catch {
-      setNotice("No se pudo procesar la solicitud.");
+      toast.error("No se pudo procesar la solicitud.");
     }
   };
 
@@ -332,9 +333,8 @@ export default function ProjectDetail() {
                 className="btn-pixel btn-request"
                 disabled={isOwner || members.includes(user?.name)}
                 onClick={requestJoin}
-              >
-                Solicitar unirse
-              </button>
+                title="Solicitud para unirse al proyecto"
+              ></button>
             )}
             {isOwner && (
               <button
@@ -348,12 +348,6 @@ export default function ProjectDetail() {
           </div>
         </div>
       </header>
-
-      {notice && (
-        <p className="auth-error" style={{ textAlign: "center" }}>
-          {notice}
-        </p>
-      )}
 
       <div className="project-stats-bar">
         <div className="project-stats-inner">
@@ -532,11 +526,7 @@ export default function ProjectDetail() {
             <p className="vote-modal-text">
               Introduce la cantidad de puntos que quieres votar.
             </p>
-            {notice && (
-              <p className="auth-error" style={{ textAlign: "center" }}>
-                {notice}
-              </p>
-            )}
+
             <div className="vote-input-container">
               <input
                 type="number"

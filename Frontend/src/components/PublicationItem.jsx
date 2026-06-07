@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { getPostTypeMeta } from "../data/constants";
 import { formatDate } from "../utils/formatDate";
 
@@ -15,14 +15,13 @@ export default function PublicationItem({
   if (!publication) return null;
   const type = getPostTypeMeta(publication.postType);
   const excerpt = publication.description || publication.textContent;
-  const projectName = publication.project;
-
+  const projectName = publication.projectInfo?.projectName;
+  const navigate = useNavigate();
+  const handleCardClick = () => {
+    navigate(`/posts/${publication.id}`, { state: { post: publication } });
+  };
   return (
-    <Link
-      className={`pub-item ${className}`}
-      to={`/posts/${publication.id}`}
-      state={{ post: publication }}
-    >
+    <article className={`pub-item ${className}`} onClick={handleCardClick}>
       <span className={`pub-type pub-type--${type.tone}`}>{type.label}</span>
       <div className="pub-body">
         <h4 className="pub-title">
@@ -33,18 +32,24 @@ export default function PublicationItem({
           {showProject &&
             projectName &&
             (projectId ? (
-              <Link to={`/projects/${projectId}`} className="pub-meta-link">
+              <Link
+                to={`/projects/${projectId}`}
+                className="pub-meta-link"
+                onClick={(e) => e.stopPropagation()}
+              >
                 {projectName}
               </Link>
             ) : (
               <span className="pub-meta-link">{projectName}</span>
             ))}
-          {publication.userInfo?.name && (
+          {publication.userInfo?.userName && (
             <>
               <span className="pub-meta-sep" aria-hidden="true">
                 ·
               </span>
-              <span className="pub-meta-dim">{publication.userInfo.name}</span>
+              <span className="pub-meta-dim">
+                {publication.userInfo.userName}
+              </span>
             </>
           )}
           {publication.createdAt && (
@@ -85,6 +90,6 @@ export default function PublicationItem({
           </div>
         )}
       </div>
-    </Link>
+    </article>
   );
 }

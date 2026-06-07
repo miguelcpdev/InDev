@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { useToast } from "../hooks/useToast";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -9,24 +10,23 @@ export default function Login() {
     email: "",
     password: "",
   });
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const toast = useToast();
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
     setLoading(true);
     try {
       await login(form);
+      toast.success("Sesión iniciada.");
       navigate("/");
     } catch (err) {
       const status = err?.response?.status;
       const fallback =
         status === 401 ? "Credenciales inválidas." : "No se pudo conectar.";
-      setError(fallback);
+      toast.error(fallback);
     } finally {
       setLoading(false);
     }
@@ -37,7 +37,13 @@ export default function Login() {
       {/* Panel izquierdo — imagen de fondo + branding */}
       <div className="auth-brand">
         <div className="auth-brand-bg">
-          <img src="/background3.webp" alt="" />
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcSet="/background3-small.webp"
+            />
+            <img src="/background3.webp" alt="" />
+          </picture>
           <div className="auth-brand-overlay" />
         </div>
         <div className="auth-brand-content">
@@ -104,8 +110,6 @@ export default function Login() {
                 autoComplete="current-password"
               />
             </div>
-
-            {error && <p className="auth-error">{error}</p>}
 
             <button type="submit" className="auth-submit" disabled={loading}>
               {loading ? "Iniciando sesión…" : "Iniciar sesión"}

@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
-import { getPosts } from "../api/publicationsService";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { deletePost, getPosts } from "../api/publicationsService";
 import { getPostTypeMeta } from "../data/constants";
 import { formatDate } from "../utils/formatDate";
 import { useAuth } from "../hooks/useAuth";
+import PostFormModal from "../components/PostFormModal";
+import { useToast } from "../hooks/useToast";
 
 // No existe endpoint "get post by id"; si llegamos por URL directa
 // escaneamos el feed público hasta encontrarlo (espejo de findProjectById).
@@ -23,15 +25,19 @@ export default function PostDetail() {
   const statePost = location.state?.post ?? null;
   const [fetched, setFetched] = useState(null);
   const [loading, setLoading] = useState(!statePost);
-  const post = statePost ?? fetched;
+  const [post, setPost] = useState(statePost ?? fetched);
   const [viewerOpen, setViewerOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [postOpen, setPostOpen] = useState(false);
+  const toast = useToast();
+  const navigate = useNavigate();
   const openViewer = (index) => {
     setActiveIndex(index);
     setViewerOpen(true);
   };
   const { pathname } = useLocation();
-
+  const { user } = useAuth();
+  const canManage = post?.projectInfo?.members?.includes(user?.id) ?? false;
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -83,22 +89,61 @@ export default function PostDetail() {
 
   const type = getPostTypeMeta(post.postType);
   const files = post.attachedFiles ?? [];
-
+  const handleDelete = (postId) => {
+    try {
+      deletePost(user?.id, postId);
+      toast.success("Publicacion eliminada.");
+    } catch {
+      toast.error("Error al borrar la publicación.");
+    }
+  };
   return (
     <main className="post-detail">
       <article className="post-article">
         <span className={`pub-type pub-type--${type.tone}`}>{type.label}</span>
+        {canManage && (
+          <div className="pub-actions">
+            <button
+              type="button"
+              className="modal-btn-cancel"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setPostOpen(true);
+              }}
+            >
+              Editar
+            </button>
+            <button
+              type="button"
+              className=" modal-btn-cancel"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                handleDelete(post.id);
+                navigate(-1);
+              }}
+            >
+              Eliminar
+            </button>
+          </div>
+        )}
         <h1 className="post-title">{post.subject}</h1>
         <div className="post-meta">
-          {post.project && (
-            <span className="pub-meta-link">{post.project}</span>
+          {post.projectInfo && (
+            <Link
+              className="pub-meta-link"
+              to={`/projects/${post.projectInfo.projectId}`}
+            >
+              {post.projectInfo.projectName}
+            </Link>
           )}
-          {post.userInfo?.name && (
+          {post.userInfo?.userName && (
             <>
               <span className="pub-meta-sep" aria-hidden="true">
                 ·
               </span>
-              <span className="pub-meta-dim">{post.userInfo.name}</span>
+              <span className="pub-meta-dim">{post.userInfo.userName}</span>
             </>
           )}
           {post.createdAt && (
@@ -169,6 +214,20 @@ export default function PostDetail() {
           </button>
         </div>
       )}
+      <PostFormModal
+        onClose={() => {
+          setPostOpen(false);
+        }}
+        onSaved={(savedPost) => {
+          setPost(savedPost);
+          setPostOpen(false);
+        }}
+        open={postOpen}
+        projectId={post.projectInfo?.projectId}
+        userId={user?.id}
+        post={post}
+        canManage={canManage}
+      />
     </main>
   );
 }

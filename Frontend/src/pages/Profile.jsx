@@ -8,6 +8,7 @@ import { getFavorites } from "../api/favoritesService";
 import { PROFILE_TAGS, PROFILE_TAG_LABEL } from "../data/constants";
 import { useAuth } from "../hooks/useAuth";
 import { getRequestsByUser } from "../api/collabService";
+import { useToast } from "../hooks/useToast";
 const TABS = [
   { id: "owned", label: "Mis proyectos" },
   { id: "favorites", label: "Favoritos" },
@@ -26,21 +27,17 @@ export default function Profile() {
     externalUrl: "",
   });
   const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState("");
   const [avatarModal, setAvatarModal] = useState(false);
   const [avatarFile, setAvatarFile] = useState(null);
   const [userRequests, setUserRequests] = useState([]);
   const [userRequestsModal, setUserRequestsModal] = useState(false);
- const { pathname } = useLocation();
+  const toast = useToast();
+
+  const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
   useEffect(() => {
-    if (notice) {
-      setTimeout(() => {
-        setNotice("");
-      }, 5000);
-    }
     if (!isAuthenticated) {
       navigate("/login");
       return;
@@ -64,7 +61,7 @@ export default function Profile() {
     getFavorites(user.id)
       .then((favs) => setFavorites(Array.isArray(favs) ? favs : []))
       .catch(() => setFavorites([]));
-  }, [isAuthenticated, navigate, user?.id, notice]);
+  }, [isAuthenticated, navigate, user?.id]);
 
   const displayUser = profile?.user ?? user;
   const ownedProjects = profile?.projects ?? [];
@@ -84,7 +81,6 @@ export default function Profile() {
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
-    setNotice("");
     try {
       const body = {
         bio: form.bio,
@@ -96,9 +92,9 @@ export default function Profile() {
       };
       const updated = await updateProfile(user.id, body);
       setProfile(updated);
-      setNotice("Perfil actualizado.");
+      toast.success("Perfil actualizado.");
     } catch {
-      setNotice("No se pudo guardar el perfil.");
+      toast.error("No se pudo guardar el perfil.");
     } finally {
       setSaving(false);
     }
@@ -106,15 +102,14 @@ export default function Profile() {
 
   const handleAvatar = async (file) => {
     if (!file) return;
-    setNotice("");
     try {
       await uploadAvatar(user.id, file);
       const refreshed = await getProfile(user.id);
       setProfile(() => refreshed);
-      setNotice("Avatar actualizado.");
+      toast.success("Avatar actualizado.");
       window.location.reload();
     } catch {
-      setNotice("No se pudo subir el avatar.");
+      toast.error("No se pudo subir el avatar.");
     }
   };
 
@@ -124,7 +119,13 @@ export default function Profile() {
     <main className="profile-page">
       <div className="profile-banner">
         <div className="profile-banner-bg">
-          <img src="/background5.webp" alt="" />
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcSet="/background5-small.webp"
+            />
+            <img src="/background5.webp" alt="" />
+          </picture>
           <div className="profile-banner-overlay" />
         </div>
         <div className="profile-banner-content">
@@ -251,7 +252,6 @@ export default function Profile() {
             <div className="profile-section-head">
               <h2 className="section-heading">Ajustes</h2>
             </div>
-            {notice && <p className="auth-error">{notice}</p>}
             <form className="settings-form" onSubmit={handleSave}>
               <div className="settings-field">
                 <label className="auth-label">Biografía</label>
@@ -362,7 +362,6 @@ export default function Profile() {
                 onChange={(e) => setAvatarFile(e.target.files?.[0])}
               />
             </div>
-            {notice && <p className="auth-error">{notice}</p>}
             {/* BOTONES */}
             <div className="modal-actions">
               <button
@@ -390,8 +389,11 @@ export default function Profile() {
       )}
 
       {userRequestsModal && (
-        <div className="request-modal-overlay" onClick={()=> setUserRequestsModal(false)}>
-          <div className="request-modal" onClick={(e) =>e.stopPropagation()}>
+        <div
+          className="request-modal-overlay"
+          onClick={() => setUserRequestsModal(false)}
+        >
+          <div className="request-modal" onClick={(e) => e.stopPropagation()}>
             <div className="request-modal-header">
               <h2 className="request-modal-title">Mis solicitudes</h2>
 

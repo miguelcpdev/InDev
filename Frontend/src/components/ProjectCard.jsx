@@ -8,18 +8,27 @@ const COVERS = [
   "/projectPlaceHolder4.webp",
   "/projectPlaceHolder5.webp",
 ];
-
+const COVERS_SMALL = [
+  "/projectPlaceHolder1-small.webp",
+  "/projectPlaceHolder2-small.webp",
+  "/projectPlaceHolder3-small.webp",
+  "/projectPlaceHolder4-small.webp",
+  "/projectPlaceHolder5-small.webp",
+];
 
 const getStableCover = () => {
   return COVERS[Math.floor(Math.random() * COVERS.length)];
 };
-
-
+const getStableCoverSmall = () => {
+  return COVERS_SMALL[Math.floor(Math.random() * COVERS_SMALL.length)];
+};
 export default function ProjectCard({ project, variant = "grid" }) {
   if (!project) return null;
   const PLACEHOLDER_COVER = getStableCover();
+  const PLACEHOLDER_COVER_SMALL = getStableCoverSmall();
 
   const cover = project.projectImageUrl || PLACEHOLDER_COVER;
+  const coverSmall = project.projectImageUrl || PLACEHOLDER_COVER_SMALL;
   const memberCount = project.members?.length ?? 0;
 
   return (
@@ -29,7 +38,10 @@ export default function ProjectCard({ project, variant = "grid" }) {
       className={`project-card project-card--${variant}`}
     >
       <div className="project-card-cover">
-        <img src={cover} alt={project.projectName} loading="lazy" />
+        <picture>
+          <source media="(max-width: 768px)" srcSet={coverSmall} />
+          <img src={cover} alt={project.projectName} loading="lazy" />
+        </picture>
         <div className="project-card-cover-shade" />
         <StatusChip statusId={project.projectStatus} size="sm" />
       </div>

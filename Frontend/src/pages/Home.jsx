@@ -16,9 +16,16 @@ const COVERS = [
   "/projectPlaceHolder4.webp",
   "/projectPlaceHolder5.webp",
 ];
-
+const COVERS_SMALL = [
+  "/projectPlaceHolder1-small.webp",
+  "/projectPlaceHolder2-small.webp",
+  "/projectPlaceHolder3-small.webp",
+  "/projectPlaceHolder4-small.webp",
+  "/projectPlaceHolder5-small.webp",
+];
 const PLACEHOLDER_COVER = COVERS[Math.floor(Math.random() * COVERS.length)];
-
+const PLACEHOLDER_COVER_SMALL =
+  COVERS_SMALL[Math.floor(Math.random() * COVERS_SMALL.length)];
 async function loadHome() {
   const [projects, games, ranked, posts] = await Promise.all([
     getProjects({ page: 0, limit: 12 }).catch(() => []),
@@ -48,7 +55,13 @@ export default function Home() {
       {/* 1. HERO */}
       <section className="hero">
         <div className="hero-bg">
-          <img src="/homeBackground.webp" alt="" className="hero-img" />
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcSet="/homeBackground-small.webp"
+            />
+            <img src="/homeBackground.webp" alt="" className="hero-img" />
+          </picture>
           <div className="hero-overlay" />
           <div className="hero-scanlines" aria-hidden="true" />
         </div>
@@ -191,10 +204,16 @@ export default function Home() {
                   #{String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="ranking-cover">
-                  <img
-                    src={p.projectImageUrl || PLACEHOLDER_COVER}
-                    alt={p.projectName}
-                  />
+                  <picture>
+                    <source
+                      media="(max-width: 768px)"
+                      srcSet={p.projectImageUrl || PLACEHOLDER_COVER_SMALL}
+                    />
+                    <img
+                      src={p.projectImageUrl || PLACEHOLDER_COVER}
+                      alt={p.projectName}
+                    />
+                  </picture>
                 </div>
                 <div className="ranking-info">
                   <p
@@ -225,7 +244,11 @@ export default function Home() {
               <p className="page-sub">Aún no hay publicaciones.</p>
             ) : (
               recentDevlogs.map((pub) => (
-                <PublicationItem key={pub.id} publication={pub} />
+                <PublicationItem
+                  key={pub.id}
+                  publication={pub}
+                  projectId={pub.projectInfo.projectId}
+                />
               ))
             )}
           </div>
@@ -235,7 +258,13 @@ export default function Home() {
       {/* 6. FEATURE */}
       <section className="feature-section">
         <div className="feature-img-wrap">
-          <img src="/background1.webp" alt="" />
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcSet="/background1-small.webp"
+            />
+            <img src="/background1.webp" alt="" />
+          </picture>
           <div className="feature-overlay" />
         </div>
         <div className="feature-caption">
@@ -276,7 +305,10 @@ export default function Home() {
 
       {/* 8. FOOTER HERO */}
       <section className="footer-hero">
-        <img src="/background2.webp" alt="" className="footer-hero-img" />
+        <picture>
+          <source media="(max-width: 768px)" srcSet="/background2-small.webp" />
+          <img src="/background2.webp" alt="" className="footer-hero-img" />
+        </picture>
         <div className="footer-hero-overlay" />
         <div className="footer-hero-content">
           <p className="footer-hero-text">Press start.</p>
