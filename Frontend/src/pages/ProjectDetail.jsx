@@ -76,6 +76,7 @@ export default function ProjectDetail() {
   const { pathname } = useLocation();
   const toast = useToast();
   const [isExpanded, setIsExpanded] = useState(false);
+  const [voting, setVoting] = useState(false);
   const DESCRIPTION_LIMIT = 150;
   const description = project?.projectDescription ?? "";
   const isLongDescription = description.length > DESCRIPTION_LIMIT;
@@ -162,6 +163,7 @@ export default function ProjectDetail() {
   };
 
   const vote = async (quantity) => {
+    if (voting) return;
     if (!isAuthenticated || !user?.id || !project?.id) {
       toast.info("Inicia sesión para votar.");
       return;
@@ -171,6 +173,7 @@ export default function ProjectDetail() {
       toast.info("No puedes votar menos de un punto");
       return;
     }
+    setVoting(true);
     try {
       await addPoints({
         quantity: quantity ? quantity : 0,
@@ -186,6 +189,8 @@ export default function ProjectDetail() {
       toast.success("¡Punto añadido!");
     } catch {
       toast.error("Puntos no añadidos....");
+    } finally {
+      setVoting(false);
     }
   };
   const handleDeletePost = (postId) => {
@@ -320,7 +325,7 @@ export default function ProjectDetail() {
             <button
               type="button"
               className="btn-pixel btn-pixel--vote"
-              disabled={isOwner || members.includes(user?.name)}
+              disabled={isOwner || members.includes(user?.name) || voting}
               onClick={() => {
                 setVoteModal(true);
               }}
@@ -553,7 +558,7 @@ export default function ProjectDetail() {
               </button>
               <button
                 className="modal-btn"
-                disabled={isOwner || members.includes(user?.name)}
+                disabled={isOwner || members.includes(user?.name) || voting}
                 onClick={() => {
                   vote(quantity);
                 }}

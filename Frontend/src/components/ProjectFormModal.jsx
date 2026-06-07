@@ -33,6 +33,7 @@ export default function ProjectFormModal({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (saving) return;
     if (!form.projectName.trim() || !form.projectDescription.trim()) {
       toast.error("El nombre y la descripción son obligatorios.");
       return;
@@ -86,7 +87,11 @@ export default function ProjectFormModal({
 
   return (
     <Modal open={open} onClose={onClose}>
-      <form className="settings-form" onSubmit={handleSubmit}>
+      <form
+        className="settings-form"
+        onSubmit={handleSubmit}
+        aria-disabled={saving}
+      >
         <div className="modal-header">
           <div className="modal-title">
             {isEdit ? "Editar proyecto" : "Crear proyecto"}
@@ -107,6 +112,7 @@ export default function ProjectFormModal({
             value={form.projectName}
             onChange={update("projectName")}
             placeholder="Nombre del proyecto"
+            disabled={saving}
             required
           />
         </div>
@@ -127,6 +133,7 @@ export default function ProjectFormModal({
             className="auth-input"
             value={form.projectStatus}
             onChange={update("projectStatus")}
+            disabled={saving}
           >
             {PROJECT_STATUS_LIST.map((s) => (
               <option key={s.id} value={s.id}>
@@ -143,6 +150,7 @@ export default function ProjectFormModal({
             value={form.externalUrl}
             onChange={update("externalUrl")}
             placeholder="https://… , https://…"
+            disabled={saving}
           />
           <p className="settings-hint">Separa varios enlaces con comas.</p>
         </div>
@@ -174,6 +182,7 @@ export default function ProjectFormModal({
               type="file"
               accept="image/*"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+              disabled={saving}
             />
           </div>
         </div>

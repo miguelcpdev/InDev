@@ -115,7 +115,7 @@ export default function Posts() {
                 role="tab"
                 aria-selected={typeFilter === t.id}
                 className={`filter-chip${typeFilter === t.id ? " filter-chip--active" : ""}`}
-                disabled={Boolean(query.trim())}
+                disabled={loading || Boolean(query.trim())}
                 onClick={() => setTypeFilter(t.id)}
               >
                 {t.label}
