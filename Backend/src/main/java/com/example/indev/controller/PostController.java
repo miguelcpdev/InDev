@@ -3,6 +3,7 @@ package com.example.indev.controller;
 import com.example.indev.api.PostsApi;
 import com.example.indev.api.model.PostRequest;
 import com.example.indev.api.model.PostResponse;
+import com.example.indev.domain.Post;
 import com.example.indev.service.PostService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -45,6 +46,12 @@ public class PostController implements PostsApi {
     @Override
     public ResponseEntity<List<PostResponse>> getPostsByProjectId(Long projectId) {
         List<PostResponse> response = postService.getAllByProject(projectId);
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<List<PostResponse>> getPostsByUserInput(Integer page, Integer limit, String userInput) {
+        List<PostResponse> response = postService.getProjectsByUserInput(page, limit, userInput);
         return ResponseEntity.ok(response);
     }
 

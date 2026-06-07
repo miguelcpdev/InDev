@@ -29,6 +29,7 @@ public class Project {
     @Column(unique = true)
     private String projectName;
     private ProjectStatus projectStatus;
+    @Column(columnDefinition = "TEXT")
     private String projectDescription;
     private Long points = 0L;
     @ManyToMany(fetch = FetchType.LAZY)

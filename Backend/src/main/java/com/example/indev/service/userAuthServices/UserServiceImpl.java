@@ -50,7 +50,7 @@ public class UserServiceImpl implements  UserService{
     }
     @Override
     public User addUser(User user) throws UserAlreadyExistsException {
-        if(existsByEmail(user.getEmail())) throw new UserAlreadyExistsException();
+        if(exists(user)) throw new UserAlreadyExistsException();
         return userRepository.save(user);
     }
 
@@ -92,7 +92,7 @@ public class UserServiceImpl implements  UserService{
 
      }
 
-    private boolean existsByEmail(String email){
-        return userRepository.existsByEmail(email);
+    private boolean exists(User user){
+        return userRepository.existsByEmail(user.getEmail()) && userRepository.existsByName(user.getName());
     }
 }

@@ -7,6 +7,7 @@ import {
 } from "react";
 import * as authService from "../api/authService";
 import { storage } from "../utils/storage";
+import { isTokenExpired } from "../utils/jwt";
 
 export const AuthContext = createContext(null);
 
@@ -57,6 +58,12 @@ export function AuthProvider({ children }) {
   );
 
   useEffect(() => {
+    // El accessToken válido en storage ya hidrata la sesión: no hay que
+    // pedir /auth/refresh en cada recarga. Solo refrescamos si falta o
+    // está (casi) caducado; la expiración en uso la cubre el interceptor.
+    const storedToken = storage.get("token");
+    if (storedToken && !isTokenExpired(storedToken)) return;
+
     const initAuth = async () => {
       try {
         const data = await authService.refresh();
@@ -72,7 +79,6 @@ export function AuthProvider({ children }) {
         setToken(null);
         storage.remove("user");
         storage.remove("token");
-      } finally {
       }
     };
 
