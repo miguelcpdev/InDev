@@ -49,8 +49,8 @@ public class AuthServiceImplements implements  AuthService{
 
     @Override
     public LoginODTO login(LoginRequest loginRequest) {
-        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
         User user = userService.findByEmail(loginRequest.getEmail());
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
         String accessToken = jwtService.generateAccessToken(user);
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
         return new LoginODTO(user.getId(), user.getName(), user.getEmail(), accessToken,user.getAvatarUrl(), refreshToken, user.getRoles().contains("ADMIN"));

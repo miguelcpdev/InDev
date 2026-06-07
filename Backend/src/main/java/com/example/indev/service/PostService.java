@@ -2,6 +2,7 @@ package com.example.indev.service;
 
 import com.example.indev.api.model.PostRequest;
 import com.example.indev.api.model.PostResponse;
+import com.example.indev.api.model.ProjectResponse;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
@@ -15,4 +16,6 @@ public interface PostService {
     List<PostResponse> getPosts(String postType, Integer page, Integer limit);
     List<PostResponse> getRecommendedPosts(Integer page, Integer limit );
     PostResponse getPostById(Long postId);
+    List<PostResponse> getProjectsByUserInput(Integer page, Integer limit, String userInput);
+
 }

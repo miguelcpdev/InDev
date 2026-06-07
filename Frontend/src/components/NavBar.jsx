@@ -1,18 +1,35 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { useTheme } from "../hooks/useTheme";
 
 const NAV_LINKS = [
   { to: "/", label: "INICIO", end: true },
   { to: "/projects", label: "PROYECTOS" },
   { to: "/ranking", label: "RANKING" },
+  { to: "/posts", label: "PUBLICACIONES" },
 ];
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
   const closeMenu = () => setIsMenuOpen(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+
+    const handler = (e) => {
+      if (e.matches) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    media.addEventListener("change", handler);
+
+    return () => media.removeEventListener("change", handler);
+  }, []);
 
   const handleLogout = async () => {
     await logout();
@@ -20,7 +37,8 @@ export default function Navbar() {
     navigate("/");
   };
 
-  const getLinkClass = ({ isActive }) => `nav-link${isActive ? " nav-link--active" : ""}`;
+  const getLinkClass = ({ isActive }) =>
+    `nav-link${isActive ? " nav-link--active" : ""}`;
 
   return (
     <header className="navbar">
@@ -46,6 +64,12 @@ export default function Navbar() {
         </ul>
 
         <div className="nav-right">
+          <button className={`theme-toggle ${theme}`} onClick={toggleTheme}>
+            <span
+              className={`theme-icon ${theme === "light" ? "moon" : "sun"}`}
+            />
+          </button>
+
           {isAuthenticated ? (
             <div className="nav-user-name">
               <NavLink
@@ -75,21 +99,22 @@ export default function Navbar() {
               </NavLink>
             </>
           )}
+
           <button
-            className="nav-toggle"
+            className={`nav-toggle ${isMenuOpen ? "active" : ""}`}
             type="button"
             aria-label="Menú"
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((p) => !p)}
           >
-            <span className={`bar${isMenuOpen ? " open" : ""}`} />
-            <span className={`bar${isMenuOpen ? " open" : ""}`} />
-            <span className={`bar${isMenuOpen ? " open" : ""}`} />
+            <span className="bar" />
+            <span className="bar" />
+            <span className="bar" />
           </button>
         </div>
       </nav>
 
-      {isMenuOpen && (
+      {isMenuOpen && window.innerWidth < 768 && (
         <div className="nav-drawer">
           {NAV_LINKS.map((l) => (
             <NavLink
@@ -112,7 +137,7 @@ export default function Navbar() {
                 {user?.name}
               </NavLink>
               <button
-                className="nav-cta nav-cta--drawer"
+                className="nav-cta nav-cta--drawer nav-cta-logout"
                 onClick={handleLogout}
                 type="button"
               >

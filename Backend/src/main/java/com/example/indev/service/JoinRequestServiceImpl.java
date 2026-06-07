@@ -113,8 +113,8 @@ public class JoinRequestServiceImpl implements JoinRequestService {
         }
         project.getMembers().add(request.getRequester());
         request.setStatus(RequestStatus.ACCEPTED);
-        projectRepository.save(project);
         joinRequestRepository.save(request);
+        projectRepository.save(project);
     }
 
 

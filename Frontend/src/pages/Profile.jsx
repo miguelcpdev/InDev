@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import PointsBadge from "../components/PointsBadge";
 import ProjectCard from "../components/ProjectCard";
 import { getProfile, updateProfile } from "../api/profileService";
@@ -7,7 +7,8 @@ import { uploadAvatar } from "../api/usersService";
 import { getFavorites } from "../api/favoritesService";
 import { PROFILE_TAGS, PROFILE_TAG_LABEL } from "../data/constants";
 import { useAuth } from "../hooks/useAuth";
-
+import { getRequestsByUser } from "../api/collabService";
+import { useToast } from "../hooks/useToast";
 const TABS = [
   { id: "owned", label: "Mis proyectos" },
   { id: "favorites", label: "Favoritos" },
@@ -26,10 +27,16 @@ export default function Profile() {
     externalUrl: "",
   });
   const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState("");
   const [avatarModal, setAvatarModal] = useState(false);
   const [avatarFile, setAvatarFile] = useState(null);
+  const [userRequests, setUserRequests] = useState([]);
+  const [userRequestsModal, setUserRequestsModal] = useState(false);
+  const toast = useToast();
 
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   useEffect(() => {
     if (!isAuthenticated) {
       navigate("/login");
@@ -46,6 +53,11 @@ export default function Profile() {
         });
       })
       .catch(() => setProfile(null));
+
+    getRequestsByUser(user.id)
+      .then((reqs) => setUserRequests(Array.isArray(reqs) ? reqs : []))
+      .catch(() => setUserRequests([]));
+
     getFavorites(user.id)
       .then((favs) => setFavorites(Array.isArray(favs) ? favs : []))
       .catch(() => setFavorites([]));
@@ -69,7 +81,6 @@ export default function Profile() {
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
-    setNotice("");
     try {
       const body = {
         bio: form.bio,
@@ -81,9 +92,9 @@ export default function Profile() {
       };
       const updated = await updateProfile(user.id, body);
       setProfile(updated);
-      setNotice("Perfil actualizado.");
+      toast.success("Perfil actualizado.");
     } catch {
-      setNotice("No se pudo guardar el perfil.");
+      toast.error("No se pudo guardar el perfil.");
     } finally {
       setSaving(false);
     }
@@ -91,14 +102,14 @@ export default function Profile() {
 
   const handleAvatar = async (file) => {
     if (!file) return;
-    setNotice("");
     try {
       await uploadAvatar(user.id, file);
       const refreshed = await getProfile(user.id);
-      setProfile(refreshed);
-      setNotice("Avatar actualizado.");
+      setProfile(() => refreshed);
+      toast.success("Avatar actualizado.");
+      window.location.reload();
     } catch {
-      setNotice("No se pudo subir el avatar.");
+      toast.error("No se pudo subir el avatar.");
     }
   };
 
@@ -108,7 +119,13 @@ export default function Profile() {
     <main className="profile-page">
       <div className="profile-banner">
         <div className="profile-banner-bg">
-          <img src="/background5.webp" alt="" />
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcSet="/background5-small.webp"
+            />
+            <img src="/background5.webp" alt="" />
+          </picture>
           <div className="profile-banner-overlay" />
         </div>
         <div className="profile-banner-content">
@@ -138,6 +155,16 @@ export default function Profile() {
               </div>
             )}
           </div>
+          <button
+            className="btn-pixel btn-request"
+            onClick={() => setUserRequestsModal(true)}
+          >
+            {userRequests.length > 0 && (
+              <span className="notif-badge">
+                {userRequests.length > 99 ? "99+" : userRequests.length}
+              </span>
+            )}
+          </button>
         </div>
       </div>
 
@@ -225,7 +252,6 @@ export default function Profile() {
             <div className="profile-section-head">
               <h2 className="section-heading">Ajustes</h2>
             </div>
-            {notice && <p className="auth-error">{notice}</p>}
             <form className="settings-form" onSubmit={handleSave}>
               <div className="settings-field">
                 <label className="auth-label">Biografía</label>
@@ -282,8 +308,14 @@ export default function Profile() {
               <div className="settings-actions">
                 <button
                   type="button"
-                  className="btn-ghost"
-                  onClick={() => setActiveTab("owned")}
+                  className="btn-ghost btn-cancel"
+                  onClick={() => {
+                    setForm({
+                      bio: "",
+                      profileTags: [],
+                      externalUrl: "",
+                    });
+                  }}
                 >
                   Cancelar
                 </button>
@@ -300,7 +332,7 @@ export default function Profile() {
         <div className="modal-overlay" onClick={() => setAvatarModal(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <h3 className="modal-title">Actualizar avatar</h3>
-
+            <div className="divider-small"></div>
             {/* DROP ZONE */}
             <div
               className="drop-zone"
@@ -314,7 +346,14 @@ export default function Profile() {
               {avatarFile ? (
                 <p>{avatarFile.name}</p>
               ) : (
-                <p className="modal-text">Arrastra una imagen o haz click</p>
+                <p className="modal-text">
+                  Arrastra una imagen o haz{" "}
+                  <span
+                    style={{ textDecoration: "underline", cursor: "pointer" }}
+                  >
+                    click
+                  </span>
+                </p>
               )}
 
               <input
@@ -323,11 +362,13 @@ export default function Profile() {
                 onChange={(e) => setAvatarFile(e.target.files?.[0])}
               />
             </div>
-
             {/* BOTONES */}
             <div className="modal-actions">
               <button
-                onClick={() => setAvatarModal(false)}
+                onClick={() => {
+                  setAvatarFile(null);
+                  setAvatarModal(false);
+                }}
                 className="modal-btn-cancel"
               >
                 Cancelar
@@ -343,6 +384,71 @@ export default function Profile() {
                 Guardar
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {userRequestsModal && (
+        <div
+          className="request-modal-overlay"
+          onClick={() => setUserRequestsModal(false)}
+        >
+          <div className="request-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="request-modal-header">
+              <h2 className="request-modal-title">Mis solicitudes</h2>
+
+              <button
+                type="button"
+                className="request-modal-close"
+                onClick={() => setUserRequestsModal(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="divider" />
+            {userRequests.length === 0 ? (
+              <div className="request-modal-empty">
+                <p className="request-modal-empty-title">
+                  No tienes solicitudes pendientes.
+                </p>
+              </div>
+            ) : (
+              <div className="request-modal-list">
+                {userRequests.map((r) => (
+                  <article
+                    key={r.id}
+                    className={`collab-item collab-item--${r.status?.toLowerCase()}`}
+                  >
+                    <div className="collab-item-head">
+                      <span className="collab-role">
+                        {r.projectInfo?.projectName}
+                      </span>
+                      <span
+                        className={`collab-usertype collab-usertype--${r.status?.toLowerCase()}`}
+                      >
+                        {r.status}
+                      </span>
+                    </div>
+
+                    <p className="collab-summary">
+                      Owner: {r.projectInfo?.owner}
+                    </p>
+
+                    {r.createdAt && (
+                      <p className="collab-meta">
+                        Enviada: {new Date(r.createdAt).toLocaleDateString()}
+                      </p>
+                    )}
+                    {r.updatedAt && (
+                      <p className="collab-meta">
+                        Actualizada:{" "}
+                        {new Date(r.updatedAt).toLocaleDateString()}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}
