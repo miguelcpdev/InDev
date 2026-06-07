@@ -391,7 +391,7 @@ export default function ProjectDetail() {
       <section className="project-tab-content">
         {tab === "devlogs" && (
           <div className="publication-list publication-list--detail">
-            {isAuthenticated && isOwner && (
+            {isAuthenticated && (isOwner || members.includes(user?.name)) && (
               <button
                 type="button"
                 className="btn-pixel btn-pixel--active"
@@ -520,8 +520,12 @@ export default function ProjectDetail() {
         )}
       </section>
       {voteModal && (
-        <div className="vote-modal-overlay" id="vote-modal" onClick={()=>setVoteModal(false)}>
-          <div className="vote-modal" onClick={(e)=> e.stopPropagation()}>
+        <div
+          className="vote-modal-overlay"
+          id="vote-modal"
+          onClick={() => setVoteModal(false)}
+        >
+          <div className="vote-modal" onClick={(e) => e.stopPropagation()}>
             <h2 className="vote-modal-title">Votar puntos</h2>
             <p className="vote-modal-text">
               Introduce la cantidad de puntos que quieres votar.
