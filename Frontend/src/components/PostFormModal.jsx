@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Modal from "./Modal";
 import {
   createPost,
@@ -28,7 +28,16 @@ export default function PostFormModal({
   }));
   const [files, setFiles] = useState([]);
   const [saving, setSaving] = useState(false);
-
+  useEffect(() => {
+    setForm({
+      subject: post?.subject ?? "",
+      description: post?.description ?? "",
+      textContent: post?.textContent ?? "",
+      postType: post?.postType ?? "NEWS",
+    });
+    // Limpiamos los archivos seleccionados del input por seguridad
+    setFiles([]);
+  }, [post]);
   const update = (field) => (e) =>
     setForm((f) => ({ ...f, [field]: e.target.value }));
 
@@ -136,19 +145,54 @@ export default function PostFormModal({
         </div>
         <div className="settings-field">
           <label className="auth-label">Archivos adjuntos</label>
-          <input
-            className="auth-input"
-            type="file"
-            accept="image/*"
-            multiple
-            onChange={(e) => setFiles([...(e.target.files ?? [])])}
-          />
+          <div
+            className="drop-zone"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              const file = e.dataTransfer.files?.[0];
+              if (file) setFiles([file]);
+            }}
+          >
+            {files.length > 0 ? (
+              files.map((file) => <p>{file.name + " "} </p>)
+            ) : (
+              <p className="modal-text">
+                Arrastra una imagen o haz{" "}
+                <span
+                  style={{ textDecoration: "underline", cursor: "pointer" }}
+                >
+                  click
+                </span>
+              </p>
+            )}
+            <input
+              className="auth-input"
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={(e) => setFiles([...(e.target.files ?? [])])}
+            />
+          </div>
         </div>
         <div className="settings-actions">
-          <button type="button" className="btn-ghost" onClick={onClose}>
+          <button
+            type="button"
+            className="modal-btn-cancel"
+            onClick={() => {
+              setForm({
+                subject: post?.subject ?? "",
+                description: post?.description ?? "",
+                textContent: post?.textContent ?? "",
+                postType: post?.postType ?? "NEWS",
+              });
+              setFiles([]);
+              onClose();
+            }}
+          >
             Cancelar
           </button>
-          <button type="submit" className="auth-submit" disabled={saving}>
+          <button type="submit" className="modal-btn" disabled={saving}>
             {saving ? "Guardando…" : isEdit ? "Guardar cambios" : "Publicar"}
           </button>
         </div>

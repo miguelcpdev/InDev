@@ -8,9 +8,20 @@
       name="description"
       content="InDev — plataforma social para descubrir, seguir y colaborar en videojuegos indie en desarrollo." />
     <title>InDev · Indie games in development</title>
+    <script>
+  (function() {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
+

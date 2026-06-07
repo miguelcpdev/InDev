@@ -29,7 +29,9 @@ public class Post {
     @ManyToOne
     private Project project;
     private String subject;
+    @Column(columnDefinition = "TEXT")
     private  String description;
+    @Column(columnDefinition = "TEXT")
     private String textContent;
     @Enumerated(EnumType.STRING)
     private PostType postType;

@@ -10,6 +10,7 @@ export default function PublicationItem({
   canManage = false,
   onEdit,
   onDelete,
+  className = "",
 }) {
   if (!publication) return null;
   const type = getPostTypeMeta(publication.postType);
@@ -17,17 +18,15 @@ export default function PublicationItem({
   const projectName = publication.project;
 
   return (
-    <article className="pub-item">
+    <Link
+      className={`pub-item ${className}`}
+      to={`/posts/${publication.id}`}
+      state={{ post: publication }}
+    >
       <span className={`pub-type pub-type--${type.tone}`}>{type.label}</span>
       <div className="pub-body">
         <h4 className="pub-title">
-          <Link
-            to={`/posts/${publication.id}`}
-            state={{ post: publication }}
-            className="pub-title-link"
-          >
-            {publication.subject}
-          </Link>
+          <p className="pub-title-link">{publication.subject}</p>
         </h4>
         {excerpt && <p className="pub-excerpt">{excerpt}</p>}
         <div className="pub-meta">
@@ -63,7 +62,7 @@ export default function PublicationItem({
           <div className="pub-actions">
             <button
               type="button"
-              className="pub-action"
+              className="modal-btn-cancel"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -74,7 +73,7 @@ export default function PublicationItem({
             </button>
             <button
               type="button"
-              className="pub-action pub-action--danger"
+              className=" modal-btn-cancel"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -86,6 +85,6 @@ export default function PublicationItem({
           </div>
         )}
       </div>
-    </article>
+    </Link>
   );
 }

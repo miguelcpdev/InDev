@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { getPosts } from "../api/publicationsService";
 import { getPostTypeMeta } from "../data/constants";
 import { formatDate } from "../utils/formatDate";
+import { useAuth } from "../hooks/useAuth";
 
 // No existe endpoint "get post by id"; si llegamos por URL directa
 // escaneamos el feed público hasta encontrarlo (espejo de findProjectById).
@@ -25,12 +26,15 @@ export default function PostDetail() {
   const post = statePost ?? fetched;
   const [viewerOpen, setViewerOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-
   const openViewer = (index) => {
     setActiveIndex(index);
     setViewerOpen(true);
   };
+  const { pathname } = useLocation();
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   const closeViewer = () => setViewerOpen(false);
 
   const next = () => setActiveIndex((i) => (i + 1) % files.length);
@@ -130,17 +134,13 @@ export default function PostDetail() {
           </div>
         )}
 
-        <Link to="/projects" className="text-link">
+        <Link to={-1} className="text-link">
           ← Volver
         </Link>
       </article>
 
       {viewerOpen && (
         <div className="viewer-overlay" onClick={closeViewer}>
-          <button className="viewer-close" onClick={closeViewer}>
-            ×
-          </button>
-
           <button
             className="viewer-nav viewer-prev"
             onClick={(e) => {

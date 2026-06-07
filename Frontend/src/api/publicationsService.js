@@ -33,8 +33,13 @@ export const createPost = async (projectId, data, files = []) => {
   );
   files.forEach((file) => formData.append("files", file));
   const { data: response } = await axiosConfig.post(
-    `/post/${projectId}`,
+    `/post-project/${projectId}`,
     formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    },
   );
   return response;
 };

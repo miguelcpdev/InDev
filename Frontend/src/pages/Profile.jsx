@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import PointsBadge from "../components/PointsBadge";
 import ProjectCard from "../components/ProjectCard";
 import { getProfile, updateProfile } from "../api/profileService";
@@ -31,7 +31,10 @@ export default function Profile() {
   const [avatarFile, setAvatarFile] = useState(null);
   const [userRequests, setUserRequests] = useState([]);
   const [userRequestsModal, setUserRequestsModal] = useState(false);
-
+ const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   useEffect(() => {
     if (notice) {
       setTimeout(() => {

@@ -121,6 +121,7 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
+    @Transactional
     public void deletePost(Long postId, Long userId) {
         User user = userService.getAuthenticated();
         if(!user.getId().equals( userId)){
