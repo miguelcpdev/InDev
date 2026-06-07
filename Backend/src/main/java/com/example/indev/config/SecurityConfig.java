@@ -40,7 +40,7 @@ public class SecurityConfig {
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(List.of("http://localhost:4200", "https://indev-platform.vercel.app", "https://indev-platform-production.vercel.app"));  // Frontend
+        config.setAllowedOriginPatterns(List.of("http://localhost:4200", "https://indev-platform.vercel.app", "https://indev-platform-production.vercel.app", "https://i2e27.run.place" ));  // Frontend
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
@@ -73,6 +73,7 @@ public class SecurityConfig {
                     .requestMatchers("/project/*/*").authenticated()
                     .requestMatchers("/project").authenticated()
                     .requestMatchers(HttpMethod.GET,"/project/**").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/post-project/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/post/**").permitAll()
                     .requestMatchers("/games").permitAll()
                     .requestMatchers("/ranking").permitAll()
