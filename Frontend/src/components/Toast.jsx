@@ -22,7 +22,7 @@ export default function Toast() {
       {ctx.toasts.map((t) => (
         <div
           key={t.id}
-          className={`toast toast--${t.type}`}
+          className={`toast toast--${t.type} ${t.closing ? "toast--closing" : ""}`}
           role={t.type === "error" ? "alert" : "status"}
         >
           <span className="toast-icon" aria-hidden="true">

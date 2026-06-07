@@ -852,6 +852,49 @@ paths:
           description: Unauthorized
         '404':
           description: Error updating post
+  /post/search:
+    get:
+      tags: [ Posts ]
+      summary: Search posts by user input
+      description: Get posts paginated filtered by user input (matches post subject or description, prioritizing subject matches).
+      operationId: getPostsByUserInput
+
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            example: 0
+          required: true
+          description: Page number
+
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            example: 10
+          required: true
+          description: Number of items per page
+
+        - in: query
+          name: userInput
+          schema:
+            type: string
+            example: "chat app"
+          required: true
+          description: Text to search in post subject or description
+
+      responses:
+        '200':
+          description: Projects found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostResponseList'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Posts not found
 
   /post/{userId}/{postId}:
     post:
@@ -1233,15 +1276,26 @@ components:
         id:
           type: integer
           format: int64
-        project:
-          type: string
+        projectInfo:
+          type: object
+          properties:
+            projectId:
+              type: integer
+              format: int64
+            projectName:
+              type: string
+            members:
+              type: array
+              items:
+                type: integer
+                format: int64
         userInfo:
           type: object
           properties:
-            id:
+            userId:
               type: integer
               format: int64
-            name:
+            userName:
               type: string
         subject:
           type: string
@@ -1533,7 +1587,6 @@ components:
       type: object
       required:
         - owner
-        - members
         - projectName
         - projectDescription
       properties:

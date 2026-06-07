@@ -5,7 +5,8 @@ import PublicationItem from "../components/PublicationItem";
 import StatusChip from "../components/StatusChip";
 import { useAuth } from "../hooks/useAuth";
 import { getProjects } from "../api/projectsService";
-import { getPostsByProjectId } from "../api/publicationsService";
+import { deletePost, getPostsByProjectId } from "../api/publicationsService";
+import ProjectFormModal from "../components/ProjectFormModal";
 import {
   addFavorite,
   getFavorites,
@@ -19,6 +20,8 @@ import {
 } from "../api/collabService";
 import { SEARCHING_POST_TYPES } from "../data/constants";
 import { formatDate } from "../utils/formatDate";
+import PostFormModal from "../components/PostFormModal";
+import { useToast } from "../hooks/useToast";
 
 const COVERS = [
   "/projectPlaceHolder1.webp",
@@ -58,16 +61,32 @@ export default function ProjectDetail() {
   const [requests, setRequests] = useState([]);
   const [tab, setTab] = useState("devlogs");
   const [following, setFollowing] = useState(false);
-  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(!location.state?.project);
   const [voteModal, setVoteModal] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [requestModal, setRequestModal] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
+  const [postOpen, setPostOpen] = useState(false);
+  const [deletingPosts, setDeletingPosts] = useState([]);
+  const [editingPost, setEditingPost] = useState(null);
   const isOwner = useMemo(
     () => Boolean(project && user?.name && project.owner === user.name),
     [project, user?.name],
   );
+  const { pathname } = useLocation();
+  const toast = useToast();
+  const [isExpanded, setIsExpanded] = useState(false);
+  const DESCRIPTION_LIMIT = 150;
+  const description = project?.projectDescription ?? "";
+  const isLongDescription = description.length > DESCRIPTION_LIMIT;
+  const displayedDescription =
+    isExpanded || !isLongDescription
+      ? description
+      : `${description.slice(0, DESCRIPTION_LIMIT)}...`;
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   // Carga el proyecto (si llegamos por URL directa) y sus publicaciones.
   useEffect(() => {
     let alive = true;
@@ -119,9 +138,14 @@ export default function ProjectDetail() {
     };
   }, [isOwner, user?.id, project?.id]);
 
+  const handleEditPost = (post) => {
+    setEditingPost(post);
+    setPostOpen(true);
+  };
+
   const toggleFavorite = async () => {
     if (!isAuthenticated || !user?.id || !project?.id) {
-      setNotice("Inicia sesión para seguir proyectos.");
+      toast.info("Inicia sesión para seguir proyectos.");
       return;
     }
     try {
@@ -133,18 +157,18 @@ export default function ProjectDetail() {
         setFollowing(true);
       }
     } catch {
-      setNotice("No se pudo actualizar favoritos.");
+      toast.error("No se pudo actualizar favoritos.");
     }
   };
 
   const vote = async (quantity) => {
     if (!isAuthenticated || !user?.id || !project?.id) {
-      setNotice("Inicia sesión para votar.");
+      toast.info("Inicia sesión para votar.");
       return;
     }
 
     if (quantity < 1) {
-      setNotice("No puedes votar menos de un punto");
+      toast.info("No puedes votar menos de un punto");
       return;
     }
     try {
@@ -159,23 +183,38 @@ export default function ProjectDetail() {
         replace: true,
         state: { ...(location.state ?? {}), project: updated },
       });
-      setNotice("¡Punto añadido!");
+      toast.success("¡Punto añadido!");
     } catch {
-      setNotice("No puedes dar puntos a este proyecto.");
+      toast.error("Puntos no añadidos....");
     }
   };
+  const handleDeletePost = (postId) => {
+    if (!user?.id) return;
 
+    setDeletingPosts((prev) => [...prev, postId]);
+
+    setTimeout(async () => {
+      try {
+        await deletePost(user.id, postId);
+        setPosts((prev) => prev.filter((post) => post.id !== postId));
+        toast.success("Publicación eliminada.");
+      } catch {
+        setDeletingPosts((prev) => prev.filter((id) => id !== postId));
+        toast.error("No se pudo borrar la publicación.");
+      }
+    }, 280);
+  };
   const requestJoin = async () => {
     if (!isAuthenticated || !user?.id || !project?.id) {
-      setNotice("Inicia sesión para solicitar unirte.");
+      toast.info("Inicia sesión para solicitar unirte.");
       return;
     }
     try {
       await createJoinRequest(user.id, project.id);
-      setNotice("Solicitud enviada al equipo.");
+      toast.success("Solicitud enviada al equipo.");
     } catch (err) {
-      setNotice(
-        err?.response?.status === 400
+      toast.error(
+        (err?.response?.status ?? 0) === 400
           ? "Ya enviaste una solicitud o ya eres miembro."
           : "No se pudo enviar la solicitud.",
       );
@@ -193,7 +232,7 @@ export default function ProjectDetail() {
         state: { ...(location.state ?? {}), project: updated },
       });
     } catch {
-      setNotice("No se pudo procesar la solicitud.");
+      toast.error("No se pudo procesar la solicitud.");
     }
   };
 
@@ -244,9 +283,18 @@ export default function ProjectDetail() {
               <span className="pixel-tag">{project.owner}</span>
             </div>
             <h1 className="project-banner-title">{project.projectName}</h1>
-            <p className="project-banner-tagline">
-              {project.projectDescription}
-            </p>
+            <div className="project-banner-tagline-container">
+              <p className="project-banner-tagline">{displayedDescription}</p>
+              {isLongDescription && (
+                <button
+                  type="button"
+                  className="btn-text-toggle"
+                  onClick={() => setIsExpanded(!isExpanded)}
+                >
+                  {isExpanded ? "Ver menos ↑" : "Ver más ↓"}
+                </button>
+              )}
+            </div>
           </div>
           <div className="project-banner-actions">
             {isOwner && (
@@ -285,19 +333,21 @@ export default function ProjectDetail() {
                 className="btn-pixel btn-request"
                 disabled={isOwner || members.includes(user?.name)}
                 onClick={requestJoin}
+                title="Solicitud para unirse al proyecto"
+              ></button>
+            )}
+            {isOwner && (
+              <button
+                type="button"
+                className="btn-pixel"
+                onClick={() => setEditOpen(true)}
               >
-                Solicitar unirse
+                Editar proyecto
               </button>
             )}
           </div>
         </div>
       </header>
-
-      {notice && (
-        <p className="auth-error" style={{ textAlign: "center" }}>
-          {notice}
-        </p>
-      )}
 
       <div className="project-stats-bar">
         <div className="project-stats-inner">
@@ -341,22 +391,39 @@ export default function ProjectDetail() {
       <section className="project-tab-content">
         {tab === "devlogs" && (
           <div className="publication-list publication-list--detail">
-            {posts.length === 0 ? (
-              <div className="empty-state">
-                <p className="empty-state-title">Aún no hay publicaciones.</p>
-                <p className="empty-state-sub">
-                  El equipo todavía está preparando su primer devlog.
-                </p>
-              </div>
-            ) : (
-              posts.map((p) => (
-                <PublicationItem
-                  key={p.id}
-                  publication={p}
-                  showProject={false}
-                />
-              ))
+            {isAuthenticated && isOwner && (
+              <button
+                type="button"
+                className="btn-pixel btn-pixel--active"
+                onClick={() => setPostOpen(true)}
+              >
+                + Nueva publicación
+              </button>
             )}
+            <div>
+              {posts.length === 0 ? (
+                <div className="empty-state">
+                  <p className="empty-state-title">Aún no hay publicaciones.</p>
+                  <p className="empty-state-sub">
+                    El equipo todavía está preparando su primer devlog.
+                  </p>
+                </div>
+              ) : (
+                posts.map((p) => (
+                  <PublicationItem
+                    key={p.id}
+                    publication={p}
+                    showProject={false}
+                    canManage={members.includes(user?.name)}
+                    onDelete={() => handleDeletePost(p.id)}
+                    onEdit={() => handleEditPost(p)}
+                    className={
+                      deletingPosts.includes(p.id) ? "pub-item--removing" : ""
+                    }
+                  />
+                ))
+              )}
+            </div>
           </div>
         )}
 
@@ -459,11 +526,7 @@ export default function ProjectDetail() {
             <p className="vote-modal-text">
               Introduce la cantidad de puntos que quieres votar.
             </p>
-            {notice && (
-              <p className="auth-error" style={{ textAlign: "center" }}>
-                {notice}
-              </p>
-            )}
+
             <div className="vote-input-container">
               <input
                 type="number"
@@ -499,8 +562,11 @@ export default function ProjectDetail() {
       )}
 
       {requestModal && (
-        <div className="request-modal-overlay" onClick={()=> setRequestModal(false)}>
-          <div className="request-modal" onClick={(e)=> e.stopPropagation()}>
+        <div
+          className="request-modal-overlay"
+          onClick={() => setRequestModal(false)}
+        >
+          <div className="request-modal" onClick={(e) => e.stopPropagation()}>
             <div className="request-modal-header">
               <h2 className="request-modal-title">Solicitudes</h2>
 
@@ -563,6 +629,31 @@ export default function ProjectDetail() {
           </div>
         </div>
       )}
+      <ProjectFormModal
+        open={editOpen}
+        onClose={() => setEditOpen(false)}
+        onSaved={(updated) => setProject(updated)}
+        project={project}
+        userId={user?.id}
+      />
+      <PostFormModal
+        onClose={() => {
+          setPostOpen(false);
+          setEditingPost(null);
+        }}
+        onSaved={(savedPost) =>
+          setPosts((prev) =>
+            editingPost
+              ? prev.map((p) => (p.id === savedPost.id ? savedPost : p))
+              : [...prev, savedPost],
+          )
+        }
+        open={postOpen}
+        projectId={project?.id}
+        userId={user?.id}
+        post={editingPost}
+        canManage={members.includes(user?.name)}
+      />
     </main>
   );
 }

@@ -9,6 +9,7 @@ import ProjectDetail from "../pages/ProjectDetail";
 import PostDetail from "../pages/PostDetail";
 import Ranking from "../pages/Ranking";
 import Register from "../pages/Register";
+import Posts from "../pages/Posts"
 
 export default function AppRouter() {
   return (
@@ -19,6 +20,7 @@ export default function AppRouter() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/posts/:id" element={<PostDetail />} />
+          <Route path="/posts" element={<Posts />} />
           <Route path="/ranking" element={<Ranking />} />
           <Route
             path="/profile"

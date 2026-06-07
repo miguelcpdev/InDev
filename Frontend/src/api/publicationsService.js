@@ -9,7 +9,13 @@ export const getPosts = async ({ page = 0, limit = 10, postType } = {}) => {
   const { data } = await axiosConfig.get("/post", { params });
   return data;
 };
-
+// GET /project/search?page&limit&userInput  → ProjectResponse[]
+export const searchPosts = async ({ page = 0, limit = 10, userInput }) => {
+  const { data } = await axiosConfig.get("/post/search", {
+    params: { page, limit, userInput },
+  });
+  return data;
+};
 // GET /post/{projectId}  → PostResponse[]
 export const getPostsByProjectId = async (projectId) => {
   const { data } = await axiosConfig.get(`/post-project/${projectId}`);
@@ -33,8 +39,13 @@ export const createPost = async (projectId, data, files = []) => {
   );
   files.forEach((file) => formData.append("files", file));
   const { data: response } = await axiosConfig.post(
-    `/post/${projectId}`,
+    `/post-project/${projectId}`,
     formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    },
   );
   return response;
 };

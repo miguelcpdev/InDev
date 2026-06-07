@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { useToast } from "../hooks/useToast";
 
 export default function Register() {
   const navigate = useNavigate();
@@ -12,17 +13,15 @@ export default function Register() {
     confirmPassword: "",
     userType: "USER",
   });
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const toast = useToast();
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
     if (form.password !== form.confirmPassword) {
-      setError("Las contraseñas no coinciden.");
+      toast.error("Las contraseñas no coinciden.");
       return;
     }
     setLoading(true);
@@ -35,6 +34,7 @@ export default function Register() {
       };
 
       await register(request);
+      toast.success(request.name + " registrado con éxito.");
       navigate("/");
     } catch (err) {
       const status = err?.response?.status;
@@ -44,7 +44,7 @@ export default function Register() {
           : status === 400
             ? "Revisa los campos: el nombre admite 25 caracteres y la contraseña entre 6 y 25."
             : "Error al registrarse. Inténtalo de nuevo.";
-      setError(fallback);
+      toast.error(fallback);
     } finally {
       setLoading(false);
     }
@@ -55,7 +55,13 @@ export default function Register() {
       {/* Panel izquierdo — imagen de fondo + branding */}
       <div className="auth-brand">
         <div className="auth-brand-bg">
-          <img src="/background4.webp" alt="" />
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcSet="/background4-small.webp"
+            />
+            <img src="/background4.webp" alt="" />
+          </picture>
           <div className="auth-brand-overlay" />
         </div>
         <div className="auth-brand-content">
@@ -179,8 +185,6 @@ export default function Register() {
                 autoComplete="new-password"
               />
             </div>
-
-            {error && <p className="auth-error">{error}</p>}
 
             <button type="submit" className="auth-submit" disabled={loading}>
               {loading ? "Creando cuenta…" : "Crear cuenta"}

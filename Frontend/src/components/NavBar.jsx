@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { to: "/", label: "INICIO", end: true },
   { to: "/projects", label: "PROYECTOS" },
   { to: "/ranking", label: "RANKING" },
+  { to: "/posts", label: "PUBLICACIONES" },
 ];
 
 export default function Navbar() {

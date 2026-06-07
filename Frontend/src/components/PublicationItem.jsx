@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { getPostTypeMeta } from "../data/constants";
 import { formatDate } from "../utils/formatDate";
 
@@ -10,42 +10,46 @@ export default function PublicationItem({
   canManage = false,
   onEdit,
   onDelete,
+  className = "",
 }) {
   if (!publication) return null;
   const type = getPostTypeMeta(publication.postType);
   const excerpt = publication.description || publication.textContent;
-  const projectName = publication.project;
-
+  const projectName = publication.projectInfo?.projectName;
+  const navigate = useNavigate();
+  const handleCardClick = () => {
+    navigate(`/posts/${publication.id}`, { state: { post: publication } });
+  };
   return (
-    <article className="pub-item">
+    <article className={`pub-item ${className}`} onClick={handleCardClick}>
       <span className={`pub-type pub-type--${type.tone}`}>{type.label}</span>
       <div className="pub-body">
         <h4 className="pub-title">
-          <Link
-            to={`/posts/${publication.id}`}
-            state={{ post: publication }}
-            className="pub-title-link"
-          >
-            {publication.subject}
-          </Link>
+          <p className="pub-title-link">{publication.subject}</p>
         </h4>
         {excerpt && <p className="pub-excerpt">{excerpt}</p>}
         <div className="pub-meta">
           {showProject &&
             projectName &&
             (projectId ? (
-              <Link to={`/projects/${projectId}`} className="pub-meta-link">
+              <Link
+                to={`/projects/${projectId}`}
+                className="pub-meta-link"
+                onClick={(e) => e.stopPropagation()}
+              >
                 {projectName}
               </Link>
             ) : (
               <span className="pub-meta-link">{projectName}</span>
             ))}
-          {publication.userInfo?.name && (
+          {publication.userInfo?.userName && (
             <>
               <span className="pub-meta-sep" aria-hidden="true">
                 ·
               </span>
-              <span className="pub-meta-dim">{publication.userInfo.name}</span>
+              <span className="pub-meta-dim">
+                {publication.userInfo.userName}
+              </span>
             </>
           )}
           {publication.createdAt && (
@@ -63,7 +67,7 @@ export default function PublicationItem({
           <div className="pub-actions">
             <button
               type="button"
-              className="pub-action"
+              className="modal-btn-cancel"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -74,7 +78,7 @@ export default function PublicationItem({
             </button>
             <button
               type="button"
-              className="pub-action pub-action--danger"
+              className=" modal-btn-cancel"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();

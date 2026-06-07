@@ -66,6 +66,11 @@ export const updateProjectImage = async (userId, projectId, file) => {
   const { data } = await axiosConfig.post(
     `/project/${userId}/${projectId}`,
     formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    },
   );
   return data;
 };
