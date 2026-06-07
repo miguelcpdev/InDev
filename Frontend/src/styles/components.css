@@ -3813,9 +3813,8 @@ body {
 }
 
 .project-banner-cover {
-  width: 132px;
+  width: 135px;
   aspect-ratio: 3 / 4;
-  border-radius: var(--r-sm);
   overflow: hidden;
   border: 2px solid rgba(241, 191, 80, 0.4);
   box-shadow: var(--shadow);
