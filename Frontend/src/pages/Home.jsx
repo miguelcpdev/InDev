@@ -247,7 +247,7 @@ export default function Home() {
                 <PublicationItem
                   key={pub.id}
                   publication={pub}
-                  projectId={pub.projectInfo.projectId}
+                  projectId={pub.projectInfo?.projectId}
                 />
               ))
             )}

@@ -1634,7 +1634,9 @@ body {
 
 .feature-section {
   position: relative;
+  width: 100%;
   min-height: 360px;
+  max-height: 550px;
   aspect-ratio: auto;
   overflow: hidden;
 }
