@@ -153,8 +153,8 @@ export default function ProjectFormModal({
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault();
-              const file = e.dataTransfer.files?.[0];
-              if (file) setAvatarFile(file);
+              const dropped = e.dataTransfer.files?.[0];
+              if (dropped) setFile(dropped);
             }}
           >
             {file ? (
