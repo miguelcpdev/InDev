@@ -71,7 +71,7 @@ export default function Register() {
           </Link>
           <h2 className="auth-brand-title">
             <span className="auth-brand-line">Únete a InDev</span>
-            <span className="auth-brand-line auth-brand-gold">tGo Indie</span>
+            <span className="auth-brand-line auth-brand-gold">Go Indie</span>
           </h2>
           <p className="auth-brand-sub">
             Únete a la comunidad. Comparte proyectos.
