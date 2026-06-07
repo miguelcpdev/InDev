@@ -520,8 +520,8 @@ export default function ProjectDetail() {
         )}
       </section>
       {voteModal && (
-        <div className="vote-modal-overlay" id="vote-modal">
-          <div className="vote-modal">
+        <div className="vote-modal-overlay" id="vote-modal" onClick={()=>setVoteModal(false)}>
+          <div className="vote-modal" onClick={(e)=> e.stopPropagation()}>
             <h2 className="vote-modal-title">Votar puntos</h2>
             <p className="vote-modal-text">
               Introduce la cantidad de puntos que quieres votar.
@@ -548,7 +548,7 @@ export default function ProjectDetail() {
                 Cancelar
               </button>
               <button
-                className="vote-modal-btn"
+                className="modal-btn"
                 disabled={isOwner || members.includes(user?.name)}
                 onClick={() => {
                   vote(quantity);
