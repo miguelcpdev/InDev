@@ -65,6 +65,7 @@ export default function ProjectDetail() {
   const [voteModal, setVoteModal] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [requestModal, setRequestModal] = useState(false);
+  const [deleteModal, setDeleteModal] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [postOpen, setPostOpen] = useState(false);
   const [deletingPosts, setDeletingPosts] = useState([]);
@@ -302,6 +303,13 @@ export default function ProjectDetail() {
             </div>
           </div>
           <div className="project-banner-actions">
+            {isOwner && (
+              <button
+                type="button"
+                className="btn-pixel btn-pixel--delete"
+                onClick={() => setDeleteModal(true)}
+              ></button>
+            )}
             {isOwner && (
               <button
                 type="button"
@@ -635,6 +643,49 @@ export default function ProjectDetail() {
                 ))}
               </div>
             )}
+          </div>
+        </div>
+      )}
+      {deleteModal && (
+        <div
+          className="request-modal-overlay"
+          onClick={() => setDeleteModal(false)}
+        >
+          <div className="request-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="request-modal-header">
+              <h2 className="request-modal-title">Eliminar proyecto</h2>
+
+              <button
+                type="button"
+                className="request-modal-close"
+                onClick={() => setDeleteModal(false)}
+                aria-label="Cerrar modal de solicitudes"
+              >
+                ×
+              </button>
+            </div>
+            <div className="divider"></div>
+
+            <div className="request-modal-empty">
+              <p className="request-modal-empty-title">
+                ¿Desea eliminar este proyecto?
+              </p>
+              <p className="request-modal-empty-text">
+                Este proceso es irreversible...
+              </p>
+            </div>
+            <div className="settings-actions">
+              <button
+                className="modal-btn-cancel"
+                type="button"
+                onClick={() => setDeleteModal(false)}
+              >
+                Cancelar
+              </button>
+              <button className="modal-btn modal-btn-delete" type="button">
+                Eliminar
+              </button>
+            </div>
           </div>
         </div>
       )}

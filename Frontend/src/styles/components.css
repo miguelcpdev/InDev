@@ -1307,12 +1307,10 @@ body {
 }
 [data-theme="light"] .hero-line:first-child {
   color: rgba(233, 231, 220, 0.95);
-
 }
 [data-theme="dark"] .hero-line:first-child {
   color: rgba(19, 17, 15, 0.888);
   color: rgba(233, 231, 220, 0.95);
-
 }
 .hero-line {
   display: inline-block;
@@ -3737,6 +3735,41 @@ body {
   background-color: var(--bg-3);
   border: 2px solid rgba(241, 191, 80, 0.5);
   border-radius: 50%;
+}
+.btn-pixel--delete {
+  position: relative;
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background-color: var(--bg-3);
+  border: 2px solid rgba(241, 91, 80, 0.5);
+  border-radius: 50%;
+}
+.btn-pixel--delete:hover {
+  border: 2px solid rgba(255, 101, 90, 0.801);
+}
+.btn-pixel--delete::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background-color: rgba(255, 93, 81, 0.726);
+  mask-image: url("/icons/trash.svg");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+
+  -webkit-mask-image: url("/icons/trash.svg");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.btn-pixel--delete {
+  background-image: url("/icons/bell.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 20px 20px;
 }
 .btn-pixel:active:not(:disabled) {
   transform: translateY(2px);
