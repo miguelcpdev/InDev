@@ -21,11 +21,12 @@ export default function Navbar() {
   const currentLanguage = i18n.resolvedLanguage || i18n.language || "es";
 
   const [isLangOpen, setIsLangOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  const currentLang = LANGUAGES.find((l) => currentLanguage.startsWith(l.code));
+  const currentLang =
+    LANGUAGES.find((l) => currentLanguage.startsWith(l.code)) ?? LANGUAGES[0];
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
@@ -42,7 +43,6 @@ export default function Navbar() {
     };
 
     media.addEventListener("change", handler);
-
     return () => media.removeEventListener("change", handler);
   }, []);
 
@@ -60,6 +60,7 @@ export default function Navbar() {
   const handleLanguageChange = (languageCode) => {
     i18n.changeLanguage(languageCode);
     localStorage.setItem("i18nextLng", languageCode);
+    setIsLangOpen(false);
     closeMenu();
   };
 
@@ -99,9 +100,11 @@ export default function Navbar() {
           <div className="language-switcher" ref={dropdownRef}>
             <button
               type="button"
-              className="language-trigger"
+              className={`language-trigger ${isLangOpen ? "is-open" : ""}`}
               onClick={() => setIsLangOpen((prev) => !prev)}
               aria-label={t("navbar.language.label")}
+              aria-haspopup="menu"
+              aria-expanded={isLangOpen}
             >
               <img
                 src={`/flags/${currentLang.code}.svg`}
@@ -111,17 +114,18 @@ export default function Navbar() {
             </button>
 
             {isLangOpen && (
-              <div className="language-dropdown">
+              <div className="language-dropdown" role="menu">
                 {LANGUAGES.map((lang) => (
                   <button
                     key={lang.code}
+                    type="button"
                     className={`language-option ${
                       currentLanguage.startsWith(lang.code) ? "active" : ""
                     }`}
-                    onClick={() => {
-                      handleLanguageChange(lang.code);
-                      setIsLangOpen(false);
-                    }}
+                    onClick={() => handleLanguageChange(lang.code)}
+                    aria-label={lang.name}
+                    title={lang.name}
+                    role="menuitem"
                   >
                     <img
                       src={`/flags/${lang.code}.svg`}
@@ -182,7 +186,10 @@ export default function Navbar() {
             type="button"
             aria-label={t("navbar.aria.menu")}
             aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen((p) => !p)}
+            onClick={() => {
+              setIsMenuOpen((prev) => !prev);
+              setIsLangOpen(false);
+            }}
           >
             <span className="bar" />
             <span className="bar" />
