@@ -133,6 +133,12 @@ public class PostServiceImpl implements PostService {
         if(!post.getProject().getMembers().contains(user)){
             throw new MemberNotFoundException(user.getId().toString());
         }
+
+        for (String file : post.getAttachedFiles()) {
+            String filename = extractFileName(file);
+            supabaseStorageService.deleteFile("POST_FILES", filename);
+        }
+
         postRepository.delete(post);
 
     }
@@ -243,5 +249,8 @@ public class PostServiceImpl implements PostService {
 
     private Page<Post> getByPostType(String postType, Pageable pageable) {
         return postRepository.findAllByPostType(PostType.fromString(postType), pageable);
+    }
+    private String extractFileName(String url) {
+        return url.substring(url.lastIndexOf("/") + 1);
     }
 }
