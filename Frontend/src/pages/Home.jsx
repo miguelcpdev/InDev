@@ -8,6 +8,7 @@ import { getPosts } from "../api/publicationsService";
 import { SEARCHING_POST_TYPES } from "../data/constants";
 import { getLastGames } from "../api/gamesService";
 import { useAuth } from "../hooks/useAuth";
+import { useTranslation } from "react-i18next";
 
 const COVERS = [
   "/projectPlaceHolder1.webp",
@@ -16,6 +17,7 @@ const COVERS = [
   "/projectPlaceHolder4.webp",
   "/projectPlaceHolder5.webp",
 ];
+
 const COVERS_SMALL = [
   "/projectPlaceHolder1-small.webp",
   "/projectPlaceHolder2-small.webp",
@@ -23,9 +25,12 @@ const COVERS_SMALL = [
   "/projectPlaceHolder4-small.webp",
   "/projectPlaceHolder5-small.webp",
 ];
+
 const PLACEHOLDER_COVER = COVERS[Math.floor(Math.random() * COVERS.length)];
+
 const PLACEHOLDER_COVER_SMALL =
   COVERS_SMALL[Math.floor(Math.random() * COVERS_SMALL.length)];
+
 async function loadHome() {
   const [projects, games, ranked, posts] = await Promise.all([
     getProjects({ page: 0, limit: 12 }).catch(() => []),
@@ -33,19 +38,25 @@ async function loadHome() {
     getMostRatedProjects().catch(() => []),
     getPosts({ page: 0, limit: 20 }).catch(() => []),
   ]);
+
   return { projects, games, ranked, posts };
 }
 
 export default function Home() {
+  const { t } = useTranslation();
+
   const { data, loading } = useFetch(loadHome, []);
   const { isAuthenticated } = useAuth();
+
   const projects = data?.projects ?? [];
   const games = data?.games ?? [];
   const ranked = data?.ranked ?? [];
   const posts = data?.posts ?? [];
+
   const spotlight = projects.slice(0, 6);
   const trending = ranked.slice(0, 5);
   const recentDevlogs = posts.slice(0, 5);
+
   const openCollabs = posts
     .filter((p) => SEARCHING_POST_TYPES.includes(p.postType))
     .slice(0, 3);
@@ -65,26 +76,25 @@ export default function Home() {
           <div className="hero-overlay" />
           <div className="hero-scanlines" aria-hidden="true" />
         </div>
+
         <div className="hero-content">
-          <p className="hero-eyebrow">
-            Plataforma social · Indie en desarrollo
-          </p>
+          <p className="hero-eyebrow">{t("home.hero.eyebrow")}</p>
+
           <h1 className="hero-h1">
-            <span className="hero-line">In</span>
-            <span className="hero-line">Dev</span>
+            <span className="hero-line">{t("home.hero.title1")}</span>
+            <span className="hero-line">{t("home.hero.title2")}</span>
           </h1>
-          <p className="hero-sub">
-            Descubre, sigue y participa en videojuegos indie mientras se crean.
-            Devlogs, hitos y llamadas de colaboración —todo girando alrededor
-            del proyecto, no del feed.
-          </p>
+
+          <p className="hero-sub">{t("home.hero.subtitle")}</p>
+
           <div className="hero-actions">
             <Link to="/projects" className="hero-cta hero-cta--primary">
-              Explorar proyectos →
+              {t("home.hero.explore")}
             </Link>
+
             {!isAuthenticated && (
               <Link to="/register" className="hero-cta">
-                Crear cuenta ↗
+                {t("home.hero.register")}
               </Link>
             )}
           </div>
@@ -94,49 +104,40 @@ export default function Home() {
       {/* 2. PILARES */}
       <section className="pillars-section">
         <div className="pillars-header">
-          <p className="eyebrow">Cómo funciona InDev</p>
-          <h2 className="section-heading">Cuatro pilares, un solo espacio</h2>
+          <p className="eyebrow">{t("home.pillars.eyebrow")}</p>
+          <h2 className="section-heading">{t("home.pillars.title")}</h2>
         </div>
+
         <div className="pillars-grid">
           <article className="pillar-card">
             <span className="pillar-index">01</span>
-            <h3 className="pillar-title">Descubrimiento continuo</h3>
-            <p className="pillar-text">
-              Sigue proyectos desde su prototipo. Estado de desarrollo y un
-              ranking por puntos te ayudan a encontrar lo nuevo sin ahogarte en
-              feeds genéricos.
-            </p>
+            <h3 className="pillar-title">{t("home.pillars.1.title")}</h3>
+            <p className="pillar-text">{t("home.pillars.1.text")}</p>
           </article>
+
           <article className="pillar-card">
             <span className="pillar-index">02</span>
-            <h3 className="pillar-title">Publicaciones tipadas</h3>
-            <p className="pillar-text">
-              Novedades, lanzamientos o llamadas de ayuda. Cada publicación está
-              clasificada y vinculada al proyecto al que pertenece.
-            </p>
+            <h3 className="pillar-title">{t("home.pillars.2.title")}</h3>
+            <p className="pillar-text">{t("home.pillars.2.text")}</p>
           </article>
+
           <article className="pillar-card">
             <span className="pillar-index">03</span>
-            <h3 className="pillar-title">Interacción contextual</h3>
-            <p className="pillar-text">
-              Feedback estructurado en torno a hitos reales del desarrollo. Nada
-              de métricas vanidosas: prioridad a la conversación útil.
-            </p>
+            <h3 className="pillar-title">{t("home.pillars.3.title")}</h3>
+            <p className="pillar-text">{t("home.pillars.3.text")}</p>
           </article>
+
           <article className="pillar-card">
             <span className="pillar-index">04</span>
-            <h3 className="pillar-title">Postulación a equipos</h3>
-            <p className="pillar-text">
-              Programadores, artistas, músicos o testers responden a solicitudes
-              abiertas y se integran a proyectos vivos.
-            </p>
+            <h3 className="pillar-title">{t("home.pillars.4.title")}</h3>
+            <p className="pillar-text">{t("home.pillars.4.text")}</p>
           </article>
         </div>
       </section>
 
       {/* 3. TIRA HORIZONTAL DE PORTADAS */}
       {games.length > 0 && (
-        <div className="covers-strip" aria-label="Proyectos activos">
+        <div className="covers-strip" aria-label={t("home.covers.ariaLabel")}>
           <div className="covers-track">
             {[...games, ...games].map((g, i) => (
               <div className="cover-wrapper" key={i}>
@@ -159,17 +160,17 @@ export default function Home() {
       <section className="spotlight-section">
         <div className="spotlight-header">
           <p className="spotlight-counter">
-            {projects.length} proyectos abiertos
+            {t("home.spotlight.count", { count: projects.length })}
           </p>
-          <p className="spotlight-label">Proyectos en foco</p>
+
+          <p className="spotlight-label">{t("home.spotlight.label")}</p>
         </div>
+
         {loading ? (
-          <p className="page-sub">Cargando proyectos…</p>
+          <p className="page-sub">{t("common.loadingProjects")}</p>
         ) : spotlight.length === 0 ? (
           <div className="empty-state">
-            <p className="empty-state-title">
-              Todavía no hay proyectos publicados.
-            </p>
+            <p className="empty-state-title">{t("home.spotlight.empty")}</p>
           </div>
         ) : (
           <div className="project-grid">
@@ -178,9 +179,10 @@ export default function Home() {
             ))}
           </div>
         )}
+
         <div className="spotlight-footer">
           <Link to="/projects" className="text-link">
-            Ver todos los proyectos →
+            {t("home.spotlight.viewAll")}
           </Link>
         </div>
       </section>
@@ -189,20 +191,18 @@ export default function Home() {
       <section className="dual-section">
         <div className="dual-col">
           <div className="dual-header">
-            <p className="eyebrow">Top por puntos</p>
-            <h2 className="section-heading">Proyectos más votados</h2>
+            <p className="eyebrow">{t("home.ranking.eyebrow")}</p>
+            <h2 className="section-heading">{t("home.ranking.title")}</h2>
           </div>
+
           {trending.length === 0 ? (
             <div className="empty-state">
-              <p className="empty-state-title">
-                Aún no hay proyectos en ranking.
-              </p>
+              <p className="empty-state-title">{t("home.ranking.empty")}</p>
             </div>
           ) : (
             trending.map((p, i) => (
-              <ol className="ranking-list" reversed={false}>
+              <ol className="ranking-list" reversed={false} key={p.id}>
                 <Link
-                  key={p.id}
                   to={`/projects/${p.id}`}
                   state={{ project: p }}
                   className="ranking-row"
@@ -210,6 +210,7 @@ export default function Home() {
                   <span className="ranking-pos">
                     #{String(i + 1).padStart(2, "0")}
                   </span>
+
                   <div className="ranking-cover">
                     <picture>
                       <source
@@ -222,48 +223,46 @@ export default function Home() {
                       />
                     </picture>
                   </div>
+
                   <div className="ranking-info">
-                    <p
-                      to={`/projects/${p.id}`}
-                      state={{ project: p }}
-                      className="ranking-title"
-                    >
-                      {p.projectName}
-                    </p>
+                    <p className="ranking-title">{p.projectName}</p>
                     <span className="ranking-studio">{p.owner}</span>
                   </div>
+
                   <span className="ranking-votes">★ {p.points ?? 0}</span>
                 </Link>
               </ol>
             ))
           )}
+
           <Link to="/ranking" className="text-link">
-            Ver ranking completo →
+            {t("home.ranking.viewAll")}
           </Link>
         </div>
 
         <div className="dual-col">
           <div className="dual-header">
-            <p className="eyebrow">Actualidad</p>
-            <h2 className="section-heading">Publicaciones recientes</h2>
+            <p className="eyebrow">{t("home.posts.eyebrow")}</p>
+            <h2 className="section-heading">{t("home.posts.title")}</h2>
           </div>
+
           {recentDevlogs.length === 0 ? (
             <div className="empty-state">
-              <p className="empty-state-title">Aún no hay publicaciones.</p>
+              <p className="empty-state-title">{t("home.posts.empty")}</p>
             </div>
           ) : (
             recentDevlogs.map((pub) => (
-              <div className="publication-list">
+              <div className="publication-list" key={pub.id}>
                 <PublicationItem
-                  key={pub.id}
                   publication={pub}
                   projectId={pub.projectInfo?.projectId}
                 />
               </div>
             ))
           )}
+
           <Link to="/posts" className="text-link">
-            Ver publicaciones →
+            {t("home.posts.viewAll")}
           </Link>
         </div>
       </section>
@@ -280,17 +279,14 @@ export default function Home() {
           </picture>
           <div className="feature-overlay" />
         </div>
+
         <div className="feature-caption">
-          <h2 className="feature-heading">
-            Talento +<br />
-            proyectos vivos
-          </h2>
-          <p>
-            ¿Animas, compones, modelas o testeas? Los equipos publican sus
-            necesidades concretas y tú decides en qué historia quieres entrar.
-          </p>
+          <h2 className="feature-heading">{t("home.feature.title")}</h2>
+
+          <p>{t("home.feature.text")}</p>
+
           <Link to="/projects" className="hero-cta">
-            Ver llamadas abiertas →
+            {t("home.feature.cta")}
           </Link>
         </div>
       </section>
@@ -298,15 +294,15 @@ export default function Home() {
       {/* 7. COLABORACIONES ABIERTAS */}
       <section className="collab-section">
         <div className="collab-header">
-          <h2 className="section-heading">Llamadas abiertas</h2>
+          <h2 className="section-heading">{t("home.collab.title")}</h2>
+
           <Link to="/projects" className="text-link">
-            Todas las publicaciones →
+            {t("home.collab.viewAll")}
           </Link>
         </div>
+
         {openCollabs.length === 0 ? (
-          <p className="page-sub">
-            No hay llamadas de colaboración activas ahora mismo.
-          </p>
+          <p className="page-sub">{t("home.collab.empty")}</p>
         ) : (
           <div className="collab-grid">
             {openCollabs.map((req) => (
@@ -322,17 +318,20 @@ export default function Home() {
           <source media="(max-width: 768px)" srcSet="/background2-small.webp" />
           <img src="/background2.webp" alt="" className="footer-hero-img" />
         </picture>
+
         <div className="footer-hero-overlay" />
+
         <div className="footer-hero-content">
-          <p className="footer-hero-text">Press start.</p>
-          <p className="footer-hero-sub">Únete a InDev. Go Indie.</p>
+          <p className="footer-hero-text">{t("home.footer.pressStart")}</p>
+          <p className="footer-hero-sub">{t("home.footer.subtitle")}</p>
+
           {isAuthenticated ? (
             <Link to="/profile" className="btn-ghost">
-              Ver perfil ↗
+              {t("home.footer.profile")}
             </Link>
           ) : (
             <Link to="/register" className="btn-ghost">
-              Crear cuenta ↗
+              {t("home.footer.register")}
             </Link>
           )}
         </div>
