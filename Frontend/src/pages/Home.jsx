@@ -192,43 +192,51 @@ export default function Home() {
             <p className="eyebrow">Top por puntos</p>
             <h2 className="section-heading">Proyectos más votados</h2>
           </div>
-          <ol className="ranking-list" reversed={false}>
-            {trending.map((p, i) => (
-              <Link
-                key={p.id}
-                to={`/projects/${p.id}`}
-                state={{ project: p }}
-                className="ranking-row"
-              >
-                <span className="ranking-pos">
-                  #{String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="ranking-cover">
-                  <picture>
-                    <source
-                      media="(max-width: 768px)"
-                      srcSet={p.projectImageUrl || PLACEHOLDER_COVER_SMALL}
-                    />
-                    <img
-                      src={p.projectImageUrl || PLACEHOLDER_COVER}
-                      alt={p.projectName}
-                    />
-                  </picture>
-                </div>
-                <div className="ranking-info">
-                  <p
-                    to={`/projects/${p.id}`}
-                    state={{ project: p }}
-                    className="ranking-title"
-                  >
-                    {p.projectName}
-                  </p>
-                  <span className="ranking-studio">{p.owner}</span>
-                </div>
-                <span className="ranking-votes">★ {p.points ?? 0}</span>
-              </Link>
-            ))}
-          </ol>
+          {trending.length === 0 ? (
+            <div className="empty-state">
+              <p className="empty-state-title">
+                Aún no hay proyectos en ranking.
+              </p>
+            </div>
+          ) : (
+            trending.map((p, i) => (
+              <ol className="ranking-list" reversed={false}>
+                <Link
+                  key={p.id}
+                  to={`/projects/${p.id}`}
+                  state={{ project: p }}
+                  className="ranking-row"
+                >
+                  <span className="ranking-pos">
+                    #{String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="ranking-cover">
+                    <picture>
+                      <source
+                        media="(max-width: 768px)"
+                        srcSet={p.projectImageUrl || PLACEHOLDER_COVER_SMALL}
+                      />
+                      <img
+                        src={p.projectImageUrl || PLACEHOLDER_COVER}
+                        alt={p.projectName}
+                      />
+                    </picture>
+                  </div>
+                  <div className="ranking-info">
+                    <p
+                      to={`/projects/${p.id}`}
+                      state={{ project: p }}
+                      className="ranking-title"
+                    >
+                      {p.projectName}
+                    </p>
+                    <span className="ranking-studio">{p.owner}</span>
+                  </div>
+                  <span className="ranking-votes">★ {p.points ?? 0}</span>
+                </Link>
+              </ol>
+            ))
+          )}
           <Link to="/ranking" className="text-link">
             Ver ranking completo →
           </Link>
@@ -239,19 +247,24 @@ export default function Home() {
             <p className="eyebrow">Actualidad</p>
             <h2 className="section-heading">Publicaciones recientes</h2>
           </div>
-          <div className="publication-list">
-            {recentDevlogs.length === 0 ? (
-              <p className="page-sub">Aún no hay publicaciones.</p>
-            ) : (
-              recentDevlogs.map((pub) => (
+          {recentDevlogs.length === 0 ? (
+            <div className="empty-state">
+              <p className="empty-state-title">Aún no hay publicaciones.</p>
+            </div>
+          ) : (
+            recentDevlogs.map((pub) => (
+              <div className="publication-list">
                 <PublicationItem
                   key={pub.id}
                   publication={pub}
                   projectId={pub.projectInfo?.projectId}
                 />
-              ))
-            )}
-          </div>
+              </div>
+            ))
+          )}
+          <Link to="/posts" className="text-link">
+            Ver publicaciones →
+          </Link>
         </div>
       </section>
 
@@ -312,9 +325,7 @@ export default function Home() {
         <div className="footer-hero-overlay" />
         <div className="footer-hero-content">
           <p className="footer-hero-text">Press start.</p>
-          <p className="footer-hero-sub">
-            Únete a InDev. Go Indie.
-          </p>
+          <p className="footer-hero-sub">Únete a InDev. Go Indie.</p>
           {isAuthenticated ? (
             <Link to="/profile" className="btn-ghost">
               Ver perfil ↗

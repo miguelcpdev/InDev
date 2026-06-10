@@ -4,7 +4,7 @@ import CollabRequestItem from "../components/CollabRequestItem";
 import PublicationItem from "../components/PublicationItem";
 import StatusChip from "../components/StatusChip";
 import { useAuth } from "../hooks/useAuth";
-import { getProjects } from "../api/projectsService";
+import { deleteProject, getProjects } from "../api/projectsService";
 import { deletePost, getPostsByProjectId } from "../api/publicationsService";
 import ProjectFormModal from "../components/ProjectFormModal";
 import {
@@ -194,6 +194,20 @@ export default function ProjectDetail() {
       setVoting(false);
     }
   };
+
+  const handleDeleteProject = async () => {
+    if (!user?.id || !isOwner) {
+      return;
+    }
+    try {
+      await deleteProject(user?.id, project.id);
+      toast.success("Proyecto eliminado.");
+      navigate(-1);
+    } catch {
+      toast.error("No se pudo borrar el proyecto.");
+    }
+  };
+
   const handleDeletePost = (postId) => {
     if (!user?.id) return;
 
@@ -666,7 +680,7 @@ export default function ProjectDetail() {
             </div>
             <div className="divider"></div>
 
-            <div className="request-modal-empty">
+            <div className="request-modal-text">
               <p className="request-modal-empty-title">
                 ¿Desea eliminar este proyecto?
               </p>
@@ -682,7 +696,11 @@ export default function ProjectDetail() {
               >
                 Cancelar
               </button>
-              <button className="modal-btn modal-btn-delete" type="button">
+              <button
+                className="modal-btn modal-btn-delete"
+                type="button"
+                onClick={handleDeleteProject}
+              >
                 Eliminar
               </button>
             </div>

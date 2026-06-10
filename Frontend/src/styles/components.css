@@ -2,7 +2,99 @@ html,
 body {
   overflow-x: hidden;
 }
+.pub-header,
+.pub-actions {
+  display: flex;
+}
+.pub-actions {
+  margin-left: auto;
+}
+.pub-actions {
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+}
+.pub-actions > .modal-btn-cancel:nth-child(1) {
+  margin-left: auto;
+  margin-right: 0.4rem;
+  padding: 0.5rem 0.5rem;
+  border-radius: 50%;
+  position: relative;
+  font-size: 0.6rem;
+}
+.pub-actions > .modal-btn-cancel:nth-child(1)::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: var(--gold);
+  -webkit-mask-image: url("/icons/pencil-square.svg");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+.modal-btn.modal-btn-delete {
+  border-color: var(--ember);
+  background-color: rgba(255, 0, 0, 0.144);
+}
+.pub-actions > .modal-btn-cancel:nth-child(2) {
+  margin-left: auto;
+  margin-right: 0.4rem;
+  padding: 0.5rem 0.5rem;
+  border-radius: 50%;
+  position: relative;
+  font-size: 0.6rem;
+}
+.pub-actions > .modal-btn-cancel:nth-child(2)::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: rgba(173, 41, 31, 0.9);
+  -webkit-mask-image: url("/icons/trash.svg");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+.pub-actions > .modal-btn-cancel:nth-child(2):hover::before {
+  background-color: rgba(244, 30, 15, 0.9);
+}
+.pub-actions > .modal-btn-cancel:nth-child(1):hover::before {
+  background-color: rgb(255, 177, 8);
+}
+.pub-actions > .modal-btn-cancel:active {
+  transform: translateY(1px);
+}
+[data-theme="dark"] .pub-actions > .modal-btn-cancel:hover {
+  background-color: rgba(0, 0, 0, 0.95);
+}
+[data-theme="light"] .pub-actions > .modal-btn-cancel:hover {
+  background-color: rgba(0, 0, 0, 0.035);
+}
 
+.modal-btn.modal-btn-delete:hover {
+  border-color: rgb(239, 80, 80);
+  color: rgb(255, 246, 247);
+}
+[data-theme="light"] .modal-btn.modal-btn-delete {
+  border-color: var(--ember);
+  background-color: rgba(255, 0, 0, 0.144);
+}
+[data-theme="light"] .modal-btn.modal-btn-delete:hover {
+  border-color: rgb(255, 31, 23);
+  background-color: rgba(255, 0, 0, 0.275);
+  color: rgb(10, 4, 2);
+}
+.request-modal-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 .divider {
   position: relative;
   width: 100%;
@@ -3753,7 +3845,6 @@ body {
   content: "";
   width: 20px;
   height: 20px;
-  background-color: rgba(255, 93, 81, 0.726);
   mask-image: url("/icons/trash.svg");
   mask-repeat: no-repeat;
   mask-position: center;
@@ -3764,9 +3855,17 @@ body {
   -webkit-mask-position: center;
   -webkit-mask-size: contain;
 }
-
+[data-theme="dark"] .btn-pixel--delete::before {
+  background-color: rgba(173, 41, 31, 0.9);
+}
+[data-theme="light"] .btn-pixel--delete::before {
+  background-color: rgba(173, 41, 31, 0.9);
+}
+[data-theme="light"] .btn-pixel--delete:hover {
+  border-color: rgba(249, 74, 62, 0.9);
+  background-color: rgba(255, 158, 151, 0.45);
+}
 .btn-pixel--delete {
-  background-image: url("/icons/bell.svg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: 20px 20px;
@@ -3987,7 +4086,11 @@ body {
   height: 2px;
   background: var(--gold);
 }
-
+.profile-page > .create-project {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: center;
+}
 .project-tab-content {
   max-width: 1320px;
   margin: 0 auto;
@@ -4402,6 +4505,11 @@ body {
 }
 
 @media (min-width: 500px) {
+  .profile-page > .create-project {
+    margin-top: 0.5rem;
+
+    justify-content: end;
+  }
   .project-tag {
     display: flex;
     font-size: 0.7rem;

@@ -73,9 +73,7 @@ export default function PublicationItem({
                 e.stopPropagation();
                 onEdit?.();
               }}
-            >
-              Editar
-            </button>
+            ></button>
             <button
               type="button"
               className=" modal-btn-cancel"
@@ -84,9 +82,7 @@ export default function PublicationItem({
                 e.stopPropagation();
                 onDelete?.();
               }}
-            >
-              Eliminar
-            </button>
+            ></button>
           </div>
         )}
       </div>

@@ -9,6 +9,7 @@ import { PROFILE_TAGS, PROFILE_TAG_LABEL } from "../data/constants";
 import { useAuth } from "../hooks/useAuth";
 import { getRequestsByUser } from "../api/collabService";
 import { useToast } from "../hooks/useToast";
+import ProjectFormModal from "../components/ProjectFormModal";
 const TABS = [
   { id: "owned", label: "Mis proyectos" },
   { id: "favorites", label: "Favoritos" },
@@ -31,6 +32,7 @@ export default function Profile() {
   const [avatarFile, setAvatarFile] = useState(null);
   const [userRequests, setUserRequests] = useState([]);
   const [userRequestsModal, setUserRequestsModal] = useState(false);
+  const [createOpen, setCreateOpen] = useState(false);
   const toast = useToast();
 
   const { pathname } = useLocation();
@@ -200,7 +202,17 @@ export default function Profile() {
           ))}
         </div>
       </nav>
-
+      {activeTab === "owned" && (
+        <div className="create-project">
+          <button
+            type="button"
+            className="btn-pixel"
+            onClick={() => setCreateOpen(true)}
+          >
+            + Crear proyecto
+          </button>
+        </div>
+      )}
       <section className="project-tab-content">
         {activeTab === "owned" && (
           <>
@@ -452,6 +464,17 @@ export default function Profile() {
           </div>
         </div>
       )}
+      <ProjectFormModal
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        userId={user?.id}
+        onSaved={(created) =>
+          setProfile((prev) => ({
+            ...prev,
+            projects: [...prev.projects, created],
+          }))
+        }
+      />
     </main>
   );
 }
