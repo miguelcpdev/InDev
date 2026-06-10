@@ -34,7 +34,7 @@ export default function Navbar() {
   const closeMenu = () => setIsMenuOpen(false);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px)");
+    const media = window.matchMedia("(min-width: 1024px)");
 
     const handler = (e) => {
       if (e.matches) {
@@ -198,7 +198,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {isMenuOpen && window.innerWidth < 768 && (
+      {isMenuOpen && window.innerWidth < 1024 && (
         <div className="nav-drawer">
           {NAV_LINKS.map((l) => (
             <NavLink

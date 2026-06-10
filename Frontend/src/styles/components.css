@@ -22,12 +22,10 @@ body {
     border-color 0.16s ease,
     background 0.16s ease,
     box-shadow 0.16s ease;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .language-trigger:hover {
   background: rgba(0, 0, 0, 0.9);
-  box-shadow: 0 0 0 3px rgba(241, 191, 80, 0.08);
 }
 
 .language-trigger:active {
@@ -106,13 +104,13 @@ body {
 }
 
 [data-theme="light"] .language-trigger {
-  background: rgba(245, 243, 236, 0.72);
-  border-color: rgba(120, 112, 95, 0.22);
+  border: none;
 }
 
 [data-theme="light"] .language-trigger:hover,
 [data-theme="light"] .language-trigger.is-open {
   background: rgba(0, 0, 0, 0.05);
+  box-shadow: none;
 }
 
 [data-theme="light"] .language-dropdown {
@@ -1272,7 +1270,9 @@ body {
   margin: 0 auto;
   list-style: none;
 }
-
+.nav-right > .nav-link {
+  display: none;
+}
 .nav-link {
   padding: 0.4rem 0.8rem;
   font-family: var(--font-pixel);
@@ -4745,9 +4745,7 @@ body {
       linear-gradient(var(--teal), var(--teal)),
       linear-gradient(var(--ember), var(--ember));
   }
-  .nav-right {
-    margin-right: auto;
-  }
+
   .request-modal {
     max-width: 520px;
   }
@@ -4916,9 +4914,7 @@ body {
     width: 140px;
     height: 140px;
   }
-  .nav-toggle {
-    display: none;
-  }
+
   .profile-reviews-inner,
   .profile-cta-inner,
   .projects-results,
@@ -4949,17 +4945,6 @@ body {
     grid-template-columns: 140px 1fr;
     gap: 1rem;
   }
-  .nav-links {
-    display: flex;
-    margin: 0 auto;
-    gap: 0.1rem;
-  }
-  .nav-cta:not(.nav-cta--drawer),
-  .nav-user-name,
-  .nav-logout {
-    display: inline-flex;
-    margin-left: 0.95rem;
-  }
 
   .nav-user-name {
     display: block;
@@ -4978,6 +4963,24 @@ body {
 ══════════════════════════════════════════════ */
 
 @media (min-width: 1024px) {
+  .nav-toggle {
+    display: none;
+  }
+  .nav-links {
+    display: flex;
+    margin: 0 auto;
+    gap: 0.1rem;
+  }
+  .nav-cta:not(.nav-cta--drawer),
+  .nav-user-name,
+  .nav-logout {
+    display: inline-flex;
+    margin-left: 0.95rem;
+  }
+
+  .nav-right > .nav-link {
+    display: flex;
+  }
   .auth-form-wrap {
     min-width: 500px;
     max-width: 700px;
