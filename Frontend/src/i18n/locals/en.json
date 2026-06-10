@@ -1,0 +1,96 @@
+{
+  "home": {
+    "hero": {
+      "eyebrow": "Social platform · Indie in development",
+      "title1": "In",
+      "title2": "Dev",
+      "subtitle": "Discover, follow, and take part in indie games while they are being created. Devlogs, milestones, and collaboration calls — all centered around the project, not the feed.",
+      "explore": "Explore projects →",
+      "register": "Create account ↗"
+    },
+    "pillars": {
+      "eyebrow": "How InDev works",
+      "title": "Four pillars, one shared space",
+      "1": {
+        "title": "Continuous discovery",
+        "text": "Follow projects from their prototype stage. Development status and a points-based ranking help you discover what is new without getting lost in generic feeds."
+      },
+      "2": {
+        "title": "Typed posts",
+        "text": "Updates, releases, or help requests. Each post is classified and linked to the project it belongs to."
+      },
+      "3": {
+        "title": "Contextual interaction",
+        "text": "Structured feedback around real development milestones. No vanity metrics: useful conversation comes first."
+      },
+      "4": {
+        "title": "Team applications",
+        "text": "Programmers, artists, musicians, or testers respond to open requests and join active projects."
+      }
+    },
+    "covers": {
+      "ariaLabel": "Active projects"
+    },
+    "spotlight": {
+      "count": "{{count}} open projects",
+      "label": "Projects in focus",
+      "empty": "There are no published projects yet.",
+      "viewAll": "View all projects →"
+    },
+    "ranking": {
+      "eyebrow": "Top by points",
+      "title": "Most upvoted projects",
+      "empty": "There are no projects in the ranking yet.",
+      "viewAll": "View full ranking →"
+    },
+    "posts": {
+      "eyebrow": "Latest activity",
+      "title": "Recent posts",
+      "empty": "There are no posts yet.",
+      "viewAll": "View posts →"
+    },
+    "feature": {
+      "title": "Talent + active projects",
+      "text": "Do you animate, compose, model, or test? Teams publish their specific needs and you decide which story you want to be part of.",
+      "cta": "View open calls →"
+    },
+    "collab": {
+      "title": "Open calls",
+      "viewAll": "All posts →",
+      "empty": "There are no active collaboration calls right now."
+    },
+    "footer": {
+      "pressStart": "Press start.",
+      "subtitle": "Join InDev. Go Indie.",
+      "profile": "View profile ↗",
+      "register": "Create account ↗"
+    }
+  },
+  "common": {
+    "loadingProjects": "Loading projects…"
+  },
+  "navbar": {
+    "logoAlt": "InDev logo",
+    "links": {
+      "home": "HOME",
+      "projects": "PROJECTS",
+      "ranking": "RANKING",
+      "posts": "POSTS"
+    },
+    "auth": {
+      "login": "LOG IN",
+      "register": "Create account",
+      "logout": "Log out"
+    },
+    "aria": {
+      "main": "Main navigation",
+      "menu": "Menu",
+      "toggleTheme": "Toggle theme"
+    },
+
+    "language": {
+      "label": "Language selector",
+      "changeTo": "Change language to {{language}}"
+    }
+  }
+}
