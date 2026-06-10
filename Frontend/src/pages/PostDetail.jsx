@@ -100,34 +100,34 @@ export default function PostDetail() {
   return (
     <main className="post-detail">
       <article className="post-article">
-        <span className={`pub-type pub-type--${type.tone}`}>{type.label}</span>
-        {canManage && (
-          <div className="pub-actions">
-            <button
-              type="button"
-              className="modal-btn-cancel"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setPostOpen(true);
-              }}
-            >
-              Editar
-            </button>
-            <button
-              type="button"
-              className=" modal-btn-cancel"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                handleDelete(post.id);
-                navigate(-1);
-              }}
-            >
-              Eliminar
-            </button>
-          </div>
-        )}
+        <div className="pub-header">
+          <span className={`pub-type pub-type--${type.tone}`}>
+            {type.label}
+          </span>
+          {canManage && (
+            <div className="pub-actions">
+              <button
+                type="button"
+                className="modal-btn-cancel"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setPostOpen(true);
+                }}
+              ></button>
+              <button
+                type="button"
+                className=" modal-btn-cancel"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  handleDelete(post.id);
+                  navigate(-1);
+                }}
+              ></button>
+            </div>
+          )}
+        </div>
         <h1 className="post-title">{post.subject}</h1>
         <div className="post-meta">
           {post.projectInfo && (

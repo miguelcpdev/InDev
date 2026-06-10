@@ -115,7 +115,7 @@ export default function Projects() {
                 role="tab"
                 aria-selected={statusFilter === s.id}
                 className={`filter-chip${statusFilter === s.id ? " filter-chip--active" : ""}`}
-                disabled={Boolean(query.trim())}
+                disabled={loading || Boolean(query.trim())}
                 onClick={() => setStatusFilter(s.id)}
               >
                 {s.label}

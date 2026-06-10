@@ -38,4 +38,17 @@ public class SupabaseStorageService {
         return supabaseUrl + "public/" + path;
     }
 
+    public void deleteFile(String bucket, String fileName) {
+
+        String path = bucket + "/" + fileName;
+
+        restClient.delete()
+                .uri(supabaseUrl + path)
+                .header("Authorization", "Bearer " + apiKey)
+                .header("apikey", apiKey)
+                .retrieve()
+                .toBodilessEntity();
+    }
+
+
 }

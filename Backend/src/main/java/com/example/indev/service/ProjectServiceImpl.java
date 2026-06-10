@@ -151,6 +151,10 @@ public class ProjectServiceImpl implements ProjectService {
         if(!Objects.equals(user.getId(), userId)){
             throw new UserMismatchException(userId.toString());
         }
+        if (project.getProjectImageUrl() != null){
+            String filename = extractFileName(project.getProjectImageUrl());
+            supabaseStorageService.deleteFile("PROJECT_IMAGES", filename);
+        }
         projectRepository.delete(project);
     }
 
@@ -215,4 +219,9 @@ public class ProjectServiceImpl implements ProjectService {
         projectRepository.save(project);
         return projectTransformer.toProjectResponse(project);
     }
+
+    private String extractFileName(String url) {
+        return url.substring(url.lastIndexOf("/") + 1);
+    }
+
 }

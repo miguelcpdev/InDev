@@ -4,7 +4,7 @@ import CollabRequestItem from "../components/CollabRequestItem";
 import PublicationItem from "../components/PublicationItem";
 import StatusChip from "../components/StatusChip";
 import { useAuth } from "../hooks/useAuth";
-import { getProjects } from "../api/projectsService";
+import { deleteProject, getProjects } from "../api/projectsService";
 import { deletePost, getPostsByProjectId } from "../api/publicationsService";
 import ProjectFormModal from "../components/ProjectFormModal";
 import {
@@ -65,6 +65,7 @@ export default function ProjectDetail() {
   const [voteModal, setVoteModal] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [requestModal, setRequestModal] = useState(false);
+  const [deleteModal, setDeleteModal] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [postOpen, setPostOpen] = useState(false);
   const [deletingPosts, setDeletingPosts] = useState([]);
@@ -76,6 +77,7 @@ export default function ProjectDetail() {
   const { pathname } = useLocation();
   const toast = useToast();
   const [isExpanded, setIsExpanded] = useState(false);
+  const [voting, setVoting] = useState(false);
   const DESCRIPTION_LIMIT = 150;
   const description = project?.projectDescription ?? "";
   const isLongDescription = description.length > DESCRIPTION_LIMIT;
@@ -162,6 +164,7 @@ export default function ProjectDetail() {
   };
 
   const vote = async (quantity) => {
+    if (voting) return;
     if (!isAuthenticated || !user?.id || !project?.id) {
       toast.info("Inicia sesión para votar.");
       return;
@@ -171,6 +174,7 @@ export default function ProjectDetail() {
       toast.info("No puedes votar menos de un punto");
       return;
     }
+    setVoting(true);
     try {
       await addPoints({
         quantity: quantity ? quantity : 0,
@@ -186,8 +190,24 @@ export default function ProjectDetail() {
       toast.success("¡Punto añadido!");
     } catch {
       toast.error("Puntos no añadidos....");
+    } finally {
+      setVoting(false);
     }
   };
+
+  const handleDeleteProject = async () => {
+    if (!user?.id || !isOwner) {
+      return;
+    }
+    try {
+      await deleteProject(user?.id, project.id);
+      toast.success("Proyecto eliminado.");
+      navigate(-1);
+    } catch {
+      toast.error("No se pudo borrar el proyecto.");
+    }
+  };
+
   const handleDeletePost = (postId) => {
     if (!user?.id) return;
 
@@ -300,6 +320,13 @@ export default function ProjectDetail() {
             {isOwner && (
               <button
                 type="button"
+                className="btn-pixel btn-pixel--delete"
+                onClick={() => setDeleteModal(true)}
+              ></button>
+            )}
+            {isOwner && (
+              <button
+                type="button"
                 className="btn-pixel btn-pixel--notif"
                 onClick={() => setRequestModal(true)}
               >
@@ -320,7 +347,7 @@ export default function ProjectDetail() {
             <button
               type="button"
               className="btn-pixel btn-pixel--vote"
-              disabled={isOwner || members.includes(user?.name)}
+              disabled={isOwner || members.includes(user?.name) || voting}
               onClick={() => {
                 setVoteModal(true);
               }}
@@ -553,7 +580,7 @@ export default function ProjectDetail() {
               </button>
               <button
                 className="modal-btn"
-                disabled={isOwner || members.includes(user?.name)}
+                disabled={isOwner || members.includes(user?.name) || voting}
                 onClick={() => {
                   vote(quantity);
                 }}
@@ -630,6 +657,53 @@ export default function ProjectDetail() {
                 ))}
               </div>
             )}
+          </div>
+        </div>
+      )}
+      {deleteModal && (
+        <div
+          className="request-modal-overlay"
+          onClick={() => setDeleteModal(false)}
+        >
+          <div className="request-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="request-modal-header">
+              <h2 className="request-modal-title">Eliminar proyecto</h2>
+
+              <button
+                type="button"
+                className="request-modal-close"
+                onClick={() => setDeleteModal(false)}
+                aria-label="Cerrar modal de solicitudes"
+              >
+                ×
+              </button>
+            </div>
+            <div className="divider"></div>
+
+            <div className="request-modal-text">
+              <p className="request-modal-empty-title">
+                ¿Desea eliminar este proyecto?
+              </p>
+              <p className="request-modal-empty-text">
+                Este proceso es irreversible...
+              </p>
+            </div>
+            <div className="settings-actions">
+              <button
+                className="modal-btn-cancel"
+                type="button"
+                onClick={() => setDeleteModal(false)}
+              >
+                Cancelar
+              </button>
+              <button
+                className="modal-btn modal-btn-delete"
+                type="button"
+                onClick={handleDeleteProject}
+              >
+                Eliminar
+              </button>
+            </div>
           </div>
         </div>
       )}

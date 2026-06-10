@@ -63,6 +63,11 @@ export const updatePostFiles = async (userId, postId, files = []) => {
   const { data } = await axiosConfig.post(
     `/post/${userId}/${postId}`,
     formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    },
   );
   return data;
 };

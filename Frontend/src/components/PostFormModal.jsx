@@ -43,6 +43,7 @@ export default function PostFormModal({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (saving) return;
     if (!form.subject.trim() || !form.textContent.trim()) {
       toast.error("El título y el contenido son obligatorios.");
       return;
@@ -96,7 +97,11 @@ export default function PostFormModal({
       onClose={onClose}
       title={isEdit ? "Editar publicación" : "Nueva publicación"}
     >
-      <form className="settings-form" onSubmit={handleSubmit}>
+      <form
+        className="settings-form"
+        onSubmit={handleSubmit}
+        aria-disabled={saving}
+      >
         <div className="settings-field">
           <label className="auth-label">Título</label>
           <input
@@ -105,6 +110,7 @@ export default function PostFormModal({
             value={form.subject}
             onChange={update("subject")}
             placeholder="Título de la publicación"
+            disabled={saving}
             required
           />
         </div>
@@ -114,6 +120,7 @@ export default function PostFormModal({
             className="auth-input"
             value={form.postType}
             onChange={update("postType")}
+            disabled={saving}
           >
             {POST_TYPE_LIST.map((t) => (
               <option key={t.id} value={t.id}>
@@ -129,6 +136,7 @@ export default function PostFormModal({
             type="text"
             value={form.description}
             onChange={update("description")}
+            disabled={saving}
             placeholder="Breve resumen (opcional)"
           />
         </div>
@@ -140,6 +148,7 @@ export default function PostFormModal({
             value={form.textContent}
             onChange={update("textContent")}
             placeholder="Escribe el contenido de la publicación…"
+            disabled={saving}
             required
           />
         </div>
@@ -171,6 +180,7 @@ export default function PostFormModal({
               type="file"
               accept="image/*"
               multiple
+              disabled={saving}
               onChange={(e) => setFiles([...(e.target.files ?? [])])}
             />
           </div>
