@@ -1,0 +1,96 @@
+{
+  "home": {
+    "hero": {
+      "eyebrow": "Plataforma social · Indie en desarrollo",
+      "title1": "In",
+      "title2": "Dev",
+      "subtitle": "Descubre, sigue y participa en videojuegos indie mientras se crean. Devlogs, hitos y llamadas de colaboración —todo girando alrededor del proyecto, no del feed.",
+      "explore": "Explorar proyectos →",
+      "register": "Crear cuenta ↗"
+    },
+    "pillars": {
+      "eyebrow": "Cómo funciona InDev",
+      "title": "Cuatro pilares, un solo espacio",
+      "1": {
+        "title": "Descubrimiento continuo",
+        "text": "Sigue proyectos desde su prototipo. Estado de desarrollo y un ranking por puntos te ayudan a encontrar lo nuevo sin ahogarte en feeds genéricos."
+      },
+      "2": {
+        "title": "Publicaciones tipadas",
+        "text": "Novedades, lanzamientos o llamadas de ayuda. Cada publicación está clasificada y vinculada al proyecto al que pertenece."
+      },
+      "3": {
+        "title": "Interacción contextual",
+        "text": "Feedback estructurado en torno a hitos reales del desarrollo. Nada de métricas vanidosas: prioridad a la conversación útil."
+      },
+      "4": {
+        "title": "Postulación a equipos",
+        "text": "Programadores, artistas, músicos o testers responden a solicitudes abiertas y se integran a proyectos vivos."
+      }
+    },
+    "covers": {
+      "ariaLabel": "Proyectos activos"
+    },
+    "spotlight": {
+      "count": "{{count}} proyectos abiertos",
+      "label": "Proyectos en foco",
+      "empty": "Todavía no hay proyectos publicados.",
+      "viewAll": "Ver todos los proyectos →"
+    },
+    "ranking": {
+      "eyebrow": "Top por puntos",
+      "title": "Proyectos más votados",
+      "empty": "Aún no hay proyectos en ranking.",
+      "viewAll": "Ver ranking completo →"
+    },
+    "posts": {
+      "eyebrow": "Actualidad",
+      "title": "Publicaciones recientes",
+      "empty": "Aún no hay publicaciones.",
+      "viewAll": "Ver publicaciones →"
+    },
+    "feature": {
+      "title": "Talento + proyectos vivos",
+      "text": "¿Animas, compones, modelas o testeas? Los equipos publican sus necesidades concretas y tú decides en qué historia quieres entrar.",
+      "cta": "Ver llamadas abiertas →"
+    },
+    "collab": {
+      "title": "Llamadas abiertas",
+      "viewAll": "Todas las publicaciones →",
+      "empty": "No hay llamadas de colaboración activas ahora mismo."
+    },
+    "footer": {
+      "pressStart": "Press start.",
+      "subtitle": "Únete a InDev. Go Indie.",
+      "profile": "Ver perfil ↗",
+      "register": "Crear cuenta ↗"
+    }
+  },
+  "common": {
+    "loadingProjects": "Cargando proyectos…"
+  },
+  "navbar": {
+    "logoAlt": "Logo de InDev",
+    "links": {
+      "home": "INICIO",
+      "projects": "PROYECTOS",
+      "ranking": "RANKING",
+      "posts": "PUBLICACIONES"
+    },
+    "auth": {
+      "login": "INICIAR SESIÓN",
+      "register": "Crear cuenta",
+      "logout": "Salir"
+    },
+    "aria": {
+      "main": "Navegación principal",
+      "menu": "Menú",
+      "toggleTheme": "Cambiar tema"
+    },
+
+    "language": {
+      "label": "Selector de idioma",
+      "changeTo": "Cambiar idioma a {{language}}"
+    }
+  }
+}

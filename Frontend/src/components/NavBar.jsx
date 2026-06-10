@@ -1,20 +1,35 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { useTheme } from "../hooks/useTheme";
+import { useTranslation } from "react-i18next";
 
 const NAV_LINKS = [
-  { to: "/", label: "INICIO", end: true },
-  { to: "/projects", label: "PROYECTOS" },
-  { to: "/ranking", label: "RANKING" },
-  { to: "/posts", label: "PUBLICACIONES" },
+  { to: "/", labelKey: "navbar.links.home", end: true },
+  { to: "/projects", labelKey: "navbar.links.projects" },
+  { to: "/ranking", labelKey: "navbar.links.ranking" },
+  { to: "/posts", labelKey: "navbar.links.posts" },
+];
+
+const LANGUAGES = [
+  { code: "es", label: "ES", name: "Español" },
+  { code: "en", label: "EN", name: "English" },
 ];
 
 export default function Navbar() {
+  const { t, i18n } = useTranslation();
+  const currentLanguage = i18n.resolvedLanguage || i18n.language || "es";
+
+  const [isLangOpen, setIsLangOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  const currentLang = LANGUAGES.find((l) => currentLanguage.startsWith(l.code));
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
+
   const closeMenu = () => setIsMenuOpen(false);
 
   useEffect(() => {
@@ -31,6 +46,23 @@ export default function Navbar() {
     return () => media.removeEventListener("change", handler);
   }, []);
 
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setIsLangOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleLanguageChange = (languageCode) => {
+    i18n.changeLanguage(languageCode);
+    localStorage.setItem("i18nextLng", languageCode);
+    closeMenu();
+  };
+
   const handleLogout = async () => {
     await logout();
     closeMenu();
@@ -42,9 +74,9 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <nav className="navbar-inner" aria-label="Navegación principal">
+      <nav className="navbar-inner" aria-label={t("navbar.aria.main")}>
         <NavLink to="/" className="navbar-logo" onClick={closeMenu}>
-          <img src="/logo.svg" alt="InDev logo" className="logo-img" />
+          <img src="/logo.svg" alt={t("navbar.logoAlt")} className="logo-img" />
           <span className="logo-text">InDev</span>
         </NavLink>
 
@@ -57,14 +89,57 @@ export default function Navbar() {
                 className={getLinkClass}
                 onClick={closeMenu}
               >
-                {l.label}
+                {t(l.labelKey)}
               </NavLink>
             </li>
           ))}
         </ul>
 
         <div className="nav-right">
-          <button className={`theme-toggle ${theme}`} onClick={toggleTheme}>
+          <div className="language-switcher" ref={dropdownRef}>
+            <button
+              type="button"
+              className="language-trigger"
+              onClick={() => setIsLangOpen((prev) => !prev)}
+              aria-label={t("navbar.language.label")}
+            >
+              <img
+                src={`/flags/${currentLang.code}.svg`}
+                alt={currentLang.name}
+                className="flag-icon"
+              />
+            </button>
+
+            {isLangOpen && (
+              <div className="language-dropdown">
+                {LANGUAGES.map((lang) => (
+                  <button
+                    key={lang.code}
+                    className={`language-option ${
+                      currentLanguage.startsWith(lang.code) ? "active" : ""
+                    }`}
+                    onClick={() => {
+                      handleLanguageChange(lang.code);
+                      setIsLangOpen(false);
+                    }}
+                  >
+                    <img
+                      src={`/flags/${lang.code}.svg`}
+                      alt={lang.name}
+                      className="flag-icon"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button
+            className={`theme-toggle ${theme}`}
+            onClick={toggleTheme}
+            type="button"
+            aria-label={t("navbar.aria.toggleTheme")}
+          >
             <span
               className={`theme-icon ${theme === "light" ? "moon" : "sun"}`}
             />
@@ -79,23 +154,25 @@ export default function Navbar() {
               >
                 {user?.name}
               </NavLink>
+
               <button
                 className="nav-logout"
                 onClick={handleLogout}
                 type="button"
               >
-                Salir
+                {t("navbar.auth.logout")}
               </button>
             </div>
           ) : (
             <>
               {!isMenuOpen && (
                 <NavLink to="/login" className="nav-link" onClick={closeMenu}>
-                  INICIAR SESIÓN
+                  {t("navbar.auth.login")}
                 </NavLink>
               )}
+
               <NavLink to="/register" className="nav-cta" onClick={closeMenu}>
-                Crear cuenta <span aria-hidden="true">↗</span>
+                {t("navbar.auth.register")} <span aria-hidden="true">↗</span>
               </NavLink>
             </>
           )}
@@ -103,7 +180,7 @@ export default function Navbar() {
           <button
             className={`nav-toggle ${isMenuOpen ? "active" : ""}`}
             type="button"
-            aria-label="Menú"
+            aria-label={t("navbar.aria.menu")}
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((p) => !p)}
           >
@@ -124,9 +201,10 @@ export default function Navbar() {
               className={getLinkClass}
               onClick={closeMenu}
             >
-              {l.label}
+              {t(l.labelKey)}
             </NavLink>
           ))}
+
           {isAuthenticated ? (
             <>
               <NavLink
@@ -136,25 +214,27 @@ export default function Navbar() {
               >
                 {user?.name}
               </NavLink>
+
               <button
                 className="nav-cta nav-cta--drawer nav-cta-logout"
                 onClick={handleLogout}
                 type="button"
               >
-                Salir
+                {t("navbar.auth.logout")}
               </button>
             </>
           ) : (
             <>
               <NavLink to="/login" className={getLinkClass} onClick={closeMenu}>
-                INICIAR SESIÓN
+                {t("navbar.auth.login")}
               </NavLink>
+
               <NavLink
                 to="/register"
                 className="nav-cta nav-cta--drawer"
                 onClick={closeMenu}
               >
-                Crear cuenta ↗
+                {t("navbar.auth.register")} ↗
               </NavLink>
             </>
           )}
