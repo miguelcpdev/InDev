@@ -16,7 +16,7 @@ const LANGUAGES = [
   { code: "en", label: "EN", name: "English" },
 ];
 
-export default function Navbar() {
+export default function NavBar() {
   const { t, i18n } = useTranslation();
   const currentLanguage = i18n.resolvedLanguage || i18n.language || "es";
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { deletePost, getPosts } from "../api/publicationsService";
 import { getPostTypeMeta } from "../data/constants";
 import { formatDate } from "../utils/formatDate";
@@ -16,32 +17,43 @@ async function findPostById(id) {
     if (found) return found;
     if (list.length < 50) break;
   }
+
   return null;
 }
 
 export default function PostDetail() {
+  const { t } = useTranslation();
+
   const { id } = useParams();
   const location = useLocation();
   const statePost = location.state?.post ?? null;
+
   const [fetched, setFetched] = useState(null);
   const [loading, setLoading] = useState(!statePost);
-  const [post, setPost] = useState(statePost ?? fetched);
+  const [post, setPost] = useState(statePost ?? null);
   const [viewerOpen, setViewerOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [postOpen, setPostOpen] = useState(false);
+
   const toast = useToast();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { user } = useAuth();
+
+  const canManage = post?.projectInfo?.members?.includes(user?.id) ?? false;
+
   const openViewer = (index) => {
     setActiveIndex(index);
     setViewerOpen(true);
   };
-  const { pathname } = useLocation();
-  const { user } = useAuth();
-  const canManage = post?.projectInfo?.members?.includes(user?.id) ?? false;
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   const closeViewer = () => setViewerOpen(false);
+
+  const files = post?.attachedFiles ?? [];
 
   const next = () => setActiveIndex((i) => (i + 1) % files.length);
 
@@ -49,16 +61,24 @@ export default function PostDetail() {
     setActiveIndex((i) => (i - 1 + files.length) % files.length);
 
   useEffect(() => {
-    if (statePost) return; // el post llegó por navegación; no hace falta buscarlo
+    if (statePost) {
+      setPost(statePost);
+      return;
+    }
+
     let alive = true;
+
     (async () => {
       setLoading(true);
       const found = await findPostById(id);
+
       if (alive) {
         setFetched(found);
+        setPost(found);
         setLoading(false);
       }
     })();
+
     return () => {
       alive = false;
     };
@@ -68,7 +88,7 @@ export default function PostDetail() {
     return (
       <main className="post-detail">
         <div className="empty-state empty-state--page">
-          <p className="empty-state-title">Cargando publicación…</p>
+          <p className="empty-state-title">{t("postDetail.loading")}</p>
         </div>
       </main>
     );
@@ -78,9 +98,10 @@ export default function PostDetail() {
     return (
       <main className="post-detail">
         <div className="empty-state empty-state--page">
-          <p className="empty-state-title">Publicación no encontrada</p>
+          <p className="empty-state-title">{t("postDetail.notFound.title")}</p>
+
           <Link to="/projects" className="text-link">
-            Volver al descubrimiento →
+            {t("postDetail.notFound.backToDiscovery")}
           </Link>
         </div>
       </main>
@@ -88,47 +109,56 @@ export default function PostDetail() {
   }
 
   const type = getPostTypeMeta(post.postType);
-  const files = post.attachedFiles ?? [];
-  const handleDelete = (postId) => {
+
+  const handleDelete = async (postId) => {
     try {
-      deletePost(user?.id, postId);
-      toast.success("Publicacion eliminada.");
+      await deletePost(user?.id, postId);
+      toast.success(t("postDetail.toast.deleted"));
     } catch {
-      toast.error("Error al borrar la publicación.");
+      toast.error(t("postDetail.toast.deleteError"));
     }
   };
+
   return (
     <main className="post-detail">
       <article className="post-article">
         <div className="pub-header">
           <span className={`pub-type pub-type--${type.tone}`}>
-            {type.label}
+            {t(`postTypes.${post.postType}`, { defaultValue: type.label })}
           </span>
+
           {canManage && (
             <div className="pub-actions">
               <button
                 type="button"
                 className="modal-btn-cancel"
+                aria-label={t("postDetail.actions.edit")}
+                title={t("postDetail.actions.edit")}
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
                   setPostOpen(true);
                 }}
-              ></button>
+              />
+
               <button
                 type="button"
-                className=" modal-btn-cancel"
-                onClick={(e) => {
+                className="modal-btn-cancel"
+                aria-label={t("postDetail.actions.delete")}
+                title={t("postDetail.actions.delete")}
+                onClick={async (e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  handleDelete(post.id);
+                  await handleDelete(post.id);
                   navigate(-1);
                 }}
-              ></button>
+              />
             </div>
           )}
         </div>
+
         <h1 className="post-title">{post.subject}</h1>
+
         <div className="post-meta">
           {post.projectInfo && (
             <Link
@@ -138,6 +168,7 @@ export default function PostDetail() {
               {post.projectInfo.projectName}
             </Link>
           )}
+
           {post.userInfo?.userName && (
             <>
               <span className="pub-meta-sep" aria-hidden="true">
@@ -146,6 +177,7 @@ export default function PostDetail() {
               <span className="pub-meta-dim">{post.userInfo.userName}</span>
             </>
           )}
+
           {post.createdAt && (
             <>
               <span className="pub-meta-sep" aria-hidden="true">
@@ -159,17 +191,23 @@ export default function PostDetail() {
         {post.description && (
           <p className="post-description">{post.description}</p>
         )}
+
         {post.textContent && <p className="post-content">{post.textContent}</p>}
 
         {files.length > 0 && (
           <div className="post-files">
             {files.slice(0, 3).map((url, i) => (
               <div
-                key={i}
+                key={url}
                 className={`post-file-stack post-file-stack--${i}`}
                 onClick={() => openViewer(i)}
               >
-                <img src={url} alt={`Adjunto ${i + 1}`} />
+                <img
+                  src={url}
+                  alt={t("postDetail.files.attachmentAlt", {
+                    number: i + 1,
+                  })}
+                />
               </div>
             ))}
 
@@ -180,7 +218,7 @@ export default function PostDetail() {
         )}
 
         <Link to={-1} className="text-link">
-          ← Volver
+          {t("postDetail.actions.back")}
         </Link>
       </article>
 
@@ -188,6 +226,7 @@ export default function PostDetail() {
         <div className="viewer-overlay" onClick={closeViewer}>
           <button
             className="viewer-nav viewer-prev"
+            aria-label={t("postDetail.actions.back")}
             onClick={(e) => {
               e.stopPropagation();
               prev();
@@ -199,7 +238,9 @@ export default function PostDetail() {
           <img
             src={files[activeIndex]}
             className="viewer-image"
-            alt=""
+            alt={t("postDetail.files.attachmentAlt", {
+              number: activeIndex + 1,
+            })}
             onClick={(e) => e.stopPropagation()}
           />
 
@@ -214,6 +255,7 @@ export default function PostDetail() {
           </button>
         </div>
       )}
+
       <PostFormModal
         onClose={() => {
           setPostOpen(false);

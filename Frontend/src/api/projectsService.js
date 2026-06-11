@@ -21,8 +21,8 @@ export const searchProjects = async ({ page = 0, limit = 10, userInput }) => {
 };
 
 // GET /project/{userId}  → ProjectResponse[]
-export const getProjectsByUserId = async (userId) => {
-  const { data } = await axiosConfig.get(`/project/${userId}`);
+export const getProjectsById = async (projectId) => {
+  const { data } = await axiosConfig.get(`/project/${projectId}`);
   return data;
 };
 

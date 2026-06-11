@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import PointsBadge from "../components/PointsBadge";
 import ProjectCard from "../components/ProjectCard";
 import { getProfile, updateProfile } from "../api/profileService";
@@ -10,41 +11,56 @@ import { useAuth } from "../hooks/useAuth";
 import { getRequestsByUser } from "../api/collabService";
 import { useToast } from "../hooks/useToast";
 import ProjectFormModal from "../components/ProjectFormModal";
-const TABS = [
-  { id: "owned", label: "Mis proyectos" },
-  { id: "favorites", label: "Favoritos" },
-  { id: "settings", label: "Ajustes" },
-];
+
+const TAB_IDS = ["owned", "favorites", "settings"];
 
 export default function Profile() {
+  const { t } = useTranslation();
+
   const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+
   const [profile, setProfile] = useState(null);
   const [favorites, setFavorites] = useState([]);
   const [activeTab, setActiveTab] = useState("owned");
+
   const [form, setForm] = useState({
     bio: "",
     profileTags: [],
     externalUrl: "",
   });
+
   const [saving, setSaving] = useState(false);
   const [avatarModal, setAvatarModal] = useState(false);
   const [avatarFile, setAvatarFile] = useState(null);
   const [userRequests, setUserRequests] = useState([]);
   const [userRequestsModal, setUserRequestsModal] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
-  const toast = useToast();
 
+  const toast = useToast();
   const { pathname } = useLocation();
+
+  const tabs = useMemo(
+    () =>
+      TAB_IDS.map((id) => ({
+        id,
+        label: t(`profilePage.tabs.${id}`),
+      })),
+    [t],
+  );
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   useEffect(() => {
     if (!isAuthenticated) {
       navigate("/login");
       return;
     }
+
     if (!user?.id) return;
+
     getProfile(user.id)
       .then((data) => {
         setProfile(data);
@@ -69,7 +85,8 @@ export default function Profile() {
   const ownedProjects = profile?.projects ?? [];
   const points = displayUser?.points ?? 0;
   const initial = displayUser?.name?.[0]?.toUpperCase() ?? "?";
-  const displayName = displayUser?.name || "Usuario";
+  const displayName = displayUser?.name || t("profilePage.fallbackUser");
+  const avatarUrl = displayUser?.avatarUrl;
 
   const toggleTag = (tag) => {
     setForm((f) => ({
@@ -83,6 +100,7 @@ export default function Profile() {
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
+
     try {
       const body = {
         bio: form.bio,
@@ -92,11 +110,12 @@ export default function Profile() {
           .map((s) => s.trim())
           .filter(Boolean),
       };
+
       const updated = await updateProfile(user.id, body);
       setProfile(updated);
-      toast.success("Perfil actualizado.");
+      toast.success(t("profilePage.toast.profileUpdated"));
     } catch {
-      toast.error("No se pudo guardar el perfil.");
+      toast.error(t("profilePage.toast.profileSaveError"));
     } finally {
       setSaving(false);
     }
@@ -104,18 +123,18 @@ export default function Profile() {
 
   const handleAvatar = async (file) => {
     if (!file) return;
+
     try {
       await uploadAvatar(user.id, file);
       const refreshed = await getProfile(user.id);
+
       setProfile(() => refreshed);
-      toast.success("Avatar actualizado.");
+      toast.success(t("profilePage.toast.avatarUpdated"));
       window.location.reload();
     } catch {
-      toast.error("No se pudo subir el avatar.");
+      toast.error(t("profilePage.toast.avatarUploadError"));
     }
   };
-
-  const avatarUrl = displayUser?.avatarUrl;
 
   return (
     <main className="profile-page">
@@ -128,8 +147,10 @@ export default function Profile() {
             />
             <img src="/background5.webp" alt="" />
           </picture>
+
           <div className="profile-banner-overlay" />
         </div>
+
         <div className="profile-banner-content">
           <div className="profile-avatar" onClick={() => setAvatarModal(true)}>
             {avatarUrl ? (
@@ -142,23 +163,32 @@ export default function Profile() {
               <span className="profile-avatar-initial">{initial}</span>
             )}
           </div>
+
           <div className="profile-banner-info">
             <p className="profile-eyebrow">{displayUser?.userType}</p>
             <h1 className="profile-username">{displayName}</h1>
             <p className="profile-email">{displayUser?.email ?? ""}</p>
+
             {profile?.bio && <p className="page-sub">{profile.bio}</p>}
+
             {profile?.profileTags?.length > 0 && (
               <div className="project-banner-tags">
-                {profile.profileTags.map((t) => (
-                  <span key={t} className="project-tag">
-                    #{PROFILE_TAG_LABEL[t] ?? t}
+                {profile.profileTags.map((tag) => (
+                  <span key={tag} className="project-tag">
+                    #
+                    {t(`profileTags.${tag}`, {
+                      defaultValue: PROFILE_TAG_LABEL[tag] ?? tag,
+                    })}
                   </span>
                 ))}
               </div>
             )}
           </div>
+
           <button
             className="btn-pixel btn-request"
+            aria-label={t("profilePage.aria.openRequests")}
+            title={t("profilePage.aria.openRequests")}
             onClick={() => setUserRequestsModal(true)}
           >
             {userRequests.length > 0 && (
@@ -174,34 +204,45 @@ export default function Profile() {
         <div className="profile-stats-inner">
           <div className="profile-stat">
             <span className="profile-stat-value">{ownedProjects.length}</span>
-            <span className="profile-stat-label">Proyectos propios</span>
+            <span className="profile-stat-label">
+              {t("profilePage.stats.ownedProjects")}
+            </span>
           </div>
+
           <div className="profile-stat-sep" aria-hidden="true" />
+
           <div className="profile-stat">
             <span className="profile-stat-value">{favorites.length}</span>
-            <span className="profile-stat-label">Favoritos</span>
+            <span className="profile-stat-label">
+              {t("profilePage.stats.favorites")}
+            </span>
           </div>
+
           <div className="profile-stat-sep" aria-hidden="true" />
+
           <div className="profile-stat profile-stat--points">
-            <PointsBadge value={points} label="Puntos" />
+            <PointsBadge value={points} label={t("profilePage.stats.points")} />
           </div>
         </div>
       </div>
 
-      <nav className="project-tabs" aria-label="Secciones del perfil">
+      <nav className="project-tabs" aria-label={t("profilePage.aria.sections")}>
         <div className="project-tabs-inner">
-          {TABS.map((t) => (
+          {tabs.map((tab) => (
             <button
-              key={t.id}
+              key={tab.id}
               type="button"
-              className={`project-tab${activeTab === t.id ? " project-tab--active" : ""}`}
-              onClick={() => setActiveTab(t.id)}
+              className={`project-tab${
+                activeTab === tab.id ? " project-tab--active" : ""
+              }`}
+              onClick={() => setActiveTab(tab.id)}
             >
-              {t.label}
+              {tab.label}
             </button>
           ))}
         </div>
       </nav>
+
       {activeTab === "owned" && (
         <div className="create-project">
           <button
@@ -209,26 +250,30 @@ export default function Profile() {
             className="btn-pixel"
             onClick={() => setCreateOpen(true)}
           >
-            + Crear proyecto
+            {t("profilePage.actions.createProject")}
           </button>
         </div>
       )}
+
       <section className="project-tab-content">
         {activeTab === "owned" && (
           <>
             <div className="profile-section-head">
-              <h2 className="section-heading">Tus proyectos</h2>
+              <h2 className="section-heading">
+                {t("profilePage.owned.title")}
+              </h2>
             </div>
+
             {ownedProjects.length === 0 ? (
               <div className="empty-state">
                 <p className="empty-state-title">
-                  Aún no has creado ningún proyecto.
+                  {t("profilePage.owned.empty")}
                 </p>
               </div>
             ) : (
               <div className="project-grid">
-                {ownedProjects.map((p) => (
-                  <ProjectCard key={p.id} project={p} />
+                {ownedProjects.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
                 ))}
               </div>
             )}
@@ -238,21 +283,25 @@ export default function Profile() {
         {activeTab === "favorites" && (
           <>
             <div className="profile-section-head">
-              <h2 className="section-heading">Proyectos favoritos</h2>
+              <h2 className="section-heading">
+                {t("profilePage.favorites.title")}
+              </h2>
+
               <Link to="/projects" className="text-link">
-                Descubrir más →
+                {t("profilePage.actions.discoverMore")}
               </Link>
             </div>
+
             {favorites.length === 0 ? (
               <div className="empty-state">
                 <p className="empty-state-title">
-                  No tienes proyectos en favoritos.
+                  {t("profilePage.favorites.empty")}
                 </p>
               </div>
             ) : (
               <div className="project-grid">
-                {favorites.map((p) => (
-                  <ProjectCard key={p.id} project={p} />
+                {favorites.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
                 ))}
               </div>
             )}
@@ -262,36 +311,56 @@ export default function Profile() {
         {activeTab === "settings" && (
           <>
             <div className="profile-section-head">
-              <h2 className="section-heading">Ajustes</h2>
+              <h2 className="section-heading">
+                {t("profilePage.settings.title")}
+              </h2>
             </div>
+
             <form className="settings-form" onSubmit={handleSave}>
               <div className="settings-field">
-                <label className="auth-label">Biografía</label>
+                <label className="auth-label">
+                  {t("profilePage.settings.bio.label")}
+                </label>
+
                 <textarea
                   className="auth-input"
                   rows={4}
                   value={form.bio}
                   onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                  placeholder="Cuenta algo sobre ti…"
+                  placeholder={t("profilePage.settings.bio.placeholder")}
                 />
               </div>
+
               <div className="settings-field">
-                <label className="auth-label">Etiquetas de perfil</label>
+                <label className="auth-label">
+                  {t("profilePage.settings.profileTags.label")}
+                </label>
+
                 <div className="filter-chips">
                   {PROFILE_TAGS.map((tag) => (
                     <button
                       key={tag}
                       type="button"
-                      className={`filter-chip${form.profileTags.includes(tag) ? " filter-chip--active" : ""}`}
+                      className={`filter-chip${
+                        form.profileTags.includes(tag)
+                          ? " filter-chip--active"
+                          : ""
+                      }`}
                       onClick={() => toggleTag(tag)}
                     >
-                      {PROFILE_TAG_LABEL[tag]}
+                      {t(`profileTags.${tag}`, {
+                        defaultValue: PROFILE_TAG_LABEL[tag] ?? tag,
+                      })}
                     </button>
                   ))}
                 </div>
               </div>
+
               <div className="settings-field">
-                <label className="auth-label">Enlaces externos</label>
+                <label className="auth-label">
+                  {t("profilePage.settings.externalLinks.label")}
+                </label>
+
                 <input
                   className="auth-input"
                   type="text"
@@ -299,24 +368,33 @@ export default function Profile() {
                   onChange={(e) =>
                     setForm({ ...form, externalUrl: e.target.value })
                   }
-                  placeholder="https://github.com/… , https://portfolio.…"
+                  placeholder={t(
+                    "profilePage.settings.externalLinks.placeholder",
+                  )}
                 />
+
                 <p className="settings-hint">
-                  Separa varios enlaces con comas.
+                  {t("profilePage.settings.externalLinks.hint")}
                 </p>
               </div>
+
               <div className="settings-field">
-                <label className="auth-label">Correo electrónico</label>
+                <label className="auth-label">
+                  {t("profilePage.settings.email.label")}
+                </label>
+
                 <input
                   className="auth-input"
                   type="email"
                   defaultValue={displayUser?.email ?? ""}
                   readOnly
                 />
+
                 <p className="settings-hint">
-                  El correo no se puede modificar.
+                  {t("profilePage.settings.email.hint")}
                 </p>
               </div>
+
               <div className="settings-actions">
                 <button
                   type="button"
@@ -329,10 +407,13 @@ export default function Profile() {
                     });
                   }}
                 >
-                  Cancelar
+                  {t("profilePage.actions.cancel")}
                 </button>
+
                 <button type="submit" className="auth-submit" disabled={saving}>
-                  {saving ? "Guardando…" : "Guardar cambios"}
+                  {saving
+                    ? t("profilePage.actions.saving")
+                    : t("profilePage.actions.saveChanges")}
                 </button>
               </div>
             </form>
@@ -343,27 +424,31 @@ export default function Profile() {
       {avatarModal && (
         <div className="modal-overlay" onClick={() => setAvatarModal(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <h3 className="modal-title">Actualizar avatar</h3>
+            <h3 className="modal-title">{t("profilePage.avatar.title")}</h3>
+
             <div className="divider-small"></div>
-            {/* DROP ZONE */}
+
             <div
               className="drop-zone"
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault();
                 const file = e.dataTransfer.files?.[0];
-                if (file) setAvatarFile(file);
+
+                if (file) {
+                  setAvatarFile(file);
+                }
               }}
             >
               {avatarFile ? (
                 <p>{avatarFile.name}</p>
               ) : (
                 <p className="modal-text">
-                  Arrastra una imagen o haz{" "}
+                  {t("profilePage.avatar.dropTextBefore")}{" "}
                   <span
                     style={{ textDecoration: "underline", cursor: "pointer" }}
                   >
-                    click
+                    {t("profilePage.avatar.click")}
                   </span>
                 </p>
               )}
@@ -374,7 +459,7 @@ export default function Profile() {
                 onChange={(e) => setAvatarFile(e.target.files?.[0])}
               />
             </div>
-            {/* BOTONES */}
+
             <div className="modal-actions">
               <button
                 onClick={() => {
@@ -383,17 +468,17 @@ export default function Profile() {
                 }}
                 className="modal-btn-cancel"
               >
-                Cancelar
+                {t("profilePage.actions.cancel")}
               </button>
 
               <button
                 disabled={!avatarFile}
                 className="modal-btn"
                 onClick={async () => {
-                  handleAvatar(avatarFile);
+                  await handleAvatar(avatarFile);
                 }}
               >
-                Guardar
+                {t("profilePage.actions.save")}
               </button>
             </div>
           </div>
@@ -407,7 +492,9 @@ export default function Profile() {
         >
           <div className="request-modal" onClick={(e) => e.stopPropagation()}>
             <div className="request-modal-header">
-              <h2 className="request-modal-title">Mis solicitudes</h2>
+              <h2 className="request-modal-title">
+                {t("profilePage.requests.title")}
+              </h2>
 
               <button
                 type="button"
@@ -417,44 +504,57 @@ export default function Profile() {
                 ×
               </button>
             </div>
+
             <div className="divider" />
+
             {userRequests.length === 0 ? (
               <div className="request-modal-empty">
                 <p className="request-modal-empty-title">
-                  No tienes solicitudes pendientes.
+                  {t("profilePage.requests.empty")}
                 </p>
               </div>
             ) : (
               <div className="request-modal-list">
-                {userRequests.map((r) => (
+                {userRequests.map((request) => (
                   <article
-                    key={r.id}
-                    className={`collab-item collab-item--${r.status?.toLowerCase()}`}
+                    key={request.id}
+                    className={`collab-item collab-item--${request.status?.toLowerCase()}`}
                   >
                     <div className="collab-item-head">
                       <span className="collab-role">
-                        {r.projectInfo?.projectName}
+                        {request.projectInfo?.projectName}
                       </span>
+
                       <span
-                        className={`collab-usertype collab-usertype--${r.status?.toLowerCase()}`}
+                        className={`collab-usertype collab-usertype--${request.status?.toLowerCase()}`}
                       >
-                        {r.status}
+                        {request.status}
                       </span>
                     </div>
 
                     <p className="collab-summary">
-                      Owner: {r.projectInfo?.owner}
+                      {t("profilePage.requests.owner", {
+                        owner: request.projectInfo?.owner,
+                      })}
                     </p>
 
-                    {r.createdAt && (
+                    {request.createdAt && (
                       <p className="collab-meta">
-                        Enviada: {new Date(r.createdAt).toLocaleDateString()}
+                        {t("profilePage.requests.sent", {
+                          date: new Date(
+                            request.createdAt,
+                          ).toLocaleDateString(),
+                        })}
                       </p>
                     )}
-                    {r.updatedAt && (
+
+                    {request.updatedAt && (
                       <p className="collab-meta">
-                        Actualizada:{" "}
-                        {new Date(r.updatedAt).toLocaleDateString()}
+                        {t("profilePage.requests.updated", {
+                          date: new Date(
+                            request.updatedAt,
+                          ).toLocaleDateString(),
+                        })}
                       </p>
                     )}
                   </article>
@@ -464,6 +564,7 @@ export default function Profile() {
           </div>
         </div>
       )}
+
       <ProjectFormModal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
@@ -471,7 +572,7 @@ export default function Profile() {
         onSaved={(created) =>
           setProfile((prev) => ({
             ...prev,
-            projects: [...prev.projects, created],
+            projects: [...(prev?.projects ?? []), created],
           }))
         }
       />

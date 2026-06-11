@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import Modal from "./Modal";
 import {
   createPost,
@@ -18,39 +19,47 @@ export default function PostFormModal({
   projectId,
   userId,
 }) {
+  const { t } = useTranslation();
+
   const isEdit = Boolean(post);
   const toast = useToast();
-  const [form, setForm] = useState(() => ({
+
+  const getInitialForm = () => ({
     subject: post?.subject ?? "",
     description: post?.description ?? "",
     textContent: post?.textContent ?? "",
     postType: post?.postType ?? "NEWS",
-  }));
+  });
+
+  const [form, setForm] = useState(getInitialForm);
   const [files, setFiles] = useState([]);
   const [saving, setSaving] = useState(false);
+
   useEffect(() => {
-    setForm({
-      subject: post?.subject ?? "",
-      description: post?.description ?? "",
-      textContent: post?.textContent ?? "",
-      postType: post?.postType ?? "NEWS",
-    });
+    setForm(getInitialForm());
+
     // Limpiamos los archivos seleccionados del input por seguridad
     setFiles([]);
   }, [post]);
+
   const update = (field) => (e) =>
     setForm((f) => ({ ...f, [field]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (saving) return;
+
     if (!form.subject.trim() || !form.textContent.trim()) {
-      toast.error("El título y el contenido son obligatorios.");
+      toast.error(t("postFormModal.toast.requiredFields"));
       return;
     }
+
     setSaving(true);
+
     try {
       let result;
+
       if (isEdit) {
         result = await updatePost({
           id: post.id,
@@ -60,10 +69,12 @@ export default function PostFormModal({
           textContent: form.textContent,
           postType: form.postType,
         });
+
         if (files.length > 0) {
           result = await updatePostFiles(userId, post.id, files);
         }
-        toast.success("Publicación actualizada.");
+
+        toast.success(t("postFormModal.toast.updated"));
       } else {
         result = await createPost(
           projectId,
@@ -76,26 +87,36 @@ export default function PostFormModal({
           },
           files,
         );
-        toast.success("Publicación creada.");
+
+        toast.success(t("postFormModal.toast.created"));
       }
+
       onSaved?.(result);
       onClose?.();
     } catch {
       toast.error(
         isEdit
-          ? "No se pudo actualizar la publicación."
-          : "No se pudo crear la publicación.",
+          ? t("postFormModal.toast.updateError")
+          : t("postFormModal.toast.createError"),
       );
     } finally {
       setSaving(false);
     }
   };
 
+  const handleCancel = () => {
+    setForm(getInitialForm());
+    setFiles([]);
+    onClose();
+  };
+
   return (
     <Modal
       open={open}
       onClose={onClose}
-      title={isEdit ? "Editar publicación" : "Nueva publicación"}
+      title={
+        isEdit ? t("postFormModal.title.edit") : t("postFormModal.title.create")
+      }
     >
       <form
         className="settings-form"
@@ -103,57 +124,76 @@ export default function PostFormModal({
         aria-disabled={saving}
       >
         <div className="settings-field">
-          <label className="auth-label">Título</label>
+          <label className="auth-label">
+            {t("postFormModal.fields.subject.label")}
+          </label>
+
           <input
             className="auth-input"
             type="text"
             value={form.subject}
             onChange={update("subject")}
-            placeholder="Título de la publicación"
+            placeholder={t("postFormModal.fields.subject.placeholder")}
             disabled={saving}
             required
           />
         </div>
+
         <div className="settings-field">
-          <label className="auth-label">Tipo</label>
+          <label className="auth-label">
+            {t("postFormModal.fields.type.label")}
+          </label>
+
           <select
             className="auth-input"
             value={form.postType}
             onChange={update("postType")}
             disabled={saving}
           >
-            {POST_TYPE_LIST.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.label}
+            {POST_TYPE_LIST.map((postType) => (
+              <option key={postType.id} value={postType.id}>
+                {postType.label}
               </option>
             ))}
           </select>
         </div>
+
         <div className="settings-field">
-          <label className="auth-label">Resumen</label>
+          <label className="auth-label">
+            {t("postFormModal.fields.description.label")}
+          </label>
+
           <input
             className="auth-input"
             type="text"
             value={form.description}
             onChange={update("description")}
             disabled={saving}
-            placeholder="Breve resumen (opcional)"
+            placeholder={t("postFormModal.fields.description.placeholder")}
           />
         </div>
+
         <div className="settings-field">
-          <label className="auth-label">Contenido</label>
+          <label className="auth-label">
+            {t("postFormModal.fields.content.label")}
+          </label>
+
           <textarea
             className="auth-input"
             rows={6}
             value={form.textContent}
             onChange={update("textContent")}
-            placeholder="Escribe el contenido de la publicación…"
+            placeholder={t("postFormModal.fields.content.placeholder")}
             disabled={saving}
             required
           />
         </div>
+
         <div className="settings-field">
-          <label className="auth-label">Archivos adjuntos</label>
+          <label className="auth-label">
+            {t("postFormModal.fields.files.label")}
+          </label>
+
           <div
             className="drop-zone"
             onDragOver={(e) => e.preventDefault()}
@@ -164,17 +204,18 @@ export default function PostFormModal({
             }}
           >
             {files.length > 0 ? (
-              files.map((file) => <p>{file.name + " "} </p>)
+              files.map((file) => <p key={file.name}>{file.name} </p>)
             ) : (
               <p className="modal-text">
-                Arrastra una imagen o haz{" "}
+                {t("postFormModal.fields.files.dropTextBefore")}{" "}
                 <span
                   style={{ textDecoration: "underline", cursor: "pointer" }}
                 >
-                  click
+                  {t("postFormModal.fields.files.click")}
                 </span>
               </p>
             )}
+
             <input
               className="auth-input"
               type="file"
@@ -185,25 +226,22 @@ export default function PostFormModal({
             />
           </div>
         </div>
+
         <div className="settings-actions">
           <button
             type="button"
             className="modal-btn-cancel"
-            onClick={() => {
-              setForm({
-                subject: post?.subject ?? "",
-                description: post?.description ?? "",
-                textContent: post?.textContent ?? "",
-                postType: post?.postType ?? "NEWS",
-              });
-              setFiles([]);
-              onClose();
-            }}
+            onClick={handleCancel}
           >
-            Cancelar
+            {t("postFormModal.actions.cancel")}
           </button>
+
           <button type="submit" className="modal-btn" disabled={saving}>
-            {saving ? "Guardando…" : isEdit ? "Guardar cambios" : "Publicar"}
+            {saving
+              ? t("postFormModal.actions.saving")
+              : isEdit
+                ? t("postFormModal.actions.saveChanges")
+                : t("postFormModal.actions.publish")}
           </button>
         </div>
       </form>

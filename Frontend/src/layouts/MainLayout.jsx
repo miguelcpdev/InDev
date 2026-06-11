@@ -1,13 +1,14 @@
 import { Outlet } from "react-router-dom";
-import Navbar from "../components/NavBar";
-
+import NavBar from "../components/Navbar";
+import Footer from "../components/Footer";
 export default function MainLayout() {
   return (
-    <div className="main-layout">
-      <Navbar />
-      <main>
+    <div className="app-shell">
+      <NavBar />
+      <main className="app-main">
         <Outlet />
       </main>
+      <Footer />
     </div>
   );
 }

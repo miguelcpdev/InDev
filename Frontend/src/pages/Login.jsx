@@ -1,31 +1,42 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../hooks/useAuth";
 import { useToast } from "../hooks/useToast";
 
 export default function Login() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { login } = useAuth();
+  const toast = useToast();
+
   const [form, setForm] = useState({
     email: "",
     password: "",
   });
+
   const [loading, setLoading] = useState(false);
-  const toast = useToast();
+
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+
     try {
       await login(form);
-      toast.success("Sesión iniciada.");
+      toast.success(t("login.toast.success"));
       navigate("/");
     } catch (err) {
       const status = err?.response?.status;
+
       const fallback =
-        status === 401 ? "Credenciales inválidas." : "No se pudo conectar.";
+        status === 401
+          ? t("login.toast.invalidCredentials")
+          : t("login.toast.connectionError");
+
       toast.error(fallback);
     } finally {
       setLoading(false);
@@ -46,19 +57,26 @@ export default function Login() {
           </picture>
           <div className="auth-brand-overlay" />
         </div>
+
         <div className="auth-brand-content">
           <Link to="/" className="auth-logo">
             <img src="/logo.svg" alt="InDev" className="auth-logo-img" />
             <span className="auth-logo-text">InDev</span>
           </Link>
+
           <h2 className="auth-brand-title">
-            <span className="auth-brand-line">Tus juegos favoritos</span>
-            <span className="auth-brand-line auth-brand-gold">más cerca</span>
+            <span className="auth-brand-line">
+              {t("login.brand.titleLine1")}
+            </span>
+            <span className="auth-brand-line auth-brand-gold">
+              {t("login.brand.titleLine2")}
+            </span>
           </h2>
+
           <p className="auth-brand-sub">
-            Accede a tu cuenta
+            {t("login.brand.subtitleLine1")}
             <br />
-            Descubre nuevos mundos
+            {t("login.brand.subtitleLine2")}
           </p>
         </div>
       </div>
@@ -67,26 +85,25 @@ export default function Login() {
       <div className="auth-panel">
         <div className="auth-form-wrap">
           <Link to="/" className="auth-back-home">
-            ← Volver
+            {t("login.back")}
           </Link>
 
-          <p className="auth-eyebrow">Iniciar sesión</p>
-          <h1 className="auth-title">Bienvenido de vuelta</h1>
-          <p className="auth-subtitle">
-            Inicia sesión para continuar con tu viaje.
-          </p>
+          <p className="auth-eyebrow">{t("login.eyebrow")}</p>
+          <h1 className="auth-title">{t("login.title")}</h1>
+          <p className="auth-subtitle">{t("login.subtitle")}</p>
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <div className="auth-field">
               <label htmlFor="email" className="auth-label">
-                Correo electrónico
+                {t("login.fields.email.label")}
               </label>
+
               <input
                 id="email"
                 name="email"
                 type="email"
                 className="auth-input"
-                placeholder="correo@ejemplo.com"
+                placeholder={t("login.fields.email.placeholder")}
                 value={form.email}
                 onChange={handleChange}
                 required
@@ -96,14 +113,15 @@ export default function Login() {
 
             <div className="auth-field">
               <label htmlFor="password" className="auth-label">
-                Contraseña
+                {t("login.fields.password.label")}
               </label>
+
               <input
                 id="password"
                 name="password"
                 type="password"
                 className="auth-input"
-                placeholder="••••••••"
+                placeholder={t("login.fields.password.placeholder")}
                 value={form.password}
                 onChange={handleChange}
                 required
@@ -112,14 +130,14 @@ export default function Login() {
             </div>
 
             <button type="submit" className="auth-submit" disabled={loading}>
-              {loading ? "Iniciando sesión…" : "Iniciar sesión"}
+              {loading ? t("login.actions.loading") : t("login.actions.submit")}
             </button>
           </form>
 
           <p className="auth-switch">
-            ¿No tienes cuenta?{" "}
+            {t("login.switch.text")}{" "}
             <Link to="/register" className="text-link">
-              Regístrate →
+              {t("login.switch.link")}
             </Link>
           </p>
         </div>

@@ -580,42 +580,11 @@ paths:
         '404':
           description: Project not deleted
 
-
-  /project/{userId}:
-    get:
-      tags: [ Projects ]
-      summary: Get projects by userId
-      description: Returns a list of projects by userId. Authentication required.
-      operationId: getProjectsByUserId
-
-
-      parameters:
-        - name: userId
-          in: path
-          required: true
-          description: User id
-          schema:
-            type: integer
-            format: int64
-      responses:
-        '200':
-          description: Projects found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ProjectResponseList'
-        '401':
-          description: Unauthorized
-
-        '404':
-          description: Projects not found
-
-
   /project/{projectId}:
     get:
       tags: [ Projects ]
       summary: Get projects by projectId
-      description: Returns a list of projects by projectId. Authentication required.
+      description: Returns a list of projects by projectId.
       operationId: getProjectByProjectId
       parameters:
         - name: projectId

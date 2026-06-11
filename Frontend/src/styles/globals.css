@@ -61,6 +61,22 @@
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
+body {
+  padding-top: 56px;
+}
+
+@media (min-width: 400px) {
+  body {
+    padding-top: 60px;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding-top: 66px;
+  }
+}
+
 * {
   transition:
     background-color 0.3s ease,

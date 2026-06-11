@@ -92,5 +92,483 @@
       "label": "Selector de idioma",
       "changeTo": "Cambiar idioma a {{language}}"
     }
+  },
+
+  "projectFormModal": {
+    "title": {
+      "create": "Crear proyecto",
+      "edit": "Editar proyecto"
+    },
+    "fields": {
+      "name": {
+        "label": "Nombre",
+        "placeholder": "Nombre del proyecto"
+      },
+      "description": {
+        "label": "Descripción",
+        "placeholder": "¿De qué trata tu proyecto?"
+      },
+      "status": {
+        "label": "Estado"
+      },
+      "externalLinks": {
+        "label": "Enlaces externos",
+        "placeholder": "https://… , https://…",
+        "hint": "Separa varios enlaces con comas."
+      },
+      "image": {
+        "label": "Imagen del proyecto",
+        "dropTextBefore": "Arrastra una imagen o haz",
+        "click": "click"
+      }
+    },
+    "actions": {
+      "cancel": "Cancelar",
+      "saving": "Guardando…",
+      "saveChanges": "Guardar cambios",
+      "createProject": "Crear proyecto"
+    },
+    "toast": {
+      "requiredFields": "El nombre y la descripción son obligatorios.",
+      "created": "Proyecto creado.",
+      "updated": "Proyecto actualizado.",
+      "createError": "No se pudo crear el proyecto.",
+      "updateError": "No se pudo actualizar el proyecto."
+    }
+  },
+
+  "postFormModal": {
+    "title": {
+      "create": "Nueva publicación",
+      "edit": "Editar publicación"
+    },
+    "fields": {
+      "subject": {
+        "label": "Título",
+        "placeholder": "Título de la publicación"
+      },
+      "type": {
+        "label": "Tipo"
+      },
+      "description": {
+        "label": "Resumen",
+        "placeholder": "Breve resumen (opcional)"
+      },
+      "content": {
+        "label": "Contenido",
+        "placeholder": "Escribe el contenido de la publicación…"
+      },
+      "files": {
+        "label": "Archivos adjuntos",
+        "dropTextBefore": "Arrastra una imagen o haz",
+        "click": "click"
+      }
+    },
+    "actions": {
+      "cancel": "Cancelar",
+      "saving": "Guardando…",
+      "saveChanges": "Guardar cambios",
+      "publish": "Publicar"
+    },
+    "toast": {
+      "requiredFields": "El título y el contenido son obligatorios.",
+      "created": "Publicación creada.",
+      "updated": "Publicación actualizada.",
+      "createError": "No se pudo crear la publicación.",
+      "updateError": "No se pudo actualizar la publicación."
+    }
+  },
+
+  "confirmModal": {
+    "title": "¿Estás seguro?",
+    "actions": {
+      "cancel": "Cancelar",
+      "confirm": "Eliminar",
+      "deleting": "Eliminando…"
+    }
+  },
+
+  "login": {
+    "brand": {
+      "titleLine1": "Tus juegos favoritos",
+      "titleLine2": "más cerca",
+      "subtitleLine1": "Accede a tu cuenta",
+      "subtitleLine2": "Descubre nuevos mundos"
+    },
+    "back": "← Volver",
+    "eyebrow": "Iniciar sesión",
+    "title": "Bienvenido de vuelta",
+    "subtitle": "Inicia sesión para continuar con tu viaje.",
+    "fields": {
+      "email": {
+        "label": "Correo electrónico",
+        "placeholder": "correo@ejemplo.com"
+      },
+      "password": {
+        "label": "Contraseña",
+        "placeholder": "••••••••"
+      }
+    },
+    "actions": {
+      "submit": "Iniciar sesión",
+      "loading": "Iniciando sesión…"
+    },
+    "switch": {
+      "text": "¿No tienes cuenta?",
+      "link": "Regístrate →"
+    },
+    "toast": {
+      "success": "Sesión iniciada.",
+      "invalidCredentials": "Credenciales inválidas.",
+      "connectionError": "No se pudo conectar."
+    }
+  },
+
+  "postDetail": {
+    "loading": "Cargando publicación…",
+    "notFound": {
+      "title": "Publicación no encontrada",
+      "backToDiscovery": "Volver al descubrimiento →"
+    },
+    "actions": {
+      "back": "← Volver",
+      "edit": "Editar publicación",
+      "delete": "Eliminar publicación"
+    },
+    "files": {
+      "attachmentAlt": "Adjunto {{number}}"
+    },
+    "toast": {
+      "deleted": "Publicación eliminada.",
+      "deleteError": "Error al borrar la publicación."
+    }
+  },
+  "postTypes": {
+    "NEWS": "Novedad",
+    "RELEASE": "Lanzamiento",
+    "HELP_REQUEST": "Llamada de ayuda"
+  },
+  "postsPage": {
+    "eyebrow": "Actualidad",
+    "title": "Publicaciones recientes",
+    "search": {
+      "placeholder": "Buscar por título o contenido…"
+    },
+    "filters": {
+      "ariaLabel": "Tipo de publicación",
+      "all": "Todos",
+      "recommended": "Recomendados"
+    },
+    "results": {
+      "count": "{{count}} resultados"
+    },
+    "error": {
+      "title": "No se pudieron cargar las publicaciones."
+    },
+    "empty": {
+      "title": "No hay publicaciones con esos filtros.",
+      "subtitle": "Prueba a ampliar el tipo o limpiar la búsqueda."
+    },
+    "loading": "Cargando…",
+    "loadMore": "Cargar más"
+  },
+
+  "profilePage": {
+    "fallbackUser": "Usuario",
+    "tabs": {
+      "owned": "Mis proyectos",
+      "favorites": "Favoritos",
+      "settings": "Ajustes"
+    },
+    "stats": {
+      "ownedProjects": "Proyectos propios",
+      "favorites": "Favoritos",
+      "points": "Puntos"
+    },
+    "aria": {
+      "sections": "Secciones del perfil",
+      "openRequests": "Ver mis solicitudes"
+    },
+    "actions": {
+      "createProject": "+ Crear proyecto",
+      "discoverMore": "Descubrir más →",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "saveChanges": "Guardar cambios"
+    },
+    "owned": {
+      "title": "Tus proyectos",
+      "empty": "Aún no has creado ningún proyecto."
+    },
+    "favorites": {
+      "title": "Proyectos favoritos",
+      "empty": "No tienes proyectos en favoritos."
+    },
+    "settings": {
+      "title": "Ajustes",
+      "bio": {
+        "label": "Biografía",
+        "placeholder": "Cuenta algo sobre ti…"
+      },
+      "profileTags": {
+        "label": "Etiquetas de perfil"
+      },
+      "externalLinks": {
+        "label": "Enlaces externos",
+        "placeholder": "https://github.com/… , https://portfolio.…",
+        "hint": "Separa varios enlaces con comas."
+      },
+      "email": {
+        "label": "Correo electrónico",
+        "hint": "El correo no se puede modificar."
+      }
+    },
+    "avatar": {
+      "title": "Actualizar avatar",
+      "dropTextBefore": "Arrastra una imagen o haz",
+      "click": "click"
+    },
+    "requests": {
+      "title": "Mis solicitudes",
+      "empty": "No tienes solicitudes pendientes.",
+      "owner": "Propietario: {{owner}}",
+      "sent": "Enviada: {{date}}",
+      "updated": "Actualizada: {{date}}"
+    },
+    "toast": {
+      "profileUpdated": "Perfil actualizado.",
+      "profileSaveError": "No se pudo guardar el perfil.",
+      "avatarUpdated": "Avatar actualizado.",
+      "avatarUploadError": "No se pudo subir el avatar."
+    }
+  },
+  "profileTags": {
+    "PROGRAMMER": "Programador",
+    "ARTIST": "Artista",
+    "MUSICIAN": "Músico",
+    "TESTER": "Tester"
+  },
+  "projectDetail": {
+    "tabs": {
+      "devlogs": "Publicaciones",
+      "collab": "Colaboración",
+      "team": "Equipo",
+      "about": "Sobre el proyecto"
+    },
+    "loading": "Cargando proyecto…",
+    "notFound": {
+      "title": "Proyecto no encontrado",
+      "backToDiscovery": "Volver al descubrimiento →"
+    },
+    "description": {
+      "showMore": "Ver más ↓",
+      "showLess": "Ver menos ↑"
+    },
+    "actions": {
+      "follow": "Seguir +",
+      "following": "Siguiendo ✓",
+      "vote": "★ Votar",
+      "editProject": "Editar proyecto",
+      "newPost": "+ Nueva publicación",
+      "cancel": "Cancelar",
+      "delete": "Eliminar",
+      "accept": "Aceptar",
+      "reject": "Rechazar",
+      "joinRequestTitle": "Solicitud para unirse al proyecto",
+      "deleteProject": "Eliminar proyecto",
+      "openRequests": "Ver solicitudes",
+      "closeRequestsModal": "Cerrar modal de solicitudes",
+      "closeDeleteModal": "Cerrar modal de eliminación"
+    },
+    "stats": {
+      "points": "Puntos",
+      "members": "Miembros",
+      "posts": "Publicaciones",
+      "activeCalls": "Llamadas activas"
+    },
+    "aria": {
+      "sections": "Secciones del proyecto"
+    },
+    "posts": {
+      "emptyTitle": "Aún no hay publicaciones.",
+      "emptySubtitle": "El equipo todavía está preparando su primer devlog."
+    },
+    "collab": {
+      "emptyTitle": "No hay llamadas abiertas.",
+      "emptySubtitle": "Sigue el proyecto para enterarte cuando publiquen una."
+    },
+    "team": {
+      "empty": "Este proyecto todavía no tiene miembros listados.",
+      "role": "Miembro"
+    },
+    "about": {
+      "text": "{{projectName}} es un proyecto independiente actualmente en fase {{status}}. El equipo publica novedades y solicitudes de colaboración para construir comunidad alrededor del proceso creativo.",
+      "owner": "Responsable",
+      "members": "Miembros",
+      "activeSince": "Activo desde",
+      "links": "Enlaces",
+      "emptyValue": "—"
+    },
+    "voteModal": {
+      "title": "Votar puntos",
+      "text": "Introduce la cantidad de puntos que quieres votar.",
+      "placeholder": "0",
+      "submit": "Votar"
+    },
+    "requestsModal": {
+      "title": "Solicitudes",
+      "emptyTitle": "No hay solicitudes pendientes.",
+      "emptyText": "Cuando alguien solicite unirse al proyecto aparecerá aquí."
+    },
+    "deleteModal": {
+      "title": "Eliminar proyecto",
+      "question": "¿Desea eliminar este proyecto?",
+      "warning": "Este proceso es irreversible..."
+    },
+    "toast": {
+      "loginToFollow": "Inicia sesión para seguir proyectos.",
+      "favoriteError": "No se pudo actualizar favoritos.",
+      "loginToVote": "Inicia sesión para votar.",
+      "minimumVote": "No puedes votar menos de un punto",
+      "voteSuccess": "¡Punto añadido!",
+      "voteError": "Puntos no añadidos....",
+      "projectDeleted": "Proyecto eliminado.",
+      "projectDeleteError": "No se pudo borrar el proyecto.",
+      "postDeleted": "Publicación eliminada.",
+      "postDeleteError": "No se pudo borrar la publicación.",
+      "loginToJoin": "Inicia sesión para solicitar unirte.",
+      "joinRequestSent": "Solicitud enviada al equipo.",
+      "joinRequestAlreadySent": "Ya enviaste una solicitud o ya eres miembro.",
+      "joinRequestError": "No se pudo enviar la solicitud.",
+      "requestProcessError": "No se pudo procesar la solicitud."
+    }
+  },
+
+  "projectsPage": {
+    "eyebrow": "Descubrimiento",
+    "title": "Proyectos indie en desarrollo",
+    "actions": {
+      "createProject": "+ Crear proyecto",
+      "loadMore": "Cargar más"
+    },
+    "search": {
+      "placeholder": "Buscar por nombre o descripción…"
+    },
+    "filters": {
+      "ariaLabel": "Estado del proyecto",
+      "all": "Todos"
+    },
+    "results": {
+      "count": "{{count}} resultados"
+    },
+    "error": {
+      "title": "No se pudieron cargar los proyectos."
+    },
+    "empty": {
+      "title": "No hay proyectos con esos filtros.",
+      "subtitle": "Prueba a ampliar el estado o limpiar la búsqueda."
+    },
+    "loading": "Cargando…"
+  },
+  "projectStatus": {
+    "NEW": "Nuevo",
+    "IN_PROGRESS": "En desarrollo",
+    "PAUSED": "Pausado",
+    "FINISHED": "Finalizado"
+  },
+
+  "rankingPage": {
+    "hero": {
+      "title": "Ranking",
+      "eyebrow": "Visibilidad comunitaria",
+      "subtitle": "La comunidad reparte sus puntos entre los proyectos abiertos. Aquí están los más votados y los últimos en llegar."
+    },
+    "loading": {
+      "ranking": "Cargando ranking…",
+      "recent": "Cargando recientes..."
+    },
+    "sections": {
+      "top": {
+        "eyebrow": "Top global",
+        "title": "Más votados"
+      },
+      "recent": {
+        "eyebrow": "Novedades",
+        "title": "Últimos proyectos"
+      }
+    },
+    "rules": {
+      "title": "Cómo funcionan los puntos",
+      "1": "Los usuarios reparten puntos entre los proyectos de la comunidad.",
+      "2": "No puedes dar puntos a tus propios proyectos.",
+      "3": "El ranking ordena los proyectos por el total de puntos acumulados.",
+      "4": "Cuantos más puntos, más visibilidad gana el proyecto."
+    }
+  },
+
+  "register": {
+    "brand": {
+      "titleLine1": "Únete a InDev",
+      "titleLine2": "Go Indie",
+      "subtitleLine1": "Únete a la comunidad. Comparte proyectos.",
+      "subtitleLine2": "Descubre nuevos mundos."
+    },
+    "back": "← Volver",
+    "eyebrow": "Crear cuenta",
+    "title": "Bienvenido",
+    "subtitle": "Completa los campos para unirte a InDev.",
+    "fields": {
+      "name": {
+        "label": "Nombre visible",
+        "placeholder": "Tu nombre de creador"
+      },
+      "email": {
+        "label": "Correo electrónico",
+        "placeholder": "correo@ejemplo.com"
+      },
+      "userType": {
+        "label": "¿Cómo te describes?",
+        "options": {
+          "USER": "Jugador / seguidor",
+          "DEVELOPER": "Desarrollador/a indie",
+          "ARTIST": "Artista / músico / tester"
+        }
+      },
+      "password": {
+        "label": "Contraseña",
+        "placeholder": "6-25 caracteres"
+      },
+      "confirmPassword": {
+        "label": "Confirmar contraseña",
+        "placeholder": "Repite tu contraseña"
+      }
+    },
+    "actions": {
+      "submit": "Crear cuenta",
+      "loading": "Creando cuenta…"
+    },
+    "switch": {
+      "text": "¿Ya tienes cuenta?",
+      "link": "Inicia sesión →"
+    },
+    "toast": {
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "success": "{{name}} registrado con éxito.",
+      "emailExists": "Ya existe una cuenta con ese correo.",
+      "invalidFields": "Revisa los campos: el nombre admite 25 caracteres y la contraseña entre 6 y 25.",
+      "genericError": "Error al registrarse. Inténtalo de nuevo."
+    }
+  },
+  "footer": {
+    "aria": {
+      "home": "Ir a la página de inicio de InDev"
+    },
+    "description": "Plataforma social para descubrir y seguir videojuegos indie en desarrollo.",
+    "credits": {
+      "prefix": "Desarrollado por",
+      "and": "y"
+    },
+    "tag": "Go Indie"
   }
 }

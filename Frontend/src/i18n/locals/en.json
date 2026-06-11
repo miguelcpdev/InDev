@@ -10,10 +10,10 @@
     },
     "pillars": {
       "eyebrow": "How InDev works",
-      "title": "Four pillars, one shared space",
+      "title": "Four pillars, one space",
       "1": {
         "title": "Continuous discovery",
-        "text": "Follow projects from their prototype stage. Development status and a points-based ranking help you discover what is new without getting lost in generic feeds."
+        "text": "Follow projects from their prototype stage. Development status and a points-based ranking help you find what’s new without getting lost in generic feeds."
       },
       "2": {
         "title": "Typed posts",
@@ -33,25 +33,25 @@
     },
     "spotlight": {
       "count": "{{count}} open projects",
-      "label": "Projects in focus",
-      "empty": "There are no published projects yet.",
+      "label": "Featured projects",
+      "empty": "No projects have been published yet.",
       "viewAll": "View all projects →"
     },
     "ranking": {
       "eyebrow": "Top by points",
-      "title": "Most upvoted projects",
+      "title": "Most voted projects",
       "empty": "There are no projects in the ranking yet.",
       "viewAll": "View full ranking →"
     },
     "posts": {
-      "eyebrow": "Latest activity",
+      "eyebrow": "Latest news",
       "title": "Recent posts",
       "empty": "There are no posts yet.",
       "viewAll": "View posts →"
     },
     "feature": {
       "title": "Talent + active projects",
-      "text": "Do you animate, compose, model, or test? Teams publish their specific needs and you decide which story you want to be part of.",
+      "text": "Do you animate, compose, model, or test? Teams publish their specific needs and you decide which story you want to join.",
       "cta": "View open calls →"
     },
     "collab": {
@@ -87,10 +87,478 @@
       "menu": "Menu",
       "toggleTheme": "Toggle theme"
     },
-
     "language": {
       "label": "Language selector",
       "changeTo": "Change language to {{language}}"
     }
+  },
+  "projectFormModal": {
+    "title": {
+      "create": "Create project",
+      "edit": "Edit project"
+    },
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Project name"
+      },
+      "description": {
+        "label": "Description",
+        "placeholder": "What is your project about?"
+      },
+      "status": {
+        "label": "Status"
+      },
+      "externalLinks": {
+        "label": "External links",
+        "placeholder": "https://… , https://…",
+        "hint": "Separate multiple links with commas."
+      },
+      "image": {
+        "label": "Project image",
+        "dropTextBefore": "Drag an image or",
+        "click": "click"
+      }
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "saveChanges": "Save changes",
+      "createProject": "Create project"
+    },
+    "toast": {
+      "requiredFields": "Name and description are required.",
+      "created": "Project created.",
+      "updated": "Project updated.",
+      "createError": "The project could not be created.",
+      "updateError": "The project could not be updated."
+    }
+  },
+  "postFormModal": {
+    "title": {
+      "create": "New post",
+      "edit": "Edit post"
+    },
+    "fields": {
+      "subject": {
+        "label": "Title",
+        "placeholder": "Post title"
+      },
+      "type": {
+        "label": "Type"
+      },
+      "description": {
+        "label": "Summary",
+        "placeholder": "Brief summary optional"
+      },
+      "content": {
+        "label": "Content",
+        "placeholder": "Write the post content…"
+      },
+      "files": {
+        "label": "Attachments",
+        "dropTextBefore": "Drag an image or",
+        "click": "click"
+      }
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "saveChanges": "Save changes",
+      "publish": "Publish"
+    },
+    "toast": {
+      "requiredFields": "Title and content are required.",
+      "created": "Post created.",
+      "updated": "Post updated.",
+      "createError": "The post could not be created.",
+      "updateError": "The post could not be updated."
+    }
+  },
+  "confirmModal": {
+    "title": "Are you sure?",
+    "actions": {
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleting": "Deleting…"
+    }
+  },
+  "login": {
+    "brand": {
+      "titleLine1": "Your favorite games",
+      "titleLine2": "closer than ever",
+      "subtitleLine1": "Access your account",
+      "subtitleLine2": "Discover new worlds"
+    },
+    "back": "← Back",
+    "eyebrow": "Log in",
+    "title": "Welcome back",
+    "subtitle": "Log in to continue your journey.",
+    "fields": {
+      "email": {
+        "label": "Email address",
+        "placeholder": "email@example.com"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "••••••••"
+      }
+    },
+    "actions": {
+      "submit": "Log in",
+      "loading": "Logging in…"
+    },
+    "switch": {
+      "text": "Don’t have an account?",
+      "link": "Sign up →"
+    },
+    "toast": {
+      "success": "Logged in successfully.",
+      "invalidCredentials": "Invalid credentials.",
+      "connectionError": "Could not connect."
+    }
+  },
+  "postDetail": {
+    "loading": "Loading post…",
+    "notFound": {
+      "title": "Post not found",
+      "backToDiscovery": "Back to discovery →"
+    },
+    "actions": {
+      "back": "← Back",
+      "edit": "Edit post",
+      "delete": "Delete post"
+    },
+    "files": {
+      "attachmentAlt": "Attachment {{number}}"
+    },
+    "toast": {
+      "deleted": "Post deleted.",
+      "deleteError": "Error deleting the post."
+    }
+  },
+  "postTypes": {
+    "NEWS": "News",
+    "RELEASE": "Release",
+    "HELP_REQUEST": "Help request"
+  },
+  "postsPage": {
+    "eyebrow": "Latest news",
+    "title": "Recent posts",
+    "search": {
+      "placeholder": "Search by title or content…"
+    },
+    "filters": {
+      "ariaLabel": "Post type",
+      "all": "All",
+      "recommended": "Recommended"
+    },
+    "results": {
+      "count": "{{count}} results"
+    },
+    "error": {
+      "title": "Posts could not be loaded."
+    },
+    "empty": {
+      "title": "There are no posts with those filters.",
+      "subtitle": "Try expanding the type or clearing the search."
+    },
+    "loading": "Loading…",
+    "loadMore": "Load more"
+  },
+  "profilePage": {
+    "fallbackUser": "User",
+    "tabs": {
+      "owned": "My projects",
+      "favorites": "Favorites",
+      "settings": "Settings"
+    },
+    "stats": {
+      "ownedProjects": "Owned projects",
+      "favorites": "Favorites",
+      "points": "Points"
+    },
+    "aria": {
+      "sections": "Profile sections",
+      "openRequests": "View my requests"
+    },
+    "actions": {
+      "createProject": "+ Create project",
+      "discoverMore": "Discover more →",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…",
+      "saveChanges": "Save changes"
+    },
+    "owned": {
+      "title": "Your projects",
+      "empty": "You haven’t created any projects yet."
+    },
+    "favorites": {
+      "title": "Favorite projects",
+      "empty": "You don’t have any favorite projects."
+    },
+    "settings": {
+      "title": "Settings",
+      "bio": {
+        "label": "Bio",
+        "placeholder": "Tell us something about yourself…"
+      },
+      "profileTags": {
+        "label": "Profile tags"
+      },
+      "externalLinks": {
+        "label": "External links",
+        "placeholder": "https://github.com/… , https://portfolio.…",
+        "hint": "Separate multiple links with commas."
+      },
+      "email": {
+        "label": "Email address",
+        "hint": "Email cannot be changed."
+      }
+    },
+    "avatar": {
+      "title": "Update avatar",
+      "dropTextBefore": "Drag an image or",
+      "click": "click"
+    },
+    "requests": {
+      "title": "My requests",
+      "empty": "You have no pending requests.",
+      "owner": "Owner: {{owner}}",
+      "sent": "Sent: {{date}}",
+      "updated": "Updated: {{date}}"
+    },
+    "toast": {
+      "profileUpdated": "Profile updated.",
+      "profileSaveError": "The profile could not be saved.",
+      "avatarUpdated": "Avatar updated.",
+      "avatarUploadError": "The avatar could not be uploaded."
+    }
+  },
+  "profileTags": {
+    "PROGRAMMER": "Programmer",
+    "ARTIST": "Artist",
+    "MUSICIAN": "Musician",
+    "TESTER": "Tester"
+  },
+  "projectDetail": {
+    "tabs": {
+      "devlogs": "Posts",
+      "collab": "Collaboration",
+      "team": "Team",
+      "about": "About the project"
+    },
+    "loading": "Loading project…",
+    "notFound": {
+      "title": "Project not found",
+      "backToDiscovery": "Back to discovery →"
+    },
+    "description": {
+      "showMore": "Show more ↓",
+      "showLess": "Show less ↑"
+    },
+    "actions": {
+      "follow": "Follow +",
+      "following": "Following ✓",
+      "vote": "★ Vote",
+      "editProject": "Edit project",
+      "newPost": "+ New post",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "accept": "Accept",
+      "reject": "Reject",
+      "joinRequestTitle": "Request to join the project",
+      "deleteProject": "Delete project",
+      "openRequests": "View requests",
+      "closeRequestsModal": "Close requests modal",
+      "closeDeleteModal": "Close delete modal"
+    },
+    "stats": {
+      "points": "Points",
+      "members": "Members",
+      "posts": "Posts",
+      "activeCalls": "Active calls"
+    },
+    "aria": {
+      "sections": "Project sections"
+    },
+    "posts": {
+      "emptyTitle": "There are no posts yet.",
+      "emptySubtitle": "The team is still preparing its first devlog."
+    },
+    "collab": {
+      "emptyTitle": "There are no open calls.",
+      "emptySubtitle": "Follow the project to find out when they publish one."
+    },
+    "team": {
+      "empty": "This project does not have any listed members yet.",
+      "role": "Member"
+    },
+    "about": {
+      "text": "{{projectName}} is an independent project currently in {{status}} phase. The team publishes updates and collaboration requests to build a community around the creative process.",
+      "owner": "Owner",
+      "members": "Members",
+      "activeSince": "Active since",
+      "links": "Links",
+      "emptyValue": "—"
+    },
+    "voteModal": {
+      "title": "Vote points",
+      "text": "Enter the number of points you want to vote.",
+      "placeholder": "0",
+      "submit": "Vote"
+    },
+    "requestsModal": {
+      "title": "Requests",
+      "emptyTitle": "There are no pending requests.",
+      "emptyText": "When someone requests to join the project, it will appear here."
+    },
+    "deleteModal": {
+      "title": "Delete project",
+      "question": "Do you want to delete this project?",
+      "warning": "This process is irreversible..."
+    },
+    "toast": {
+      "loginToFollow": "Log in to follow projects.",
+      "favoriteError": "Favorites could not be updated.",
+      "loginToVote": "Log in to vote.",
+      "minimumVote": "You cannot vote less than one point",
+      "voteSuccess": "Point added!",
+      "voteError": "Points were not added....",
+      "projectDeleted": "Project deleted.",
+      "projectDeleteError": "The project could not be deleted.",
+      "postDeleted": "Post deleted.",
+      "postDeleteError": "The post could not be deleted.",
+      "loginToJoin": "Log in to request to join.",
+      "joinRequestSent": "Request sent to the team.",
+      "joinRequestAlreadySent": "You have already sent a request or you are already a member.",
+      "joinRequestError": "The request could not be sent.",
+      "requestProcessError": "The request could not be processed."
+    }
+  },
+  "projectsPage": {
+    "eyebrow": "Discovery",
+    "title": "Indie projects in development",
+    "actions": {
+      "createProject": "+ Create project",
+      "loadMore": "Load more"
+    },
+    "search": {
+      "placeholder": "Search by name or description…"
+    },
+    "filters": {
+      "ariaLabel": "Project status",
+      "all": "All"
+    },
+    "results": {
+      "count": "{{count}} results"
+    },
+    "error": {
+      "title": "Projects could not be loaded."
+    },
+    "empty": {
+      "title": "There are no projects with those filters.",
+      "subtitle": "Try expanding the status or clearing the search."
+    },
+    "loading": "Loading…"
+  },
+  "projectStatus": {
+    "NEW": "New",
+    "IN_PROGRESS": "In development",
+    "PAUSED": "Paused",
+    "FINISHED": "Finished"
+  },
+  "rankingPage": {
+    "hero": {
+      "title": "Ranking",
+      "eyebrow": "Community visibility",
+      "subtitle": "The community distributes its points among open projects. Here are the most voted projects and the latest arrivals."
+    },
+    "loading": {
+      "ranking": "Loading ranking…",
+      "recent": "Loading recent projects..."
+    },
+    "sections": {
+      "top": {
+        "eyebrow": "Global top",
+        "title": "Most voted"
+      },
+      "recent": {
+        "eyebrow": "New arrivals",
+        "title": "Latest projects"
+      }
+    },
+    "rules": {
+      "title": "How points work",
+      "1": "Users distribute points among community projects.",
+      "2": "You cannot give points to your own projects.",
+      "3": "The ranking sorts projects by their total accumulated points.",
+      "4": "The more points a project has, the more visibility it gains."
+    }
+  },
+  "register": {
+    "brand": {
+      "titleLine1": "Join InDev",
+      "titleLine2": "Go Indie",
+      "subtitleLine1": "Join the community. Share projects.",
+      "subtitleLine2": "Discover new worlds."
+    },
+    "back": "← Back",
+    "eyebrow": "Create account",
+    "title": "Welcome",
+    "subtitle": "Complete the fields to join InDev.",
+    "fields": {
+      "name": {
+        "label": "Display name",
+        "placeholder": "Your creator name"
+      },
+      "email": {
+        "label": "Email address",
+        "placeholder": "email@example.com"
+      },
+      "userType": {
+        "label": "How would you describe yourself?",
+        "options": {
+          "USER": "Player / follower",
+          "DEVELOPER": "Indie developer",
+          "ARTIST": "Artist / musician / tester"
+        }
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "6-25 characters"
+      },
+      "confirmPassword": {
+        "label": "Confirm password",
+        "placeholder": "Repeat your password"
+      }
+    },
+    "actions": {
+      "submit": "Create account",
+      "loading": "Creating account…"
+    },
+    "switch": {
+      "text": "Already have an account?",
+      "link": "Log in →"
+    },
+    "toast": {
+      "passwordMismatch": "Passwords do not match.",
+      "success": "{{name}} registered successfully.",
+      "emailExists": "An account with that email already exists.",
+      "invalidFields": "Check the fields: the name allows 25 characters and the password must be between 6 and 25.",
+      "genericError": "Registration error. Please try again."
+    }
+  },
+  "footer": {
+    "aria": {
+      "home": "Go to the InDev home page"
+    },
+    "description": "Social platform to discover and follow indie games in development.",
+    "credits": {
+      "prefix": "Developed by",
+      "and": "and"
+    },
+    "tag": "Go Indie"
   }
 }

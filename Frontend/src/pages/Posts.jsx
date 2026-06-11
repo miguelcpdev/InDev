@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import PublicationItem from "../components/PublicationItem";
 import {
   getPosts,
@@ -7,27 +8,51 @@ import {
 } from "../api/publicationsService";
 import { POST_TYPE_LIST } from "../data/constants";
 import { useAuth } from "../hooks/useAuth";
+
 const PAGE_SIZE = 12;
 
-const TYPE_FILTERS = [
-  { id: "all", label: "Todos" },
-
-  ...POST_TYPE_LIST.map((t) => ({ id: t.id, label: t.label })),
-];
-
 export default function Posts() {
+  const { t } = useTranslation();
+
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
   const [items, setItems] = useState([]);
   const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+
   const [hasMore, setHasMore] = useState(true);
   const debounceRef = useRef(null);
+
   const { isAuthenticated } = useAuth();
-  const TYPE_FILTERS_FINAL = isAuthenticated
-    ? [{ id: "recommended", label: "Recomendados" }, ...TYPE_FILTERS]
-    : TYPE_FILTERS;
+
+  const typeFilters = useMemo(
+    () => [
+      { id: "all", label: t("postsPage.filters.all") },
+      ...POST_TYPE_LIST.map((postType) => ({
+        id: postType.id,
+        label: t(`postTypes.${postType.id}`, {
+          defaultValue: postType.label,
+        }),
+      })),
+    ],
+    [t],
+  );
+
+  const typeFiltersFinal = useMemo(
+    () =>
+      isAuthenticated
+        ? [
+            {
+              id: "recommended",
+              label: t("postsPage.filters.recommended"),
+            },
+            ...typeFilters,
+          ]
+        : typeFilters,
+    [isAuthenticated, t, typeFilters],
+  );
+
   const fetchPage = useCallback(
     async (pageToLoad, { append }) => {
       setLoading(true);
@@ -35,7 +60,9 @@ export default function Posts() {
 
       try {
         const q = query.trim();
+
         let result;
+
         if (typeFilter === "recommended") {
           result = await getRecommendedPosts({
             page: pageToLoad,
@@ -56,11 +83,15 @@ export default function Posts() {
         }
 
         const list = Array.isArray(result) ? result : [];
+
         setHasMore(list.length === PAGE_SIZE);
         setItems((prev) => (append ? [...prev, ...list] : list));
       } catch (err) {
         setError(err);
-        if (!append) setItems([]);
+
+        if (!append) {
+          setItems([]);
+        }
       } finally {
         setLoading(false);
       }
@@ -69,7 +100,10 @@ export default function Posts() {
   );
 
   useEffect(() => {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+
     debounceRef.current = setTimeout(() => {
       setPage(0);
       fetchPage(0, { append: false });
@@ -80,6 +114,7 @@ export default function Posts() {
 
   const loadMore = () => {
     const next = page + 1;
+
     setPage(next);
     fetchPage(next, { append: true });
   };
@@ -88,8 +123,8 @@ export default function Posts() {
     <main className="posts-page">
       <header className="projects-header">
         <div className="projects-header-inner">
-          <p className="eyebrow">Actualidad</p>
-          <h1 className="page-title">Publicaciones recientes</h1>
+          <p className="eyebrow">{t("postsPage.eyebrow")}</p>
+          <h1 className="page-title">{t("postsPage.title")}</h1>
         </div>
       </header>
 
@@ -97,7 +132,7 @@ export default function Posts() {
         <div className="filter-bar-inner">
           <input
             type="search"
-            placeholder="Buscar por título o contenido…"
+            placeholder={t("postsPage.search.placeholder")}
             className="filter-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -106,19 +141,21 @@ export default function Posts() {
           <div
             className="filter-chips"
             role="tablist"
-            aria-label="Tipo de publicación"
+            aria-label={t("postsPage.filters.ariaLabel")}
           >
-            {TYPE_FILTERS_FINAL.map((t) => (
+            {typeFiltersFinal.map((postType) => (
               <button
-                key={t.id}
+                key={postType.id}
                 type="button"
                 role="tab"
-                aria-selected={typeFilter === t.id}
-                className={`filter-chip${typeFilter === t.id ? " filter-chip--active" : ""}`}
+                aria-selected={typeFilter === postType.id}
+                className={`filter-chip${
+                  typeFilter === postType.id ? " filter-chip--active" : ""
+                }`}
                 disabled={loading || Boolean(query.trim())}
-                onClick={() => setTypeFilter(t.id)}
+                onClick={() => setTypeFilter(postType.id)}
               >
-                {t.label}
+                {postType.label}
               </button>
             ))}
           </div>
@@ -127,25 +164,21 @@ export default function Posts() {
 
       <section className="projects-results">
         <div className="projects-results-meta">
-          <span className="pixel-tag">{items.length} resultados</span>
+          <span className="pixel-tag">
+            {t("postsPage.results.count", { count: items.length })}
+          </span>
         </div>
 
         {error && (
           <div className="empty-state">
-            <p className="empty-state-title">
-              No se pudieron cargar las publicaciones.
-            </p>
+            <p className="empty-state-title">{t("postsPage.error.title")}</p>
           </div>
         )}
 
         {!error && items.length === 0 && !loading ? (
           <div className="empty-state">
-            <p className="empty-state-title">
-              No hay publicaciones con esos filtros.
-            </p>
-            <p className="empty-state-sub">
-              Prueba a ampliar el tipo o limpiar la búsqueda.
-            </p>
+            <p className="empty-state-title">{t("postsPage.empty.title")}</p>
+            <p className="empty-state-sub">{t("postsPage.empty.subtitle")}</p>
           </div>
         ) : (
           <div className="publication-list publication-list--detail">
@@ -162,14 +195,14 @@ export default function Posts() {
 
         {loading && (
           <p className="page-sub" style={{ marginTop: "1rem" }}>
-            Cargando…
+            {t("postsPage.loading")}
           </p>
         )}
 
         {!loading && hasMore && items.length > 0 && (
           <div className="spotlight-footer">
             <button type="button" className="btn-pixel" onClick={loadMore}>
-              Cargar más
+              {t("postsPage.loadMore")}
             </button>
           </div>
         )}
